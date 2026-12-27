@@ -27,13 +27,62 @@
 .shared-table th:nth-child(2),.shared-table td:nth-child(2),.shared-table td:nth-child(4){font-variant-numeric:tabular-nums}
 .shared-table td:nth-child(2),.shared-table td:nth-child(4){white-space:nowrap}
 .shared-table td:first-child{min-width:140px}
+/* v1.2 research workspace */
+.shared-table table{table-layout:fixed;min-width:700px}
+.shared-table .match-col{width:28%}
+.shared-table .cm-col{width:11%}
+.shared-table .rel-col{width:25%}
+.shared-table thead tr:first-child th{border-right:1px solid #c0d0df}
+.shared-table thead tr:first-child th:first-child{text-align:left}
+.shared-table thead tr:nth-child(2) th:nth-child(2){border-right:1px solid #c0d0df}
+.shared-table td:nth-child(3){border-right:1px solid #dce5ed}
+.shared-table td,.shared-table th{overflow-wrap:anywhere}
+.shared-table td:nth-child(2),.shared-table td:nth-child(4){text-align:right;padding-right:12px}
+.shared-table thead tr:nth-child(2) th:nth-child(odd){text-align:right;padding-right:12px}
+.network-toolbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px;margin:12px 0 20px}
+.net-control{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0}
+.net-control label{margin:0}
+.net-control select{width:auto;max-width:100%}
+.net-control .check{white-space:normal}
+#networkStats{padding-top:8px}
+#networkStats .inline{gap:8px;margin-bottom:10px}
+.matrix-scroll,.pair-scroll{max-height:60vh;overflow:auto;position:relative;border:1px solid var(--line);border-radius:8px;overscroll-behavior:contain}
+.matrix-scroll table,.pair-scroll table{border-collapse:separate;border-spacing:0}
+.matrix-scroll table{min-width:800px}
+.pair-scroll table{min-width:760px}
+.matrix-scroll thead,.pair-scroll thead{position:sticky;top:0;z-index:3}
+.matrix-scroll thead th,.pair-scroll thead th{position:static;background:#dfebf5;border-bottom:1px solid #bdcede}
+.matrix-scroll tbody th:first-child,.matrix-scroll thead th:first-child{position:sticky;left:0;background:#eaf2f9;z-index:2;border-right:1px solid #b8cde1;min-width:120px}
+.matrix-scroll thead th:first-child{z-index:4;background:#dfebf5}
+.import-result{padding:12px;border:1px solid #b8d8c5;background:#eaf6ee;color:#235d3b;border-radius:8px;margin:12px 0;white-space:pre-wrap}
+.import-result.warn{background:#fff5df;color:#805711;border-color:#e4cd94}
+.integrity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(218px,1fr));gap:10px;margin:14px 0 20px}
+.integrity-card{display:flex;flex-wrap:wrap;align-items:center;border:1px solid var(--line);border-radius:8px;background:#f8fafc;padding:8px;gap:5px}
+.integrity-card.active{background:#e5f0fa;border-color:#75a6d1}
+.integrity-card>button{border:0;background:transparent;text-align:left;display:flex;flex:1;gap:10px;align-items:center;justify-content:space-between;padding:6px;min-width:0}
+.integrity-card b{font-size:22px;color:var(--blue)}
+.integrity-card b.success{color:var(--ok)}
+.inline-help{position:static;margin:0;flex:none}
+.inline-help summary{list-style:none;cursor:pointer;background:#fff;border:1px solid #a8bbce;border-radius:50%;width:23px;height:23px;display:grid;place-items:center;font-weight:700;color:var(--blue)}
+.inline-help summary::-webkit-details-marker{display:none}
+.inline-help[open]{flex-basis:100%}
+.inline-help p{font-size:12px;margin:7px 3px;color:var(--muted)}
+.integrity-heading{border-bottom:1px solid var(--line);padding-bottom:8px}
+.integrity-row{border:1px solid var(--line);border-radius:9px;padding:14px;margin:9px 0;overflow-wrap:anywhere}
+.integrity-row h3{margin-top:0}
+.integrity-row .inline{margin-top:12px}
+.compare-values{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.compare-values>div{padding:9px;background:#f2f6fa;border-radius:5px}
+.compare-values strong{display:block;overflow-wrap:anywhere}
+.issue-paste{white-space:pre-wrap;overflow:auto;max-height:240px;background:#f2f6fa;padding:8px}
+.matrix-scroll tbody th:first-child{top:auto}
 </style></head><body>
-<header><div class="brand"><span class="brandmark" aria-hidden="true">⌘</span><div><h1>MatchMapper <span>v1.1.0</span></h1><p>DNA matches · Family connections · Research</p></div></div><div class="header-actions"><span class="private">🔒 Local data only</span><button id="importGed" class="light">Import / Update GEDCOM</button><button id="dataBtn" class="light">Data &amp; backup</button></div></header>
+<header><div class="brand"><span class="brandmark" aria-hidden="true">⌘</span><div><h1>MatchMapper <span>v1.2.0</span></h1><p>DNA matches · Family connections · Research</p></div></div><div class="header-actions"><span class="private">🔒 Local data only</span><button id="importGed" class="light">Import / Update GEDCOM</button><button id="dataBtn" class="light">Data &amp; backup</button></div></header>
 <main>
  <div class="kitbar"><div><label for="kit">Active DNA test kit</label><select id="kit"></select><button id="addKit" class="outline">+ Test kit</button></div><div class="kit-home"><span id="homeInfo">No home person selected</span><button id="homeBtn" class="outline">Choose home person</button></div></div>
  <div id="notice" class="notice" hidden></div>
  <section class="metrics" id="metrics"></section>
- <div class="tabs" id="tabs" role="navigation"><button data-tab="overview" class="active">Overview</button><button data-tab="matches">DNA matches</button><button data-tab="import">Import matches</button><button data-tab="network">Match network</button><button data-tab="projects">Research projects</button></div>
+ <div class="tabs" id="tabs" role="navigation"><button data-tab="overview" class="active">Overview</button><button data-tab="matches">DNA matches</button><button data-tab="import">Import matches</button><button data-tab="network">Match network</button><button data-tab="projects">Research projects</button><button data-tab="integrity">Data integrity</button></div>
  <section class="view" id="overview"></section>
  <section class="view" id="matches" hidden>
   <div class="split">
@@ -44,14 +93,16 @@
  <section class="view" id="import" hidden>
   <div class="split import-layout"><article class="panel">
    <div class="panel-head"><div><h2>Import DNA match details or shared matches</h2><p>Copy a whole Ancestry page and paste it below. Only pasted information is read; MatchMapper never connects to Ancestry.</p></div></div>
-   <label for="pasteBox">Paste from Ancestry</label><textarea id="pasteBox" rows="12" placeholder="Copy the entire match page or enhanced shared matches page into this box…"></textarea>
+   <label class="check"><input type="checkbox" id="autoImport" checked> Automatically import when I paste a page</label><div id="importResult" role="status" aria-live="polite" hidden></div><label for="pasteBox">Paste from Ancestry</label><textarea id="pasteBox" rows="12" placeholder="Copy the entire match page or enhanced shared matches page into this box…"></textarea>
    <div class="inline"><button id="parseBtn" class="primary">Preview import</button><button id="clearPaste" class="outline">Clear</button><span id="pasteHint" class="subtle"></span></div>
    <div id="preview" hidden></div>
-  </article><aside class="panel"><h2>Import progress</h2><div id="importProgress"></div><h3>How to import</h3><ol><li>Open a DNA match in Ancestry.</li><li>Select and copy one whole shared matches page.</li><li>Paste, preview, confirm identities and save.</li><li>Repeat for each page. Your progress is saved.</li></ol><p class="subtle">A repeat page is detected. If values change on a later paste, the original and new values remain available for review.</p></aside></div>
+  </article><aside class="panel"><h2>Import progress</h2><div id="importProgress"></div><h3>How to import</h3><ol><li>Open a DNA match in Ancestry.</li><li>Select and copy one whole shared matches page.</li><li>Paste (Ctrl+V). Automatic import saves safe pages; questionable identities open the preview.</li><li>Repeat for each page. Your progress is saved.</li></ol><p class="subtle">Plain text cannot verify the test kit. Check the active kit before pasting. A unique matching name and cM can be reused but do not prove identity. Turn off automatic import for manual review.</p><p class="subtle">A repeat page is detected. If values change on a later paste, the original and new values remain available for review.</p></aside></div>
  </section>
- <section class="view" id="network" hidden><article class="panel"><div class="panel-head"><div><h2>Shared match network</h2><p>Connections are observed shared matches, not chromosome triangulation or proof of a common ancestor.</p></div></div><div class="inline"><label for="netFocus">Focus match</label><select id="netFocus"></select><button id="netAll" class="outline">Largest connected group</button></div><div id="networkStats"></div><div id="networkGraph"></div><div id="networkTable"></div></article></section>
+ <section class="view" id="network" hidden><article class="panel"><div class="panel-head"><div><h2>Shared match network</h2><p>Connections are observed shared matches, not chromosome triangulation or proof of a common ancestor.</p></div></div><div class="network-toolbar"><div class="net-control"><label for="netFocus">Focus match</label><select id="netFocus"></select><button id="netAll" class="outline">Largest connected group</button></div><div class="net-control"><label for="netSide">Family side (relative to active kit)</label><select id="netSide"><option value="">All sides</option><option>Paternal side</option><option>Maternal side</option><option>Both sides</option><option>Unassigned</option></select><label class="check"><input type="checkbox" id="netBoth" checked> Include both-sides matches</label></div></div><div id="networkStats"></div><div id="networkGraph"></div><div id="networkTable"></div></article></section>
  <section class="view" id="projects" hidden><div class="split"><aside class="panel"><div class="panel-head"><h2>Research projects</h2><button id="newProject" class="primary">+ Project</button></div><div id="projectList"></div></aside><article class="panel" id="projectDetail"></article></div></section>
+<section class="view" id="integrity" hidden><article class="panel"><h2>Data integrity</h2><p class="subtle">Review cleanup lists for the active test kit. No records are merged without your approval.</p><div id="integrityLists"></div><div id="integrityWork"></div></article></section>
 </main>
+<dialog id="mergeDialog"><div class="dialog-head"><h2>Review possible duplicate</h2><button data-close="mergeDialog" class="x">×</button></div><div id="mergeDetail"></div></dialog>
 <dialog id="kitDialog"><form id="kitForm"><div class="dialog-head"><h2>DNA test kit</h2><button type="button" data-close="kitDialog" class="x">×</button></div><label>Kit name<input id="kitName" required placeholder="e.g. My DNA test"></label><label>Testing company<input id="kitCompany" value="AncestryDNA"></label><p class="subtle">Use a separate kit for each consenting relative. Only manually supplied results are stored; no raw DNA or credentials.</p><button class="primary">Save kit</button></form></dialog>
 <dialog id="personDialog"><div class="dialog-head"><h2 id="personTitle">Find a person</h2><button data-close="personDialog" class="x">×</button></div><p>Search by name, birth or death year, or spouse/parent name. Confirm the correct person before linking.</p><input id="personSearch" placeholder="Name, date, family member…"><label class="check"><input id="ancOnly" type="checkbox"> Direct ancestors only</label><div id="personResults"></div></dialog>
 <dialog id="matchDialog"><form id="matchForm"><div class="dialog-head"><h2 id="matchTitle">Add DNA match</h2><button type="button" class="x" data-close="matchDialog">×</button></div><div class="form-grid" id="matchFields"></div><div id="matchGroupFields"></div><button class="primary">Save match</button></form></dialog>
@@ -59,7 +110,7 @@
 <dialog id="dataDialog"><div class="dialog-head"><h2>Data &amp; backup</h2><button data-close="dataDialog" class="x">×</button></div><p id="treeStatus"></p><div class="inline"><button id="backup" class="primary">Download full backup</button><button id="restore" class="outline">Restore backup</button></div><p class="subtle">Backups contain private DNA match and GEDCOM information in readable JSON. Keep them private. Never upload backups to GitHub.</p><hr><div class="panel-head"><h3>Ancestry group definitions</h3><button id="groupImport" class="outline">Import group definitions</button></div><div id="groupList"></div><form id="groupForm" class="inline"><input id="groupCode" aria-label="Group indicator" placeholder="Code" required maxlength="12"><input id="groupName" aria-label="Group name" placeholder="Group name" required><button class="outline">Add group</button></form><p class="subtle">Copied symbols are preserved. Ambiguous codes and hidden +N groups require manual review; the app does not assume a group identity.</p><hr><h3>Test kits</h3><div id="kitList"></div><button id="exportCsv" class="outline">Export current kit CSV</button></dialog>
 <input type="file" id="gedFile" accept=".ged,.gedcom" hidden><input type="file" id="backupFile" accept=".json" hidden><input type="file" id="groupFile" accept=".json" hidden>
 <div id="toast" role="status" aria-live="polite"></div>
-<footer>MatchMapper v1.1.0 · Private research companion · Review relationships before treating them as evidence.</footer>
+<footer>MatchMapper v1.2.0 · Private research companion · Review relationships before treating them as evidence.</footer>
 <script>const MM=(()=>{
 const norm=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const nameKey=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
@@ -196,25 +247,97 @@ function mergeEdge(edges,a,b,cm,relationship,when,source){
  if(!edge.observations.some(o=>o.cm===cm&&o.relationship===relationship&&o.source===source&&o.selectedId===a&&o.sharedId===b))edge.observations.push({cm,relationship,date:when,source,selectedId:a,sharedId:b});
  if(edge.cm!==cm&&!edge.changes.some(x=>x.incoming===cm&&!x.resolved))edge.changes.push({previous:edge.cm,incoming:cm,date:when,source});
 }
-// Relationship wording is directional even though shared cM is symmetric.
-function relationshipTo(edge,selectedId,records=[]){
- if(!edge||![edge.a,edge.b].includes(selectedId))return '';
- const a=records.find(m=>m.id===edge.a),b=records.find(m=>m.id===edge.b);
- const observations=edge.observations||[];
- for(let i=observations.length-1;i>=0;i--){
-  const o=observations[i];let direction=o.selectedId;
-  if(!direction){
-   if(i===0)direction=edge.a; // first legacy observation was created with a=selected
-   else {
-    const label=nameKey(String(o.source||'').split(' · ').slice(1).join(' · '));
-    const matches=[a,b].filter(m=>m&&label&&label===nameKey(m.name));
-    if(matches.length===1)direction=matches[0].id;
-   }
-  }
-  if(direction===selectedId&&o.relationship)return o.relationship;
- }
- return selectedId===edge.a?edge.relationship||'':'';
+// Relationship observations are directional; old observations are only
+// attributed when the original direction is established.
+function directionOf(edge,o,i,records){
+ if(o.selectedId)return o.selectedId;
+ if(i===0)return edge.a;
+ const label=nameKey(String(o.source||'').split(' · ').slice(1).join(' · '));
+ const found=records.filter(m=>m&&[edge.a,edge.b].includes(m.id)&&label&&label===nameKey(m.name));
+ return found.length===1?found[0].id:'';
 }
+function relationshipValues(edge,id,records=[]){
+ const values=(edge.observations||[]).filter((o,i)=>directionOf(edge,o,i,records)===id).map(o=>o.relationship).filter(Boolean);
+ if(id===edge.a&&edge.relationship)values.unshift(edge.relationship);
+ return [...new Set(values)];
+}
+function relationshipTo(edge,id,records=[]){
+ if(!edge||![edge.a,edge.b].includes(id))return '';
+ return edge.relationshipReviews?.[id]?.value||relationshipValues(edge,id,records).at(-1)||'';
+}
+function relationshipSignature(values){return JSON.stringify([...new Set(values)].sort())}
+function autoChoices(state,kitId,parsed){
+ if(!parsed.target||parsed.warnings.length)throw Error(parsed.warnings.join(' ')||'No selected match found.');
+ if(parsed.rows.length&&parsed.target.cm==null)throw Error('A complete selected-match header is needed for automatic import.');
+ if(parsed.page&&(!parsed.rows.length||!parsed.itemsPerPage||parsed.rows.length>parsed.itemsPerPage||parsed.page<parsed.totalPages&&parsed.rows.length!==parsed.itemsPerPage))throw Error('The pasted page appears incomplete. Review the row count.');
+ const records=state.matches.filter(m=>m.kitId===kitId),data=[parsed.target,...parsed.rows],seen=new Set(),seenNames=new Map();
+ return data.map(d=>{
+  const key=nameKey(d.name),prior=seenNames.get(key);
+  if(prior&&(!prior.external||!d.external||prior.external===d.external))throw Error('Repeated name in this paste: '+d.name+'. Review identities.');
+  seenNames.set(key,d);
+  const found=candidates(records,d);
+  const record=found.exact||found.choices[0];
+  if(found.choices.length>1)throw Error('Multiple possible identities for '+d.name+'.');
+  if(!found.exact&&record&&(d.cm==null||record.cm==null||d.cm!==record.cm))throw Error('Name-only identity has a different or missing cM value: '+d.name+'. Review before linking.');
+  if(!record&&records.some(m=>nameKey(m.name)===key&&(!m.external||!d.external)))throw Error('Existing name has conflicting identity details: '+d.name+'.');
+  if(record){if(seen.has(record.id))throw Error('Two pasted rows identify the same match.');seen.add(record.id);return record.id}
+  return 'new';
+ });
+}
+function mergeMatches(state,keepId,dropId){
+ const st=structuredClone(state),a=st.matches.find(m=>m.id===keepId),b=st.matches.find(m=>m.id===dropId);
+ if(!a||!b||a===b||a.kitId!==b.kitId)throw Error('Choose two distinct records in the same kit.');
+ if(a.external&&b.external&&a.external!==b.external)throw Error('Different Ancestry identifiers: these records cannot be merged.');
+ if(a.personRef&&b.personRef&&(a.personRef.uid&&b.personRef.uid?a.personRef.uid!==b.personRef.uid:a.personRef.id!==b.personRef.id))throw Error('Different GEDCOM links. Review and correct those links before merging.');
+ const now=new Date().toISOString(),source='Merged duplicate: '+b.name;
+ const related=st.edges.filter(e=>[e.a,e.b].some(id=>id===a.id||id===b.id));
+ (st.mergeHistory??=[]).push({date:now,keepId,dropId,records:[structuredClone(a),structuredClone(b)],edges:structuredClone(related),imports:structuredClone(st.imports.filter(x=>x.targetId===dropId)),projects:structuredClone(st.projects.filter(p=>p.matchIds.includes(dropId)))});
+ const uniq=xs=>[...new Set(xs)],objects=xs=>[...new Map(xs.map(x=>[JSON.stringify(x),x])).values()];
+ const changes=[...(a.changes||[]),...(b.changes||[])];
+ // Keep the selected survivor's values, record competing values for review.
+ for(const k of ['name','alias','cm','segments','percent','relationship','side','tree','manager','url','external','profile','connectedTree','commonAncestor']){
+  if(b[k]==null||b[k]==='')continue;
+  if(a[k]==null||a[k]==='')a[k]=b[k];
+  else if(a[k]!==b[k])changes.push({field:k,previous:a[k],incoming:b[k],date:now,source});
+ }
+ a.changes=objects(changes);
+ a.notes=uniq([a.notes,b.notes].filter(Boolean)).join('\n\n');
+ for(const k of ['surnames','locations'])a[k]=uniq([a[k],b[k]].filter(Boolean)).join('; ');
+ for(const k of ['codes','groupIds'])a[k]=uniq([...(a[k]||[]),...(b[k]||[])]);
+ a.ancestryNotes=objects([...(a.ancestryNotes||[]),...(b.ancestryNotes||[])]);
+ a.favorite=!!(a.favorite||b.favorite);a.starred=!!(a.starred||b.starred);
+ a.hiddenGroups=Math.max(a.hiddenGroups||0,b.hiddenGroups||0);
+ a.personRef=a.personRef||b.personRef;
+ const statusOrder=['Unreviewed','In progress','Possible connection','Connected to tree','Research complete'];
+ if(statusOrder.indexOf(b.status)>statusOrder.indexOf(a.status))a.status=b.status;
+ a.groupResolutions={...(b.groupResolutions||{}),...(a.groupResolutions||{})};
+ const mapId=id=>id===dropId?keepId:id,byPair=new Map();
+ for(const edge of st.edges){
+  if(![edge.a,edge.b].some(id=>id===keepId||id===dropId)){byPair.set(edge.key,edge);continue}
+  const e=structuredClone(edge),records=state.matches.filter(m=>[edge.a,edge.b].includes(m.id));
+  e.observations=(edge.observations||[]).map((o,i)=>{let d=directionOf(edge,o,i,records);return {...o,selectedId:d?mapId(d):'unknown',sharedId:d===edge.a?mapId(edge.b):d===edge.b?mapId(edge.a):'unknown'}});
+  // Preserve older stored relationship even on edges without observations.
+  if(edge.relationship&&!e.observations.some(o=>o.selectedId===mapId(edge.a)&&o.relationship===edge.relationship))e.observations.unshift({relationship:edge.relationship,cm:edge.cm,selectedId:mapId(edge.a),sharedId:mapId(edge.b),date:now,source:'Prior saved relationship'});
+  e.a=mapId(e.a);e.b=mapId(e.b);if(e.a===e.b)continue;
+  e.key=pairKey(e.a,e.b);
+  e.relationshipReviews=Object.fromEntries(Object.entries(e.relationshipReviews||{}).map(([k,v])=>[mapId(k),v]));
+  const old=byPair.get(e.key);
+  if(!old)byPair.set(e.key,e);
+  else {
+   old.observations=objects([...old.observations,...e.observations]);
+   old.changes=objects([...(old.changes||[]),...(e.changes||[])]);
+   if(old.cm!==e.cm)old.changes.push({previous:old.cm,incoming:e.cm,date:now,source});
+   for(const [k,v] of Object.entries(e.relationshipReviews||{})){if(!old.relationshipReviews[k])old.relationshipReviews[k]=v;else if(old.relationshipReviews[k].value!==v.value)delete old.relationshipReviews[k]}
+  }
+ }
+ st.edges=[...byPair.values()];st.matches=st.matches.filter(m=>m.id!==dropId);
+ st.imports.forEach(x=>x.targetId=mapId(x.targetId));st.projects.forEach(p=>p.matchIds=uniq(p.matchIds.map(mapId)));
+ // Reviewed distinct-pair decisions are preserved, except for the merged pair.
+ st.notDuplicates=uniq((st.notDuplicates||[]).map(k=>k.split('|').map(mapId)).filter(([x,y])=>x!==y).map(([x,y])=>pairKey(x,y)));
+ st.linkReviewed=uniq((st.linkReviewed||[]).map(k=>{const [x,y,p]=k.split('|');return mapId(x)===mapId(y)?null:pairKey(mapId(x),mapId(y))+'|'+p}).filter(Boolean));
+ return st;
+}
+function sideMatches(m,side,includeBoth=true){return !side||(side==='Unassigned'? !m.side||m.side==='Unassigned':m.side===side||includeBoth&&['Maternal side','Paternal side'].includes(side)&&m.side==='Both sides')}
 function applyImport(state,kitId,parsed,choices,raw){
  if(parsed.warnings.length)throw Error(parsed.warnings.join(' '));
  let state2=structuredClone(state),kit=state2.kits.find(k=>k.id===kitId);
@@ -237,11 +360,11 @@ function applyImport(state,kitId,parsed,choices,raw){
  return {state:state2,targetId:target.id,duplicate:false};
 }
 function clusters(matches,edges){const by=new Map(matches.map(m=>[m.id,m])),adj=new Map(matches.map(m=>[m.id,[]]));for(const e of edges)if(by.has(e.a)&&by.has(e.b)){adj.get(e.a).push(e.b);adj.get(e.b).push(e.a)}let seen=new Set(),out=[];for(const m of matches){if(seen.has(m.id))continue;let q=[m.id];seen.add(m.id);for(let i=0;i<q.length;i++)for(let n of adj.get(q[i]))if(!seen.has(n)){seen.add(n);q.push(n)}out.push(q.map(x=>by.get(x)))}return out.sort((a,b)=>b.length-a.length)}
-return {norm,nameKey,uid,year,num,safeLink,linkInfo,parsePaste,parseGedcom,personRef,resolvePerson,ancestors,commonAncestors,relationLabel,candidates,pairKey,initial,pageFingerprint,applyImport,clusters,relationshipTo};
+return {norm,nameKey,uid,year,num,safeLink,linkInfo,parsePaste,parseGedcom,personRef,resolvePerson,ancestors,commonAncestors,relationLabel,candidates,pairKey,initial,pageFingerprint,applyImport,clusters,relationshipTo,directionOf,relationshipValues,relationshipSignature,autoChoices,mergeMatches,sideMatches};
 })();if(typeof module!=='undefined')module.exports=MM;
 </script><script>const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),fmt=x=>x==null?'—':Number(x).toLocaleString(undefined,{maximumFractionDigits:2}),dt=s=>s?new Date(s).toLocaleDateString():'',tag=(t,c='')=>'<span class="tag '+c+'">'+esc(t)+'</span>',btn=(text,act,id='',cls='outline')=>'<button type="button" class="'+cls+'" data-act="'+act+'" data-id="'+esc(id)+'">'+esc(text)+'</button>';
 const statuses=['Unreviewed','In progress','Possible connection','Connected to tree','Research complete'];
-let state=MM.initial(),db=null,chain=Promise.resolve(),tab='overview',selected=null,project=null,matchPage=0,personMode='',matchEdit=null,projectEdit=null,preview=null,pasteLinks=[],richPasteText='',netSelected='',toastTimer;
+let state=MM.initial(),db=null,chain=Promise.resolve(),tab='overview',selected=null,project=null,matchPage=0,personMode='',matchEdit=null,projectEdit=null,preview=null,pasteLinks=[],richPasteText='',netSelected='',toastTimer,importBusy=false,ready=false,integrityList='duplicates',integrityPage=0,integrityRows=[],mergePair=null;
 const kit=()=>state.kits.find(k=>k.id===state.activeKit),matches=()=>state.matches.filter(m=>m.kitId===state.activeKit),byId=id=>state.matches.find(m=>m.id===id),edges=()=>{const ids=new Set(matches().map(m=>m.id));return state.edges.filter(e=>ids.has(e.a)&&ids.has(e.b))},person=m=>MM.resolvePerson(state.tree,m?.personRef),home=()=>MM.resolvePerson(state.tree,kit()?.homeRef);
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),5500)}
 function openDB(){return new Promise((r,j)=>{let q=indexedDB.open('matchmapper-v1',1);q.onupgradeneeded=()=>q.result.createObjectStore('state');q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)})}
@@ -250,7 +373,7 @@ function save(){if(!db){toast('Browser storage unavailable. Download a backup be
 function defaultKit(){if(!state.kits.length){let k={id:MM.uid(),name:'My DNA test',company:'AncestryDNA',homeRef:null,external:''};state.kits.push(k);state.activeKit=k.id}if(!kit())state.activeKit=state.kits[0].id;}
 function setTab(name){tab=name;document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!==name);document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('active',x.dataset.tab===name));render()}
 function choiceOptions(ls,val){return ls.map(([v,t])=>'<option value="'+esc(v)+'" '+(v===val?'selected':'')+'>'+esc(t)+'</option>').join('')}
-function groupNames(m){let out=[];for(let code of m.codes||[]){let g=state.groups.filter(x=>x.code===code);if(g.length===1)out.push({id:g[0].id,label:g[0].name});else if(g.length>1)out.push({id:'',label:code+' · ambiguous'});else out.push({id:'',label:'Group '+code})}for(let id of m.groupIds||[]){let g=state.groups.find(x=>x.id===id);if(g&&!out.some(x=>x.id===id))out.push({id,label:g.name})}return out}
+function groupNames(m){let out=[];for(let code of m.codes||[]){let g=state.groups.filter(x=>x.code===code);if(g.length===1)out.push({id:g[0].id,label:g[0].name});else if(g.length>1){const assigned=g.filter(x=>(m.groupIds||[]).includes(x.id));if(assigned.length===1)out.push({id:assigned[0].id,label:assigned[0].name});else out.push({id:'',label:code+' · ambiguous'});}else out.push({id:'',label:'Group '+code})}for(let id of m.groupIds||[]){let g=state.groups.find(x=>x.id===id);if(g&&!out.some(x=>x.id===id))out.push({id,label:g.name})}return out}
 function openChanges(m){return (m.changes||[]).filter(x=>!x.resolved).length}
 function noteText(m){return (m.ancestryNotes||[]).map(x=>x.text).join('\n')}
 function noteBranches(m){return (m.ancestryNotes||[]).flatMap(n=>n.text.split('\n').filter(x=>x.includes('>')).map(x=>{let a=x.split('>').map(s=>s.trim()).filter(Boolean);return {couple:a[0],branch:a[1]||'',path:x}}))}
@@ -272,7 +395,7 @@ function render(){
  $('kit').innerHTML=choiceOptions(state.kits.map(x=>[x.id,x.name]),state.activeKit);
  $('homeInfo').textContent=home()?'Home: '+home().name:k.homeRef?'Home link needs review':'No home person selected';
  $('metrics').innerHTML=[['DNA matches',ms.length,'Current test kit'],['Linked to GEDCOM',connected,'Reviewed person links'],['Shared connections',edges().length,'Observed match pairs'],['Research complete',ms.filter(m=>m.status==='Research complete').length,'Your progress'],['GEDCOM people',state.tree?Object.keys(state.tree.people).length:0,state.treeFile?.name||'Not imported']].map(([t,n,s])=>'<div class="metric"><span>'+esc(t)+'</span><b>'+fmt(n)+'</b><small>'+esc(s)+'</small></div>').join('');
- if(tab==='overview')renderOverview();if(tab==='matches')renderMatches();if(tab==='import')renderImportProgress();if(tab==='network')renderNetwork();if(tab==='projects')renderProjects();
+ if(tab==='overview')renderOverview();if(tab==='matches')renderMatches();if(tab==='import'){ $('autoImport').checked=state.autoImport!==false;renderImportProgress()}if(tab==='network')renderNetwork();if(tab==='projects')renderProjects();if(tab==='integrity')renderIntegrity();
 }
 function renderOverview(){
  const ms=matches(),unlinked=ms.filter(x=>!person(x)),changed=ms.filter(x=>openChanges(x)),pages=ms.filter(x=>{let p=progress(x.id);return p.total&&p.done.size<p.total});
@@ -298,10 +421,10 @@ function renderDetail(){
  let hintBranches=branchSummary(links.map(x=>x.m)).slice(0,5),anchors=links.filter(x=>person(x.m)).slice(0,20);
  const aliasClue=noteBranches(m).flatMap(x=>{let tail=x.path.split('>').at(-1).trim(),match=tail.match(/^(.*?)\s*=\s*(.+)$/);return match&&MM.nameKey(match[1])===MM.nameKey(m.name)?[match[2]]:[]})[0];
  const cc=(m.changes||[]).map((x,i)=>x.resolved?'':'<div class="well"><strong>'+esc(x.field)+'</strong><br>Saved: '+esc(x.previous)+' · New: '+esc(x.incoming)+'<div class="inline">'+btn('Keep saved','changeKeep',i)+btn('Use new value','changeAccept',i,'primary')+'</div></div>').join('');
- const linkRows=links.map(({edge,m:x})=>'<tr><td>'+btn(x.alias||x.name,'openMatch',x.id,'link')+(person(x)?tag('Tree linked','ok'):'')+'</td><td>'+fmt(x.cm)+'</td><td>'+esc(x.relationship||'—')+'</td><td>'+fmt(edge.cm)+'</td><td>'+esc(relationshipTo(edge,m.id))+'</td><td>'+ (edge.changes.some(y=>!y.resolved)?btn('Review values','edgeReview',edge.key):'')+'</td></tr>').join('');
+ const linkRows=links.map(({edge,m:x})=>'<tr><td>'+btn(x.alias||x.name,'openMatch',x.id,'link')+(person(x)?tag('Tree linked','ok'):'')+'</td><td>'+fmt(x.cm)+'</td><td>'+esc(x.relationship||'—')+'</td><td>'+fmt(edge.cm)+'</td><td>'+esc(relationshipTo(edge,m.id))+'</td></tr>').join('');
  let candidateNames=state.tree&&m.surnames?m.surnames.split(/[,;\n]+/).map(MM.norm).filter(Boolean):[],locs=state.tree&&m.locations?m.locations.split(/[,;\n]+/).map(MM.norm).filter(Boolean):[];
  let treeSuggestions=state.tree&&(candidateNames.length||locs.length)?Object.values(state.tree.people).filter(p=>candidateNames.includes(MM.norm(p.surname))||locs.some(l=>p.places.some(x=>MM.norm(x).includes(l)))).slice(0,20):[];
- $('matchDetail').innerHTML='<div class="detail-head"><div><h2>'+esc(p?.name||m.alias||m.name)+'</h2><small>'+esc(((p||m.alias)?'Ancestry: '+m.name+' · ':'')+(m.manager?'Managed by '+m.manager+' · ':'')+(m.side||'Side not recorded'))+'</small><div>'+tag(m.status,m.status==='Research complete'?'ok':'')+(m.starred?tag('Ancestry starred'):'' )+'</div></div><div class="detail-actions">'+btn(m.favorite?'★ Favorited':'☆ Favorite','favorite',m.id)+btn('Edit','editMatch',m.id)+btn('Network','network',m.id)+(ancestry?'<a class="outline" style="padding:8px;border:1px solid var(--line);border-radius:7px" target="_blank" rel="noopener noreferrer" href="'+esc(ancestry)+'">Ancestry</a>':'')+'</div></div><div class="match-metrics"><div><small>Shared DNA</small><b>'+fmt(m.cm)+' cM</b></div><div><small>Segments</small><b>'+fmt(m.segments)+'</b></div><div><small>Predicted relationship</small><b style="font-size:15px">'+esc(m.relationship||'—')+'</b></div></div><div class="cols"><div><h3>GEDCOM connection</h3>'+(p?'<div class="well"><strong>'+esc(p.name)+'</strong><br><small>'+esc([p.birth,p.death].filter(Boolean).join(' – '))+'</small><div>'+btn('Change link','personLink',m.id)+btn('Unlink','unlink',m.id)+'</div></div>':(m.personRef?'<p class="warntext">The previous GEDCOM link no longer matches. Please review it.</p>':'<p class="subtle">No reviewed tree connection recorded.</p>')+btn('Link GEDCOM person','personLink',m.id,'primary'))+'</div><div><h3>Ancestry details</h3>'+tag(m.tree||'Tree availability unknown')+(m.commonAncestor?tag('Ancestry common ancestor'):'' )+(m.connectedTree?tag('Ancestry tree-linked'):'' )+'<div>'+groups.map(g=>tag(g.label,g.id?'':'warn')).join('')+'</div>'+(m.hiddenGroups?'<p class="subtle">+'+m.hiddenGroups+' additional group indicators (unidentified)</p>':'')+(otherKits.length?'<h3>Other test kits</h3>'+otherKits.map(x=>'<p>'+esc(state.kits.find(k=>k.id===x.kitId)?.name)+' · '+fmt(x.cm)+' cM</p>').join(''):'')+'</div></div>'+(rel.length?'<section class="ancestor-section"><h3>Closest recorded common ancestors</h3><div class="well">'+rel.slice(0,6).map(x=>'<details class="ancestor-path"><summary><strong>'+esc(x.person.name)+'</strong> <span class="subtle">· '+esc(x.relationship)+'</span></summary><p><b>Kit:</b> '+esc(x.pathA.map(id=>state.tree.people[id]?.name).join(' → '))+'</p><p><b>Selected match:</b> '+esc(x.pathB.map(id=>state.tree.people[id]?.name).join(' → '))+'</p></details>').join('')+'<small>Based on GEDCOM parent links; not a DNA conclusion.</small></div></section>':'')+'<h3>Research notes</h3><div class="well note">'+esc(m.notes||'No personal notes yet.')+'</div><h3>Copied Ancestry notes</h3>'+(aliasClue&&!m.alias&&!p?'<div class="notice">Possible name from your note: '+esc(aliasClue)+'. Review and enter as the known name in Edit.</div>':'')+((m.ancestryNotes||[]).map(x=>'<div class="well note">'+esc(x.text)+'<br><small>'+esc(x.source)+' · '+dt(x.date)+'</small></div>').join('')||'<p class="subtle">None recorded.</p>')+(cc?'<h3>Conflicting imported values</h3>'+cc:'')+'<h3>Research clues</h3><p class="subtle">These associations are leads, not proof. Known links and notes help prioritize branches.</p>'+(hintBranches.length?hintBranches.map(x=>'<div class="group-row"><span>'+esc(x.couple)+' → '+esc(x.branch)+'</span>'+tag(x.ids.size+' mutual matches')+'</div>').join(''):'<p class="subtle">Import shared match notes for branch clues.</p>')+(anchors.length?'<details><summary>'+anchors.length+' known GEDCOM-linked shared matches</summary>'+anchors.map(a=>'<p>'+esc(a.m.name)+' · '+fmt(a.edge.cm)+' cM to selected match · '+esc(person(a.m)?.name)+'</p>').join('')+'</details>':'')+(treeSuggestions.length?'<details><summary>GEDCOM surname/location leads (up to 20)</summary>'+treeSuggestions.map(p=>'<div class="group-row"><span>'+esc(p.name)+' · '+esc([MM.year(p.birth),MM.year(p.death)].filter(Boolean).join('–'))+'<br><small>'+esc(p.places.slice(0,2).join(' · '))+'</small></span></div>').join('')+'</details>':'')+'<h3>Research projects</h3><div class="inline">'+state.projects.filter(p=>p.kitId===state.activeKit).map(p=>btn((p.matchIds.includes(m.id)?'✓ ':'+ ')+p.name,'toggleProject',p.id)).join('')+btn('New project','newProject')+'</div><h3>Shared matches</h3><details class="import-coverage"><summary>Import progress</summary>'+progressHtml(m.id)+btn('Import another page','importFor',m.id,'primary')+'</details><div class="table-scroll shared-table" tabindex="0" role="region" aria-label="Shared matches with sticky column headings">'+(links.length?'<table><thead><tr><th rowspan="2" scope="col">Shared match</th><th colspan="2" scope="colgroup">To kit</th><th colspan="2" scope="colgroup">To selected match</th><th rowspan="2" scope="col">Review</th></tr><tr><th scope="col">cM</th><th scope="col">Predicted relationship to kit</th><th scope="col">cM</th><th scope="col">Predicted relationship to selected</th></tr></thead><tbody>'+linkRows+'</tbody></table>':'<p class="subtle">No shared match observations collected.</p>')+'</div><hr>'+btn('Delete match','deleteMatch',m.id,'danger');
+ $('matchDetail').innerHTML='<div class="detail-head"><div><h2>'+esc(p?.name||m.alias||m.name)+'</h2><small>'+esc(((p||m.alias)?'Ancestry: '+m.name+' · ':'')+(m.manager?'Managed by '+m.manager+' · ':'')+(m.side||'Side not recorded'))+'</small><div>'+tag(m.status,m.status==='Research complete'?'ok':'')+(m.starred?tag('Ancestry starred'):'' )+'</div></div><div class="detail-actions">'+btn(m.favorite?'★ Favorited':'☆ Favorite','favorite',m.id)+btn('Edit','editMatch',m.id)+btn('Network','network',m.id)+(ancestry?'<a class="outline" style="padding:8px;border:1px solid var(--line);border-radius:7px" target="_blank" rel="noopener noreferrer" href="'+esc(ancestry)+'">Ancestry</a>':'')+'</div></div><div class="match-metrics"><div><small>Shared DNA</small><b>'+fmt(m.cm)+' cM</b></div><div><small>Segments</small><b>'+fmt(m.segments)+'</b></div><div><small>Predicted relationship</small><b style="font-size:15px">'+esc(m.relationship||'—')+'</b></div></div><div class="cols"><div><h3>GEDCOM connection</h3>'+(p?'<div class="well"><strong>'+esc(p.name)+'</strong><br><small>'+esc([p.birth,p.death].filter(Boolean).join(' – '))+'</small><div>'+btn('Change link','personLink',m.id)+btn('Unlink','unlink',m.id)+'</div></div>':(m.personRef?'<p class="warntext">The previous GEDCOM link no longer matches. Please review it.</p>':'<p class="subtle">No reviewed tree connection recorded.</p>')+btn('Link GEDCOM person','personLink',m.id,'primary'))+'</div><div><h3>Ancestry details</h3>'+tag(m.tree||'Tree availability unknown')+(m.commonAncestor?tag('Ancestry common ancestor'):'' )+(m.connectedTree?tag('Ancestry tree-linked'):'' )+'<div>'+groups.map(g=>tag(g.label,g.id?'':'warn')).join('')+'</div>'+(m.hiddenGroups?'<p class="subtle">+'+m.hiddenGroups+' additional group indicators (unidentified)</p>':'')+(otherKits.length?'<h3>Other test kits</h3>'+otherKits.map(x=>'<p>'+esc(state.kits.find(k=>k.id===x.kitId)?.name)+' · '+fmt(x.cm)+' cM</p>').join(''):'')+'</div></div>'+(rel.length?'<section class="ancestor-section"><h3>Closest recorded common ancestors</h3><div class="well">'+rel.slice(0,6).map(x=>'<details class="ancestor-path"><summary><strong>'+esc(x.person.name)+'</strong> <span class="subtle">· '+esc(x.relationship)+'</span></summary><p><b>Kit:</b> '+esc(x.pathA.map(id=>state.tree.people[id]?.name).join(' → '))+'</p><p><b>Selected match:</b> '+esc(x.pathB.map(id=>state.tree.people[id]?.name).join(' → '))+'</p></details>').join('')+'<small>Based on GEDCOM parent links; not a DNA conclusion.</small></div></section>':'')+'<h3>Research notes</h3><div class="well note">'+esc(m.notes||'No personal notes yet.')+'</div><h3>Copied Ancestry notes</h3>'+(aliasClue&&!m.alias&&!p?'<div class="notice">Possible name from your note: '+esc(aliasClue)+'. Review and enter as the known name in Edit.</div>':'')+((m.ancestryNotes||[]).map(x=>'<div class="well note">'+esc(x.text)+'<br><small>'+esc(x.source)+' · '+dt(x.date)+'</small></div>').join('')||'<p class="subtle">None recorded.</p>')+(cc?'<p>'+btn(openChanges(m)+' imported values to review','integrityGo',(m.changes||[]).some(c=>!c.resolved&&c.field==='cm')?'cm':(m.changes||[]).some(c=>!c.resolved&&c.field==='relationship')?'relationship':'other')+'</p>':'')+'<h3>Research clues</h3><p class="subtle">These associations are leads, not proof. Known links and notes help prioritize branches.</p>'+(hintBranches.length?hintBranches.map(x=>'<div class="group-row"><span>'+esc(x.couple)+' → '+esc(x.branch)+'</span>'+tag(x.ids.size+' mutual matches')+'</div>').join(''):'<p class="subtle">Import shared match notes for branch clues.</p>')+(anchors.length?'<details><summary>'+anchors.length+' known GEDCOM-linked shared matches</summary>'+anchors.map(a=>'<p>'+esc(a.m.name)+' · '+fmt(a.edge.cm)+' cM to selected match · '+esc(person(a.m)?.name)+'</p>').join('')+'</details>':'')+(treeSuggestions.length?'<details><summary>GEDCOM surname/location leads (up to 20)</summary>'+treeSuggestions.map(p=>'<div class="group-row"><span>'+esc(p.name)+' · '+esc([MM.year(p.birth),MM.year(p.death)].filter(Boolean).join('–'))+'<br><small>'+esc(p.places.slice(0,2).join(' · '))+'</small></span></div>').join('')+'</details>':'')+'<h3>Research projects</h3><div class="inline">'+state.projects.filter(p=>p.kitId===state.activeKit).map(p=>btn((p.matchIds.includes(m.id)?'✓ ':'+ ')+p.name,'toggleProject',p.id)).join('')+btn('New project','newProject')+'</div><h3>Shared matches</h3><details class="import-coverage"><summary>Import progress</summary>'+progressHtml(m.id)+btn('Import another page','importFor',m.id,'primary')+'</details><div class="table-scroll shared-table" tabindex="0" role="region" aria-label="Shared matches with sticky column headings">'+(links.length?'<table><colgroup><col class="match-col"><col class="cm-col"><col class="rel-col"><col class="cm-col"><col class="rel-col"></colgroup><thead><tr><th rowspan="2" scope="col">Shared match</th><th colspan="2" scope="colgroup">To kit</th><th colspan="2" scope="colgroup">To selected match</th></tr><tr><th scope="col">cM</th><th scope="col">Predicted relationship</th><th scope="col">cM</th><th scope="col">Predicted relationship</th></tr></thead><tbody>'+linkRows+'</tbody></table>':'<p class="subtle">No shared match observations collected.</p>')+'</div><hr>'+btn('Delete match','deleteMatch',m.id,'danger');
 }
 function resetFilters(){specialFilter='';$('matchSearch').value='';$('statusFilter').value='';$('sideFilter').value='';$('groupFilter').value='';$('favFilter').checked=false;matchPage=0}
 function selectMatch(id){selected=id;resetFilters();setTab('matches')}
@@ -322,24 +445,206 @@ function renderPreview(){
  $('confirmImport').onchange=updateImportButton;$('saveImport').onclick=commitImport;renderImportProgress();
 }
 function updateImportButton(){$('saveImport').disabled=!$('confirmImport').checked||preview.choices.some(x=>!x)}
-async function commitImport(){try{let p=preview;const result=MM.applyImport(state,state.activeKit,p.parsed,p.choices,$('pasteBox').value);if(result.duplicate){toast('This exact page is already imported. Nothing duplicated.');return}state=result.state;selected=result.targetId;await save();$('pasteBox').value='';pasteLinks=[];preview=null;$('preview').hidden=true;render();toast('Saved '+p.parsed.rows.length+' shared matches. Ready for the next page.')}catch(e){toast('Import stopped: '+e.message)}}
+function importStatus(message,kind='ok'){$('importResult').hidden=false;$('importResult').className='import-result '+kind;$('importResult').textContent=message}
+function parsedPaste(raw){return MM.parsePaste(raw,raw.replace(/\r\n/g,'\n').trim()===richPasteText.replace(/\r\n/g,'\n').trim()?pasteLinks:[])}
+function recordIssue(raw,message){
+ const list=state.importIssues??=[];const old=list.find(x=>x.kitId===state.activeKit&&x.raw===raw&&!x.resolved);
+ if(old){old.message=message;old.links=structuredClone(pasteLinks)}else list.push({id:MM.uid(),kitId:state.activeKit,raw,links:structuredClone(pasteLinks),message,date:new Date().toISOString()});
+ return save();
+}
+function finishPaste(){ $('pasteBox').value='';pasteLinks=[];richPasteText='';preview=null;$('preview').hidden=true;$('pasteHint').textContent='';$('pasteBox').focus?.()}
+async function commitImport(){
+ if(importBusy||!preview)return;importBusy=true;
+ $('pasteBox').readOnly=true;$('parseBtn').disabled=true;$('clearPaste').disabled=true;$('kit').disabled=true;
+ const raw=$('pasteBox').value, p=preview,old=state,kitId=state.activeKit;
+ const differenceCount=s=>s.matches.filter(m=>m.kitId===kitId).reduce((n,m)=>n+(m.changes||[]).filter(c=>!c.resolved).length,0)+s.edges.reduce((n,e)=>n+(e.changes||[]).filter(c=>!c.resolved).length,0);const beforeDifferences=differenceCount(old);
+ try{
+  const result=MM.applyImport(state,kitId,p.parsed,p.choices,raw);
+  if(!result.duplicate){state=result.state;selected=result.targetId}else{selected=p.choices[0]}
+  for(const x of state.importIssues||[])if(x.kitId===kitId&&x.raw===raw&&!x.resolved)x.resolved='imported';
+  if(!await save()){state=old;throw Error('Local save failed. The paste is retained; download a backup before closing.')}
+  let page=p.parsed.page?'Page '+p.parsed.page+' of '+p.parsed.totalPages:'Match details';
+  const created=result.duplicate?0:state.matches.length-old.matches.length,addedDifferences=Math.max(0,differenceCount(state)-beforeDifferences);
+  const coverage=progress(selected),next=pageCoverage(coverage.total,coverage.done).next;
+  finishPaste();render();
+  importStatus(result.duplicate?page+' already imported. Nothing duplicated.':page+' saved · '+p.parsed.rows.length+' shared matches · '+created+' new records · '+(p.parsed.rows.length+1-created)+' existing records (including selected match).'+(addedDifferences?' '+addedDifferences+' changed values queued in Data integrity.':'')+(next?' Next missing page: '+next+'.':'')+' Ready for the next paste.');
+ }catch(e){importStatus('Import stopped: '+e.message,'warn');await recordIssue(raw,e.message);renderPreview()}
+ finally{importBusy=false;$('pasteBox').readOnly=false;$('parseBtn').disabled=false;$('clearPaste').disabled=false;$('kit').disabled=false}
+}
+async function autoPaste(){
+ if(importBusy)return;
+ const raw=$('pasteBox').value;const parsed=parsedPaste(raw);preview={parsed,choices:[]};
+ try{
+  // Exact repeats can be skipped even when a saved cM has subsequently changed.
+  const candidates=parsed.target?MM.candidates(matches(),parsed.target):{choices:[]};
+  const id=candidates.choices.length===1?candidates.choices[0].id:null;
+  const repeated=!parsed.warnings.length&&id&&state.imports.some(x=>x.kitId===state.activeKit&&x.targetId===id&&x.fingerprint===MM.pageFingerprint(parsed));
+  preview.choices=repeated?[id]:MM.autoChoices(state,state.activeKit,parsed);
+  await commitImport();
+ }catch(e){importStatus('Needs review: '+e.message,'warn');renderPreview();await recordIssue(raw,e.message)}
+}
 function htmlLinks(html){let out=[];for(let m of String(html||'').matchAll(/<a\b[^>]*\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')[^>]*>([\s\S]*?)<\/a>/gi)){let url=MM.safeLink(m[1]||m[2]);let label=m[3].replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').trim();if(url&&label)out.push({url,label})}return out}
-$('pasteBox').addEventListener('paste',e=>{pasteLinks=htmlLinks(e.clipboardData?.getData('text/html'));richPasteText=e.clipboardData?.getData('text/plain')||'';$('pasteHint').textContent=pasteLinks.length?'Recognized '+pasteLinks.length+' Ancestry links in clipboard.':'Plain-text paste detected; verify name-only identities.'});
+$('pasteBox').addEventListener('paste',e=>{
+ if(importBusy||!ready){e.preventDefault();toast('Please wait for MatchMapper to finish loading or saving.');return}
+ pasteLinks=htmlLinks(e.clipboardData?.getData('text/html'));richPasteText=e.clipboardData?.getData('text/plain')||'';
+ $('pasteHint').textContent=pasteLinks.length?'Recognized '+pasteLinks.length+' Ancestry links in clipboard.':'Plain text; identities checked by name and cM.';
+ if($('autoImport').checked&&richPasteText){e.preventDefault();$('pasteBox').value=richPasteText;autoPaste()}
+});
+$('autoImport').onchange=()=>{state.autoImport=$('autoImport').checked;save()};
 $('pasteBox').oninput=()=>{preview=null;$('preview').hidden=true};
-$('parseBtn').onclick=()=>{let raw=$('pasteBox').value;preview={parsed:MM.parsePaste(raw,raw.replace(/\r\n/g,'\n').trim()===richPasteText.replace(/\r\n/g,'\n').trim()?pasteLinks:[]),choices:[]};renderPreview()};
-$('clearPaste').onclick=()=>{$('pasteBox').value='';pasteLinks=[];preview=null;$('preview').hidden=true;$('pasteHint').textContent='';renderImportProgress()};
+$('parseBtn').onclick=()=>{if(importBusy)return;let raw=$('pasteBox').value;preview={parsed:parsedPaste(raw),choices:[]};renderPreview()};
+$('clearPaste').onclick=()=>{if(importBusy)return;finishPaste();$('importResult').hidden=true;renderImportProgress()};
 function renderNetwork(){
- const ms=matches(),es=edges(),components=MM.clusters(ms,es);$('netFocus').innerHTML=choiceOptions([['','Largest connected group'],...ms.map(m=>[m.id,m.name+' · '+fmt(m.cm)+' cM'])],netSelected);
- let focus=byId(netSelected),members=focus? [focus,...relatedList(focus.id).map(x=>x.m)]:components[0]||[];
+ const side=$('netSide').value,both=$('netBoth').checked,ms=matches().filter(m=>MM.sideMatches(m,side,both)),allowed=new Set(ms.map(m=>m.id)),es=edges().filter(e=>allowed.has(e.a)&&allowed.has(e.b)),components=MM.clusters(ms,es);if(netSelected&&!allowed.has(netSelected))netSelected='';$('netBoth').disabled=!['Maternal side','Paternal side'].includes(side);$('netFocus').innerHTML=choiceOptions([['','Largest connected group'],...ms.map(m=>[m.id,m.name+' · '+fmt(m.cm)+' cM'])],netSelected);
+ let focus=ms.find(m=>m.id===netSelected),members=focus?[focus,...relatedList(focus.id).map(x=>x.m).filter(m=>allowed.has(m.id))]:components[0]||[];
  $('networkStats').innerHTML='<div class="inline">'+tag(ms.length+' matches')+tag(es.length+' observed pair links')+tag(components.filter(c=>c.length>1).length+' connected groups')+'</div><p class="subtle">Connected groups are graph components; a bridge match can connect several family lines. Unobserved pairs are unknown, not zero DNA.</p>';
- if(!members.length){$('networkGraph').innerHTML='<div class="empty">Import shared matches to populate the network.</div>';$('networkTable').innerHTML='';return}
+ if(!members.length){$('networkGraph').innerHTML='<div class="empty">No matches for this filter. Choose another family side or import shared matches.</div>';$('networkTable').innerHTML='';return}
  const ordered=members.slice(0,36),ids=new Set(ordered.map(x=>x.id)),small=es.filter(e=>ids.has(e.a)&&ids.has(e.b)),w=960,h=500,center={x:480,y:250},pos=new Map();ordered.forEach((m,i)=>{if(focus&&i===0)pos.set(m.id,center);else{const j=focus?i-1:i,n=focus?ordered.length-1:ordered.length,a=2*Math.PI*j/Math.max(1,n)-Math.PI/2;let r=n>18?(j%2?0.81:1):1;pos.set(m.id,{x:480+375*r*Math.cos(a),y:250+190*r*Math.sin(a)})}});
  const colors={'Paternal side':'#3e77b4','Maternal side':'#a376b5','Both sides':'#448d88','Unassigned':'#8996a5'};
- $('networkGraph').innerHTML='<div class="network-box"><svg viewBox="0 0 960 500" role="img" aria-label="Observed DNA shared match connections">'+small.map(e=>{let a=pos.get(e.a),b=pos.get(e.b);return '<line x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke="#a5bfd5" stroke-width="'+Math.min(4,1+Math.log10(1+(e.cm||0)))+'" opacity=".67"><title>'+esc(byId(e.a).name+' ↔ '+byId(e.b).name+' · '+fmt(e.cm)+' cM')+'</title></line>'}).join('')+ordered.map(m=>{let p=pos.get(m.id),short=(m.alias||m.name).slice(0,21);return '<g class="network-node" data-act="openMatch" data-id="'+esc(m.id)+'" tabindex="0" role="button" aria-label="'+esc(m.name)+'"><circle cx="'+p.x+'" cy="'+p.y+'" r="'+(focus?.id===m.id?20:9)+'" fill="'+(colors[m.side]||colors.Unassigned)+'" stroke="#fff" stroke-width="2"/><text x="'+p.x+'" y="'+(p.y-15)+'" text-anchor="middle" fill="#253b51">'+esc(short)+'</text><title>'+esc(m.name+' · '+fmt(m.cm)+' cM to kit')+'</title></g>'}).join('')+'</svg></div><div class="inline">'+Object.entries(colors).map(([label,color])=>'<span><span style="color:'+color+'">●</span> '+esc(label)+'</span>').join('')+'</div><p class="subtle">Showing '+ordered.length+' of '+members.length+' connected matches. The table includes all observed edges in this group.</p>';
+ $('networkGraph').innerHTML='<div class="network-box"><svg viewBox="0 0 960 500" role="img" aria-label="Observed DNA shared match connections">'+small.map(e=>{let a=pos.get(e.a),b=pos.get(e.b);return '<line x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke="#a5bfd5" stroke-width="'+Math.min(4,1+Math.log10(1+(e.cm||0)))+'" opacity=".67"><title>'+esc(byId(e.a).name+' ↔ '+byId(e.b).name+' · '+fmt(e.cm)+' cM')+'</title></line>'}).join('')+ordered.map(m=>{let p=pos.get(m.id),short=(m.alias||m.name).slice(0,21);return '<g class="network-node" data-act="openMatch" data-id="'+esc(m.id)+'" tabindex="0" role="button" aria-label="'+esc(m.name)+'"><circle cx="'+p.x+'" cy="'+p.y+'" r="'+(focus?.id===m.id?20:9)+'" fill="'+(colors[m.side]||colors.Unassigned)+'" stroke="#fff" stroke-width="2"/><text x="'+p.x+'" y="'+(p.y-15)+'" text-anchor="middle" fill="#253b51">'+esc(short)+'</text><title>'+esc(m.name+' · '+fmt(m.cm)+' cM to kit')+'</title></g>'}).join('')+'</svg></div><div class="inline">'+Object.entries(colors).map(([label,color])=>'<span><span style="color:'+color+'">●</span> '+esc(label)+'</span>').join('')+'</div><p class="subtle">Showing '+ordered.length+' of '+members.length+' connected matches. Family-side colors refer to the active kit. Tables use the same filter.</p>';
  const allIds=new Set(members.map(x=>x.id)),all=es.filter(e=>allIds.has(e.a)&&allIds.has(e.b)),matrix=members.slice(0,10),pairMap=new Map(all.map(e=>[e.key,e.cm]));
- const matrixHtml='<h3>Shared DNA matrix</h3><p class="subtle">Up to ten matches shown. ? means no measurement has been collected.</p><div class="table-scroll"><table><thead><tr><th>cM</th><th>Kit</th>'+matrix.map(m=>'<th>'+esc(m.name)+'</th>').join('')+'</tr></thead><tbody><tr><th>Kit</th><td>—</td>'+matrix.map(m=>'<td>'+ (m.cm==null?'?':fmt(m.cm))+'</td>').join('')+'</tr>'+matrix.map(m=>'<tr><th>'+esc(m.name)+'</th><td>'+(m.cm==null?'?':fmt(m.cm))+'</td>'+matrix.map(n=>'<td>'+(m.id===n.id?'—':pairMap.has(MM.pairKey(m.id,n.id))?fmt(pairMap.get(MM.pairKey(m.id,n.id))):'?')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
- $('networkTable').innerHTML=matrixHtml+'<h3>Observed pairwise DNA measurements</h3><div class="table-scroll"><table><thead><tr><th>Match A</th><th>Match B</th><th>Shared cM</th><th>Match B’s relationship to A</th><th>Match A’s relationship to B</th></tr></thead><tbody>'+all.slice(0,300).map(e=>'<tr><td>'+btn(byId(e.a).name,'openMatch',e.a,'link')+'</td><td>'+btn(byId(e.b).name,'openMatch',e.b,'link')+'</td><td>'+fmt(e.cm)+'</td><td>'+esc(relationshipTo(e,e.a))+'</td><td>'+esc(relationshipTo(e,e.b))+'</td></tr>').join('')+'</tbody></table></div>'+(all.length>300?'<p class="subtle">Showing first 300 observed pairs. Export the current kit for further review.</p>':'')
+ const matrixHtml='<h3>Shared DNA matrix</h3><p class="subtle">Up to ten matches shown. ? means no measurement has been collected.</p><div class="table-scroll matrix-scroll" tabindex="0" role="region" aria-label="Shared DNA matrix"><table><thead><tr><th>cM</th><th>Kit</th>'+matrix.map(m=>'<th>'+esc(m.name)+'</th>').join('')+'</tr></thead><tbody><tr><th>Kit</th><td>—</td>'+matrix.map(m=>'<td>'+ (m.cm==null?'?':fmt(m.cm))+'</td>').join('')+'</tr>'+matrix.map(m=>'<tr><th>'+esc(m.name)+'</th><td>'+(m.cm==null?'?':fmt(m.cm))+'</td>'+matrix.map(n=>'<td>'+(m.id===n.id?'—':pairMap.has(MM.pairKey(m.id,n.id))?fmt(pairMap.get(MM.pairKey(m.id,n.id))):'?')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ $('networkTable').innerHTML=matrixHtml+'<h3>Observed pairwise DNA measurements</h3><div class="table-scroll pair-scroll" tabindex="0" role="region" aria-label="Observed pairwise measurements"><table><thead><tr><th>Match A</th><th>Match B</th><th>Shared cM</th><th>Match B’s relationship to A</th><th>Match A’s relationship to B</th></tr></thead><tbody>'+all.slice(0,300).map(e=>'<tr><td>'+btn(byId(e.a).name,'openMatch',e.a,'link')+'</td><td>'+btn(byId(e.b).name,'openMatch',e.b,'link')+'</td><td>'+fmt(e.cm)+'</td><td>'+esc(relationshipTo(e,e.a))+'</td><td>'+esc(relationshipTo(e,e.b))+'</td></tr>').join('')+'</tbody></table></div>'+(all.length>300?'<p class="subtle">Showing first 300 observed pairs. Export the current kit for further review.</p>':'')
 }
+const integrityDefs=[
+ ['duplicates','Possible duplicate matches','Same display or known name, Ancestry identifier, or linked GEDCOM person. Compare both records; distinct IDs cannot be merged.'],
+ ['cm','Conflicting cM values','An imported kit or shared-pair measurement differs from the saved value. Choose which to retain; the observation history remains.'],
+ ['relationship','Conflicting predicted relationships','Different Ancestry relationship wording for the same kit match or the same direction of a shared pair. Reverse directions are not conflicts.'],
+ ['other','Other imported differences','Other saved values differ from a new paste, such as side, tree availability or display name.'],
+ ['duplicateLinks','Duplicate GEDCOM links','Multiple DNA records in this kit link to one GEDCOM person. Review or explicitly keep both links if they are appropriate.'],
+ ['brokenLinks','Broken GEDCOM links','Previously linked people no longer resolve in your current GEDCOM. Relink or unlink; no GEDCOM records are edited.'],
+ ['pages','Missing imported pages','Matches with numbered page coverage gaps. Open the import section and paste the missing pages from Ancestry.'],
+ ['groups','Ambiguous group indicators','Resolve a group code with multiple definitions, or identify unknown codes and hidden +N indicators. Never infer which hidden groups were included.'],
+ ['imports','Import issues','An automatic import could not safely finish. The pasted text is retained for retry, manual preview, or dismissal.']
+];
+function collectIntegrity(){
+ const lists=Object.fromEntries(integrityDefs.map(([key])=>[key,[]])),ms=matches(),es=edges(),map=new Map(ms.map(m=>[m.id,m]));
+ const buckets=new Map(),links=new Map(),importMap=new Map();for(const x of state.imports)if(x.kitId===state.activeKit&&x.page){if(!importMap.has(x.targetId))importMap.set(x.targetId,[]);importMap.get(x.targetId).push(x)}
+ const bucket=(map,key,m)=>{if(!key)return;let list=map.get(key)||[];if(!list.some(x=>x.id===m.id))list.push(m);map.set(key,list)};
+ for(const m of ms){
+  for(const n of [m.name,m.alias])if(MM.nameKey(n))bucket(buckets,'name:'+MM.nameKey(n),m);
+  if(m.external)bucket(buckets,'id:'+m.external,m);
+  let p=person(m);if(p){bucket(buckets,'tree:'+p.id,m);bucket(links,p.id,m)}
+  if(m.personRef&&!p)lists.brokenLinks.push({m});
+  for(const [i,c] of (m.changes||[]).entries())if(!c.resolved)lists[c.field==='cm'?'cm':c.field==='relationship'?'relationship':'other'].push({m,i,c});
+  let imports=importMap.get(m.id)||[],total=imports.at(-1)?.totalPages||0,coverage={total,done:new Set(imports.filter(x=>x.totalPages===total).map(x=>x.page))};if(coverage.total&&coverage.done.size<coverage.total)lists.pages.push({m,coverage});
+  for(const code of m.codes||[]){
+   const defs=state.groups.filter(g=>g.code===code),assigned=defs.filter(g=>(m.groupIds||[]).includes(g.id)),resolution=m.groupResolutions?.[code],signature=JSON.stringify(defs.map(g=>g.id).sort());
+   if(defs.length!==1&&(assigned.length>1||!(assigned.length===1&&defs.length>1)&&!(resolution?.signature===signature)))lists.groups.push({m,code,defs,signature});
+  }
+  if(m.hiddenGroups&&m.hiddenGroupsReviewed!==m.hiddenGroups)lists.groups.push({m,hidden:true});
+ }
+ const pairs=new Map();
+ for(const [key,items] of buckets)for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){
+  const a=items[i],b=items[j],id=MM.pairKey(a.id,b.id);
+  if((state.notDuplicates||[]).includes(id))continue;
+  if(!pairs.has(id))pairs.set(id,{a,b,id,reasons:[]});
+  pairs.get(id).reasons.push(key.startsWith('tree:')?'Same GEDCOM person':key.startsWith('id:')?'Same Ancestry ID':'Same name');
+ }
+ lists.duplicates=[...pairs.values()];
+ for(const [pid,items] of links)for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){
+  const a=items[i],b=items[j],id=MM.pairKey(a.id,b.id),key=id+'|'+pid;
+  if(!(state.linkReviewed||[]).includes(key))lists.duplicateLinks.push({a,b,id,key,person:person(a)});
+ }
+ for(const e of es){
+  for(const [i,c] of (e.changes||[]).entries())if(!c.resolved)lists.cm.push({edge:e,i,c});
+  for(const id of [e.a,e.b]){
+   const values=MM.relationshipValues(e,id,[map.get(e.a),map.get(e.b)]),signature=MM.relationshipSignature(values);
+   if(values.length>1&&e.relationshipReviews?.[id]?.signature!==signature)lists.relationship.push({edge:e,direction:id,values,signature});
+  }
+ }
+ lists.imports=(state.importIssues||[]).filter(x=>x.kitId===state.activeKit&&!x.resolved).map(issue=>({issue}));
+ return lists;
+}
+function integrityHelp(help){return '<details class="inline-help"><summary aria-label="Help">?</summary><p>'+esc(help)+'</p></details>'}
+function matchLabel(m){return esc(m.alias||m.name)+' · '+fmt(m.cm)+' cM'}
+function rowButton(label,act,index,cls='outline'){return btn(label,act,String(index),cls)}
+function renderIntegrity(){
+ const lists=collectIntegrity();
+ if(!lists[integrityList])integrityList='duplicates';
+ $('integrityLists').innerHTML='<div class="integrity-grid">'+integrityDefs.map(([id,name,help])=>'<div class="integrity-card '+(id===integrityList?'active':'')+'"><button data-act="integrityGo" data-id="'+id+'"><span>'+esc(name)+'</span><b class="'+(lists[id].length?'':'success')+'">'+fmt(lists[id].length)+'</b></button>'+integrityHelp(help)+'</div>').join('')+'</div>';
+ const all=lists[integrityList],def=integrityDefs.find(d=>d[0]===integrityList);integrityPage=Math.min(Math.max(0,integrityPage),Math.max(0,Math.ceil(all.length/25)-1));integrityRows=all.slice(integrityPage*25,integrityPage*25+25);
+ let rows=integrityRows.map((r,i)=>{
+  let title='',body='',actions='';
+  if(r.a){
+   title=matchLabel(r.a)+' ↔ '+matchLabel(r.b);
+   body=r.person?'Linked to '+esc(r.person.name):esc(r.reasons.join(' · '));
+   actions=rowButton('Compare records','integrityCompare',i,'primary')+btn('Open '+r.a.name,'openMatch',r.a.id)+btn('Open '+r.b.name,'openMatch',r.b.id)+(r.key?rowButton('Keep both links','integrityKeepLinks',i):rowButton('Not duplicates','integrityDistinct',i));
+  }else if(r.c){
+   title=r.m?matchLabel(r.m):matchLabel(byId(r.edge.a))+' ↔ '+matchLabel(byId(r.edge.b));
+   body='<b>'+esc(r.c.field||'Shared pair cM')+'</b><div class="compare-values"><div><small>Saved at time of difference</small><strong>'+esc(r.c.previous)+'</strong></div><div><small>Imported</small><strong>'+esc(r.c.incoming)+'</strong></div></div><small>'+esc(r.c.source||'')+' · '+dt(r.c.date)+'</small>';
+   actions=rowButton('Keep current value','integrityKeep',i)+rowButton('Use imported value','integrityAccept',i,'primary')+(r.m?btn('Open match','openMatch',r.m.id):'');
+  }else if(r.direction){
+   const other=byId(r.edge.a===r.direction?r.edge.b:r.edge.a),focus=byId(r.direction);
+   title=esc(other.name)+'’s relationship to '+esc(focus.name);
+   body='<p>Choose the observed description to display for this direction.</p>'+r.values.map((v,j)=>btn(v,'integrityRel',i+':'+j,v===MM.relationshipTo(r.edge,r.direction,[focus,other])?'primary':'outline')).join(' ');
+  }else if(r.issue){
+   title='Import needs review · '+dt(r.issue.date);body=esc(r.issue.message)+'<details><summary>View original paste</summary><pre class="issue-paste">'+esc(r.issue.raw)+'</pre></details>';
+   actions=rowButton('Retry / review paste','integrityRetry',i,'primary')+rowButton('Dismiss issue','integrityDismiss',i);
+  }else if(r.coverage){
+   title=matchLabel(r.m);const c=pageCoverage(r.coverage.total,r.coverage.done);
+   body=c.count+' of '+r.coverage.total+' pages imported. Missing: '+esc(c.missing);
+   actions=btn('Import missing pages','importFor',r.m.id,'primary');
+  }else if(r.hidden){
+   title=matchLabel(r.m);body='+'+r.m.hiddenGroups+' hidden group indicators. Assign any known groups manually, then acknowledge.';
+   actions=btn('Edit groups','editMatch',r.m.id)+rowButton('Acknowledge','integrityHidden',i);
+  }else if(r.defs){
+   title=matchLabel(r.m);body='Group code '+esc(r.code)+' · '+(r.defs.length?'Choose the intended definition:':'No group definition yet.');
+   actions=r.defs.map((g,j)=>btn(g.name,'integrityGroup',i+':'+j)).join(' ')+rowButton('Reviewed; cannot identify','integrityGroupUnknown',i)+btn('Manage definitions','integrityDefinitions');
+  }else{
+   title=matchLabel(r.m);body='Previous GEDCOM link: '+esc(r.m.personRef?.name||'Unknown');
+   actions=btn('Relink','personLink',r.m.id,'primary')+btn('Unlink','unlink',r.m.id);
+  }
+  return '<article class="integrity-row"><h3>'+title+'</h3><div>'+body+'</div><div class="inline">'+actions+'</div></article>';
+ }).join('');
+ $('integrityWork').innerHTML='<div class="panel-head integrity-heading"><h2>'+esc(def[1])+'</h2><span class="subtle">'+fmt(all.length)+' outstanding</span></div>'+(!all.length?'<div class="well success">✓ This list is clear.</div>':rows+'<div class="pager">'+btn('Previous','integrityPrev')+'<span>Page '+(integrityPage+1)+' of '+Math.ceil(all.length/25)+'</span>'+btn('Next','integrityNext')+'</div>');
+}
+function compareDuplicate(a,b){
+ mergePair=[a.id,b.id];const details=m=>'<div class="well"><h3>'+esc(m.name)+'</h3><p>'+esc(m.alias||'')+'</p><p>'+fmt(m.cm)+' cM · '+esc(m.side||'Unknown side')+'</p><p>GEDCOM: '+esc(person(m)?.name||m.personRef?.name||'Not linked')+'</p><p>'+esc(m.external?'Ancestry ID present':'No Ancestry ID')+' · '+esc(m.status||'')+'</p><p class="note">'+esc(m.notes||'No personal notes')+'</p><small>'+((m.ancestryNotes||[]).length)+' copied notes · '+relevantEdges(m).length+' shared connections</small></div>';
+ let blocked=a.external&&b.external&&a.external!==b.external||a.personRef&&b.personRef&&(a.personRef.uid&&b.personRef.uid?a.personRef.uid!==b.personRef.uid:a.personRef.id!==b.personRef.id);
+ $('mergeDetail').innerHTML='<div class="cols">'+details(a)+details(b)+'</div><p>Choose the surviving record. Notes, groups, connections, import history and projects are combined. Conflicting values are listed for review, and originals are preserved in the backup merge history.</p>'+(blocked?'<p class="notice">These records have different Ancestry IDs or GEDCOM links. Resolve the identity or link difference before merging.</p>':'<div class="inline">'+btn('Merge, keep '+a.name,'mergeKeep',a.id,'primary')+btn('Merge, keep '+b.name,'mergeKeep',b.id,'primary')+'</div>')+btn('Review later','mergeLater');
+ $('mergeDialog').showModal();
+}
+function integrityAction(act,id){
+ let [i,j]=String(id).split(':').map(Number),r=integrityRows[i];
+ switch(act){
+ case 'integrityGo':integrityList=id;integrityPage=0;setTab('integrity');return;
+ case 'integrityPrev':integrityPage--;renderIntegrity();return;
+ case 'integrityNext':integrityPage++;renderIntegrity();return;
+ case 'integrityDefinitions':renderData();$('dataDialog').showModal();return;
+ case 'mergeLater':$('mergeDialog').close();return;
+ case 'mergeKeep':{
+  if(!mergePair?.includes(id))return;const other=mergePair.find(x=>x!==id);
+  if(!confirm('Merge these records? Verify both are the same DNA match.'))return;
+  try{state=MM.mergeMatches(state,id,other);if(selected===other)selected=id;if(netSelected===other)netSelected=id;mergePair=null;$('mergeDialog').close();save();render();toast('Duplicate merged. Original records retained in backup history.')}catch(e){toast(e.message)}
+  return;
+ }
+ }
+ if(!r)return;
+ switch(act){
+ case 'integrityCompare':compareDuplicate(r.a,r.b);return;
+ case 'integrityDistinct':(state.notDuplicates??=[]).push(r.id);break;
+ case 'integrityKeepLinks':(state.linkReviewed??=[]).push(r.key);break;
+ case 'integrityAccept':case 'integrityKeep':{
+  if(r.c.resolved)return;
+  if(act==='integrityAccept'){if(r.m)r.m[r.c.field]=r.c.incoming;else r.edge.cm=r.c.incoming}
+  r.c.resolved=act==='integrityAccept'?'accepted':'retained';break;
+ }
+ case 'integrityRel':if(!r.values[j])return;(r.edge.relationshipReviews??={})[r.direction]={value:r.values[j],signature:r.signature};break;
+ case 'integrityHidden':r.m.hiddenGroupsReviewed=r.m.hiddenGroups;break;
+ case 'integrityGroup':{
+  let g=r.defs[j];if(!g)return;r.m.groupIds=[...new Set([...(r.m.groupIds||[]).filter(id=>!r.defs.some(d=>d.id===id)),g.id])];
+  (r.m.groupResolutions??={})[r.code]={signature:r.signature,groupId:g.id};break;
+ }
+ case 'integrityGroupUnknown':(r.m.groupResolutions??={})[r.code]={signature:r.signature,groupId:null};break;
+ case 'integrityRetry':
+  $('pasteBox').value=r.issue.raw;pasteLinks=r.issue.links||[];richPasteText=r.issue.raw;preview={parsed:parsedPaste(r.issue.raw),choices:[]};setTab('import');renderPreview();importStatus('Review the retained page, then save or paste again.','warn');return;
+ case 'integrityDismiss':if(!confirm('Dismiss this import issue? Its original paste remains in the backup.'))return;r.issue.resolved='dismissed';break;
+ default:return;
+ }
+ save();render();
+}
+
 function renderProjects(){let ps=state.projects.filter(x=>x.kitId===state.activeKit);if(!ps.some(x=>x.id===project))project=ps[0]?.id||null;$('projectList').innerHTML=ps.map(p=>'<button class="match-card '+(p.id===project?'selected':'')+'" data-act="openProject" data-id="'+esc(p.id)+'"><strong>'+esc(p.name)+'</strong><small>'+p.matchIds.length+' associated matches</small></button>').join('')||'<p class="subtle">Create a project for a brick wall or family line.</p>';let p=ps.find(x=>x.id===project);$('projectDetail').innerHTML=p?'<div class="panel-head"><h2>'+esc(p.name)+'</h2>'+btn('Edit','editProject',p.id)+'</div><h3>Research question</h3><div class="well note">'+esc(p.question||'No question entered')+'</div><h3>Hypotheses, evidence and next steps</h3><div class="well note">'+esc(p.notes||'No research notes yet')+'</div><h3>Associated DNA matches</h3>'+p.matchIds.map(id=>{let m=byId(id);return m?'<div class="group-row"><div>'+btn(m.name,'openMatch',m.id,'link')+'<small>'+fmt(m.cm)+' cM · '+esc(m.status)+'</small></div>'+btn('Remove','removeProjectMatch',id)+'</div>':''}).join('')+'<div class="inline"><select id="projectMatch">'+choiceOptions([['','Select match…'],...matches().filter(m=>!p.matchIds.includes(m.id)).map(m=>[m.id,m.name+' · '+fmt(m.cm)+' cM'])],'')+'</select>'+btn('Add match','addProjectMatch',p.id)+'</div><hr>'+btn('Download project notes','projectReport',p.id)+btn('Delete project','deleteProject',p.id,'danger'):'<div class="empty"><h2>Investigate a relationship</h2><p>Create a project to organize evidence, competing hypotheses and DNA matches.</p></div>'}
 function openProject(id){project=id;setTab('projects')}
 function editProject(id=null){projectEdit=id;let p=state.projects.find(x=>x.id===id);$('projectName').value=p?.name||'';$('projectQuestion').value=p?.question||'';$('projectNotes').value=p?.notes||'';$('projectDialog').showModal()}
@@ -357,22 +662,23 @@ function renderData(){$('treeStatus').textContent=state.treeFile?state.treeFile.
 function download(name,text,type){const u=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
 function exportCSV(){const quote=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};const cells=[['Type','Match A','Match B','cM','Match B relationship to A','Match A relationship to B','Side','GEDCOM link','Status','Notes'],...matches().map(m=>['Kit match',kit().name,m.name,m.cm,m.relationship,'',m.side,person(m)?.name,m.status,[m.notes,noteText(m)].filter(Boolean).join('\n')]),...edges().map(e=>['Shared pair',byId(e.a)?.name,byId(e.b)?.name,e.cm,relationshipTo(e,e.a),relationshipTo(e,e.b),'','','',''])];download('MatchMapper-current-kit.csv','\uFEFF'+cells.map(r=>r.map(quote).join(',')).join('\r\n'),'text/csv')}
 $('backup').onclick=()=>download('MatchMapper-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({format:'MatchMapper-backup',schema:1,state}),'application/json');
-$('restore').onclick=()=>$('backupFile').click();$('backupFile').onchange=async()=>{try{let f=$('backupFile').files[0];if(!f)return;let x=JSON.parse(await f.text()),s=x.state;if(x.format!=='MatchMapper-backup'||s?.schema!==1||!['kits','matches','edges','imports','projects','groups'].every(k=>Array.isArray(s[k]))||s.kits.some(k=>!k.id||!k.name)||s.matches.some(m=>!m.id||!m.name||!s.kits.some(k=>k.id===m.kitId)))throw Error('Not a valid MatchMapper backup');if(!confirm('Replace this local workspace with the backup? Download the current workspace first if needed.'))return;state=s;defaultKit();selected=null;project=null;await save();renderData();render();toast('Backup restored')}catch(e){toast('Restore stopped: '+e.message)}finally{$('backupFile').value=''}};
+$('restore').onclick=()=>$('backupFile').click();$('backupFile').onchange=async()=>{try{let f=$('backupFile').files[0];if(!f)return;let x=JSON.parse(await f.text()),s=x.state;if(x.format!=='MatchMapper-backup'||s?.schema!==1||!['kits','matches','edges','imports','projects','groups'].every(k=>Array.isArray(s[k]))||s.kits.some(k=>!k.id||!k.name)||s.matches.some(m=>!m.id||!m.name||!s.kits.some(k=>k.id===m.kitId)))throw Error('Not a valid MatchMapper backup');if(!confirm('Replace this local workspace with the backup? Download the current workspace first if needed.'))return;state=s;defaultKit();$('autoImport').checked=state.autoImport!==false;selected=null;project=null;await save();renderData();render();toast('Backup restored')}catch(e){toast('Restore stopped: '+e.message)}finally{$('backupFile').value=''}};
 $('importGed').onclick=()=>$('gedFile').click();$('gedFile').onchange=async()=>{const f=$('gedFile').files[0];if(!f)return;try{if(state.tree&&!confirm('Update GEDCOM from the same family tree? Existing matches and notes will be retained. Unmatched links will be flagged.'))return;toast('Reading GEDCOM…');await new Promise(r=>setTimeout(r,25));let bytes=new Uint8Array(await f.arrayBuffer()),encoding=bytes[0]===255&&bytes[1]===254?'utf-16le':bytes[0]===254&&bytes[1]===255?'utf-16be':'utf-8';let text=new TextDecoder(encoding,{fatal:true}).decode(bytes);let tree=MM.parseGedcom(text);let linked=state.matches.filter(m=>m.personRef).length;state.tree=tree;state.treeFile={name:f.name,date:new Date().toISOString()};await save();render();toast(fmt(Object.keys(tree.people).length)+' people imported. '+state.matches.filter(m=>m.personRef&&!person(m)).length+' of '+linked+' saved links need review.')}catch(e){toast('GEDCOM import failed: '+e.message)}finally{$('gedFile').value=''}};
 $('groupImport').onclick=()=>$('groupFile').click();$('groupFile').onchange=async()=>{try{let f=$('groupFile').files[0];if(!f)return;let x=JSON.parse(await f.text());if(x.format!=='MatchMapper-group-definitions'||!Array.isArray(x.groups)||x.groups.some(g=>typeof g.code!=='string'||typeof g.name!=='string'||!g.code.trim()||!g.name.trim()))throw Error('Invalid group definition file');for(let g of x.groups)if(!state.groups.some(a=>a.code===g.code&&a.name===g.name))state.groups.push({id:MM.uid(),code:g.code,name:g.name});save();renderData();render();toast('Group definitions imported')}catch(e){toast(e.message)}finally{$('groupFile').value=''}};
 $('groupForm').onsubmit=e=>{e.preventDefault();let code=$('groupCode').value.trim(),name=$('groupName').value.trim();if(!state.groups.some(g=>g.code===code&&g.name===name))state.groups.push({id:MM.uid(),code,name});save();e.target.reset();renderData();render()};
 $('dataBtn').onclick=()=>{renderData();$('dataDialog').showModal()};$('exportCsv').onclick=exportCSV;
 $('addKit').onclick=()=>{$('kitName').value='';$('kitCompany').value='AncestryDNA';$('kitDialog').showModal()};
-$('kitForm').onsubmit=e=>{e.preventDefault();let k={id:MM.uid(),name:$('kitName').value.trim(),company:$('kitCompany').value.trim(),homeRef:null,external:''};state.kits.push(k);state.activeKit=k.id;selected=null;resetFilters();save();$('kitDialog').close();render()};
-$('kit').onchange=()=>{state.activeKit=$('kit').value;selected=null;project=null;netSelected='';preview=null;$('preview').hidden=true;$('pasteBox').value='';pasteLinks=[];resetFilters();save();render()};
+$('kitForm').onsubmit=e=>{e.preventDefault();let k={id:MM.uid(),name:$('kitName').value.trim(),company:$('kitCompany').value.trim(),homeRef:null,external:''};state.kits.push(k);state.activeKit=k.id;selected=null;$('importResult').hidden=true;finishPaste();resetFilters();save();$('kitDialog').close();render()};
+$('kit').onchange=()=>{state.activeKit=$('kit').value;$('importResult').hidden=true;selected=null;project=null;netSelected='';preview=null;$('preview').hidden=true;$('pasteBox').value='';pasteLinks=[];resetFilters();save();render()};
 $('homeBtn').onclick=()=>choosePerson('home');$('personSearch').oninput=renderPerson;$('ancOnly').onchange=renderPerson;
-$('newMatch').onclick=()=>editMatch();$('newProject').onclick=()=>editProject();$('netFocus').onchange=()=>{netSelected=$('netFocus').value;renderNetwork()};$('netAll').onclick=()=>{netSelected='';renderNetwork()};
+$('newMatch').onclick=()=>editMatch();$('newProject').onclick=()=>editProject();$('netFocus').onchange=()=>{netSelected=$('netFocus').value;renderNetwork()};$('netAll').onclick=()=>{netSelected='';renderNetwork()};$('netSide').onchange=renderNetwork;$('netBoth').onchange=renderNetwork;
 for(let id of ['matchSearch','statusFilter','sideFilter','groupFilter','favFilter'])$(id).addEventListener(id==='matchSearch'?'input':'change',()=>{specialFilter='';matchPage=0;renderMatches()});
 $('prevMatch').onclick=()=>{matchPage--;renderMatches()};$('nextMatch').onclick=()=>{matchPage++;renderMatches()};
 document.querySelectorAll('[data-close]').forEach(x=>x.onclick=()=>$(x.dataset.close).close());
 $('tabs').onclick=e=>{let b=e.target.closest('[data-tab]');if(b)setTab(b.dataset.tab)};
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.network-node')){e.preventDefault();selectMatch(e.target.dataset.id)}});
 document.addEventListener('click',e=>{let b=e.target.closest('[data-act]');if(!b)return;let id=b.dataset.id,a=b.dataset.act,m=byId(id),s=byId(selected),p=state.projects.find(p=>p.id===project);
+ if(a.startsWith('integrity')||a.startsWith('merge')){integrityAction(a,id);return}
  switch(a){
  case 'tab':setTab(id);break;case 'ged':$('gedFile').click();break;case 'task':resetFilters();if(id==='favorite')$('favFilter').checked=true;else if(statuses.includes(id))$('statusFilter').value=id;else specialFilter=id;setTab('matches');break;
  case 'selectMatch':selected=id;renderMatches();break;case 'openMatch':selectMatch(id);break;case 'editMatch':editMatch(id);break;case 'favorite':if(m){m.favorite=!m.favorite;save();render()}break;
@@ -391,5 +697,5 @@ document.addEventListener('click',e=>{let b=e.target.closest('[data-act]');if(!b
  case 'renameKit':{let k=state.kits.find(x=>x.id===id),name=prompt('Test kit name',k.name);if(name?.trim()){k.name=name.trim();save();renderData();render()}break}
  }
 });
-(async()=>{try{db=await openDB();const old=await load();if(old?.schema===1)state=old;defaultKit();render();await save()}catch(e){defaultKit();render();toast('Browser storage unavailable: '+e.message)}})();
+(async()=>{try{db=await openDB();const old=await load();if(old?.schema===1)state=old;defaultKit();render();await save();ready=true}catch(e){defaultKit();render();ready=true;toast('Browser storage unavailable: '+e.message)}})();
 </script></body></html>
