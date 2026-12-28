@@ -180,8 +180,22 @@
 .dna-collection{margin:16px 0;padding:12px;background:#f1f6fa;border:1px solid var(--line);border-radius:9px}.dna-collection h3{margin:0 0 8px}.dna-coverage-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}.dna-coverage-bar button b{margin-left:7px}.dna-filters{display:grid;grid-template-columns:minmax(190px,2fr) repeat(3,minmax(130px,1fr)) auto;gap:10px;align-items:end;margin:14px 0}.dna-table{max-height:none;overflow-x:auto}.dna-table table{width:100%;table-layout:auto;min-width:840px}.dna-table th,.dna-table td{text-align:left;vertical-align:top;padding:9px 10px;white-space:normal}.dna-table td small{display:block;white-space:normal;line-height:1.4}.dna-table td:nth-child(1){min-width:170px;width:26%}.dna-table td:nth-child(2){min-width:175px;width:24%}.dna-table td:nth-child(3){min-width:145px;width:19%}.dna-table td:nth-child(4){min-width:135px;width:14%}.dna-table td:nth-child(5){min-width:155px}.dna-record+.dna-record{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}.dna-record .link{text-align:left;white-space:normal}.dna-table .dna-candidate{display:block}.dna-table .dna-candidate button{margin-top:6px}.dna-table .inline{justify-content:flex-start;align-items:center;gap:5px;flex-wrap:wrap}.dna-table button{white-space:normal}.dna-table .compact button{font-size:12px;padding:5px 8px}.dna-table .tag{white-space:normal}.compare-table th,.compare-table td{padding:7px 8px}.compare-table details summary{cursor:pointer;text-align:left}.r6-compare-controls .check{width:auto;flex:0 1 auto;justify-content:flex-start}.r6-compare-controls .check input{width:auto;min-width:0;margin:0}.rm-generation-detail .inline+small{display:block;margin-top:8px}.rm-task .g-disclosure{margin-top:12px}#r6FindingDialog textarea{max-height:45vh;overflow:auto}@media(max-width:900px){.dna-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:500px){.dna-filters{grid-template-columns:1fr}}
  
 .match-picker{position:relative;flex:1;min-width:200px;max-width:780px}.match-picker input{width:100%;max-width:none!important}.picker-list{position:absolute;top:100%;left:0;right:0;z-index:25;max-height:300px;overflow:auto;border:1px solid #b7c8d8;background:white;box-shadow:0 6px 20px #24364a25;border-radius:8px;padding:4px}.picker-list[hidden],select[hidden]{display:none!important}.picker-option{display:block;width:100%;text-align:left;background:white;color:var(--ink);border:0;padding:9px 10px;border-radius:4px;white-space:normal}.picker-option:hover,.picker-option:focus{background:var(--pale)}.picker-list small{display:block;padding:8px}.net-analysis-controls{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.net-analysis-controls label{min-width:120px}.net-analysis-controls .check{align-self:center}.cluster-card{margin:10px 0}.cluster-members{max-height:420px;overflow:auto}.dna-filters{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
+
+.cl24-summary{border:1px solid #bbd2e5;border-radius:10px;padding:16px;margin:12px 0 18px;background:#f7fbff}
+.cl24-summary>h3{margin-top:0;font-size:18px}
+.cl24-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.cl24-metrics>div{background:white;border:1px solid var(--line);border-radius:7px;padding:12px;min-width:0}
+.cl24-metrics b{display:block;font-size:24px;color:var(--navy);line-height:1.2}
+.cl24-metrics span{display:block;font-size:12px;color:var(--muted);margin-top:5px}
+.cl24-ancestor{border:1px solid var(--line);background:white;border-radius:7px;margin:7px 0;padding:9px 12px;overflow-wrap:anywhere}
+.cl24-ancestor summary{cursor:pointer;color:var(--navy)}
+.cl24-line{display:block;white-space:normal;font-weight:400;margin-top:3px}
+.cl24-inset{padding:3px 0 5px 12px;border-left:2px solid #c1d5e8;margin:9px 0}
+.cl24-branch{padding:8px;border-bottom:1px solid var(--line)}
+.cl24-branch p{margin:5px 0;font-size:12px}
+@media(max-width:800px){.cl24-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
-<header><div class="brand"><span class="brandmark" aria-hidden="true">⌘</span><div><h1>MatchMapper <span>v2.3.0</span></h1><p>DNA matches · Family connections · Research</p></div></div><div class="header-actions"><span class="private">🔒 Local data only</span><button class="light" data-act="gHelpOpen">Help</button><button id="importGed" class="light">Import / Update GEDCOM</button><button id="dataBtn" class="light">Data &amp; backup</button></div></header>
+<header><div class="brand"><span class="brandmark" aria-hidden="true">⌘</span><div><h1>MatchMapper <span>v2.4.0</span></h1><p>DNA matches · Family connections · Research</p></div></div><div class="header-actions"><span class="private">🔒 Local data only</span><button class="light" data-act="gHelpOpen">Help</button><button id="importGed" class="light">Import / Update GEDCOM</button><button id="dataBtn" class="light">Data &amp; backup</button></div></header>
 <main>
  <div class="kitbar"><div><label for="kit" title="DNA amounts, sides and shared connections refer to this test kit.">Active DNA test kit</label><select id="kit"></select><button id="addKit" class="outline">+ Test kit</button></div><div class="kit-home"><span id="homeInfo">No home person selected</span><button id="homeBtn" class="outline">Choose home person</button></div></div>
  <div id="notice" class="notice" hidden></div>
@@ -221,7 +235,7 @@
 <dialog id="dataDialog"><div class="dialog-head"><h2>Data &amp; backup</h2><button data-close="dataDialog" class="x">×</button></div><p id="treeStatus"></p><div class="inline"><button id="backup" class="primary">Download full backup</button><button id="restore" class="outline">Restore backup</button></div><p class="subtle">Backups contain private DNA match and GEDCOM information in readable JSON. Keep them private. Never upload backups to GitHub.</p><hr><div class="panel-head"><h3>Ancestry group definitions</h3><button id="groupImport" class="outline">Import group definitions</button></div><div id="groupList"></div><form id="groupForm" class="inline"><input id="groupCode" aria-label="Group indicator" placeholder="Code" required maxlength="12"><input id="groupName" aria-label="Group name" placeholder="Group name" required><button class="outline">Add group</button></form><p class="subtle">Copied symbols are preserved. Ambiguous codes and hidden +N groups require manual review; the app does not assume a group identity.</p><hr><h3>Research interpretation settings</h3><label>Uncertainty markers (comma separated)<input id="r5Markers" placeholder="🤔"></label><p class="subtle">A marker indicates a person needs review; it does not identify a specific uncertain parent-child link. Explicit relationship reviews and existing flags apply individually.</p><label>Approved note label aliases<textarea id="r5Aliases" rows="4" placeholder="Preferred label | alternate label | another alternate"></textarea></label><p class="subtle">One group per line, separated by |. Only exact normalized labels are combined; no GEDCOM identity changes. Review before saving.</p><button data-act="r5Settings" class="primary">Save research settings</button><hr><h3>Test kits</h3><div id="kitList"></div><button id="exportCsv" class="outline">Export current kit CSV</button></dialog>
 <input type="file" id="gedFile" accept=".ged,.gedcom" hidden><input type="file" id="backupFile" accept=".json" hidden><input type="file" id="groupFile" accept=".json" hidden>
 <div id="toast" role="status" aria-live="polite"></div>
-<footer>MatchMapper v2.3.0 · Private research companion · Review relationships before treating them as evidence.</footer>
+<footer>MatchMapper v2.4.0 · Private research companion · Review relationships before treating them as evidence.</footer>
 <script>const MM=(()=>{
 const norm=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const nameKey=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
@@ -1091,23 +1105,178 @@ function renderNetwork(){
  const matrixHtml='<h3>Shared DNA matrix</h3><p class="subtle">Up to ten matches shown. ? means no measurement has been collected.</p><div class="table-scroll matrix-scroll" tabindex="0" role="region" aria-label="Shared DNA matrix"><table><thead><tr><th>cM</th><th>Kit</th>'+matrix.map(m=>'<th>'+esc(displayName(m))+'</th>').join('')+'</tr></thead><tbody><tr><th>Kit</th><td>—</td>'+matrix.map(m=>'<td>'+ (m.cm==null?'?':fmt(m.cm))+'</td>').join('')+'</tr>'+matrix.map(m=>'<tr><th>'+esc(displayName(m))+'</th><td>'+(m.cm==null?'?':fmt(m.cm))+'</td>'+matrix.map(n=>'<td>'+(m.id===n.id?'—':pairMap.has(MM.pairKey(m.id,n.id))?fmt(pairMap.get(MM.pairKey(m.id,n.id))):'?')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
  $('networkTable').innerHTML=matrixHtml+'<h3>Observed pairwise DNA measurements</h3><div class="table-scroll pair-scroll" tabindex="0" role="region" aria-label="Observed pairwise measurements"><table><thead><tr><th>Match A</th><th>Match B</th><th>Shared cM</th><th>Match B’s relationship to A</th><th>Match A’s relationship to B</th></tr></thead><tbody>'+all.slice(0,300).map(e=>'<tr><td>'+btn(displayName(byId(e.a)),'openMatch',e.a,'link')+'</td><td>'+btn(displayName(byId(e.b)),'openMatch',e.b,'link')+'</td><td>'+fmt(e.cm)+'</td><td>'+esc(relationshipTo(e,e.a))+'</td><td>'+esc(relationshipTo(e,e.b))+'</td></tr>').join('')+'</tbody></table></div>'+(all.length>300?'<p class="subtle">Showing first 300 observed pairs. Export the current kit for further review.</p>':'')
 }
+// Read-only ancestral analysis. Identity review is not parentage validation.
+const CL24=(()=>{
+ const bad=new Set(['Hypothetical','ThruLines suggestion','Conflicting evidence','Unknown']);
+ function analyze(st,clusters,edges,coverage){
+  const tree=st.tree,kitId=st.activeKit,people=tree?.people||{},by=new Map(),clusterBy=new Map(),pathsBy=new Map(),reviewCache=new Map(),markerCache=new Map();
+  const limit=20000;let truncated=false;
+  const marked=id=>{if(!markerCache.has(id))markerCache.set(id,R5.marked(st,people[id]));return markerCache.get(id)};
+  const review=(c,p)=>{let key=JSON.stringify([c,p]);if(!reviewCache.has(key))reviewCache.set(key,R6.review(st,c,p,kitId));return reviewCache.get(key)};
+  function paths(id){
+   if(pathsBy.has(id))return pathsBy.get(id);
+   const out=new Map(),seen=new Set(),q=[{id,path:[id],warnings:[],marked:marked(id),validated:true}];
+   for(let i=0;i<q.length;i++){
+    if(i>=limit){truncated=true;break}
+    const v=q[i],p=people[v.id];if(!p)continue;
+    const child=v.path.at(-2)||'',status=v.warnings.length?'flagged':v.marked&&(!v.validated||v.path.length===1)?'marker':'recorded';
+    // Preserve alternate immediate child branches and caution states, not every duplicate route.
+    const k=JSON.stringify([v.id,child,status,v.marked,v.validated]);if(seen.has(k))continue;seen.add(k);
+    if(!out.has(v.id))out.set(v.id,[]);
+    out.get(v.id).push({...v,child,status});
+    if(v.path.length>=25){if(p.parents?.length)truncated=true;continue}
+    for(const f of p.parents||[]){
+     if(/adopt|foster|sealing|step/i.test(f.pedi))continue;
+     for(const parent of tree.families[f.id]?.partners||[]){
+      if(!people[parent]||v.path.includes(parent))continue;
+      const r=review(v.id,parent),warnings=bad.has(r.status)?[...v.warnings,r.status+': '+p.name+' → '+people[parent].name]:v.warnings;
+      if(q.length>=limit){truncated=true;continue}
+      q.push({id:parent,path:[...v.path,parent],warnings,marked:v.marked||marked(parent),validated:v.validated&&r.status==='Independently validated'});
+     }
+    }
+   }
+   pathsBy.set(id,out);return out;
+  }
+  const reviewPeople=new Map(),home=MM.resolvePerson(tree,st.kits.find(k=>k.id===kitId)?.homeRef),homePaths=home?paths(home.id):new Map();
+  clusters.forEach((ms,i)=>ms.forEach(m=>{by.set(m.id,m);clusterBy.set(m.id,i);const p=!m.dnaAutoLink&&MM.resolvePerson(tree,m.personRef);if(p){if(!reviewPeople.has(p.id))reviewPeople.set(p.id,{p,matches:[]});reviewPeople.get(p.id).matches.push(m)}}));
+  const index=new Map();
+  for(const [pid,entry] of reviewPeople)for(const [aid,ps] of paths(pid)){
+   if(!index.has(aid))index.set(aid,new Map());
+   index.get(aid).set(pid,{...entry,paths:ps});
+  }
+  function describe(aid,entries){
+   const members=[...entries.values()],branches=new Map(),recorded=new Set(),flagged=new Set(),marker=new Set(),exclusive=new Map(),cl=new Set();
+   let distance=0;
+   for(const e of members){
+    const id=e.p.id,ps=e.paths,clean=ps.filter(p=>p.status==='recorded'),children=new Set(clean.map(p=>p.child).filter(Boolean));
+    distance+=Math.min(...ps.map(p=>p.path.length-1));
+    if(clean.length)recorded.add(id);if(ps.some(p=>p.status==='flagged'))flagged.add(id);if(ps.some(p=>p.status==='marker'))marker.add(id);
+    if(children.size===1&&clean.every(p=>p.child))exclusive.set(id,[...children][0]);
+    e.matches.forEach(m=>cl.add(clusterBy.get(m.id)));
+    for(const p of ps){const b=p.child||'';if(!branches.has(b))branches.set(b,{id:b,recorded:new Set(),flagged:new Set(),marker:new Set()});branches.get(b)[p.status].add(id)}
+   }
+   const direct=new Set(exclusive.values()),hp=homePaths.get(aid)||[];
+   return {aid,p:people[aid],members,branches:[...branches.values()],recorded,flagged,marker,exclusive,direct,clusters:cl,distance,homePaths:hp};
+  }
+  function shortlist(rows,cross=false){
+   // Avoid repeating remote ancestors reached by precisely the same people, branch partition and caution pattern.
+   const sort=(a,b)=>(cross?b.clusters.size-a.clusters.size:0)||b.direct.size-a.direct.size||b.recorded.size-a.recorded.size||b.members.length-a.members.length||a.distance-b.distance||a.p.name.localeCompare(b.p.name)||a.aid.localeCompare(b.aid);
+   rows.sort(sort);const best=new Map(),out=[];
+   for(const r of rows){
+    const sig=JSON.stringify([r.members.map(e=>e.p.id).sort(),[...r.recorded].sort(),[...r.flagged].sort(),[...r.marker].sort(),r.branches.map(b=>JSON.stringify([[...b.recorded].sort(),[...b.flagged].sort(),[...b.marker].sort()])).sort(),[...new Set(r.homePaths.map(p=>p.status))].sort()]);
+    const earlier=best.get(sig)||[];
+    // Only omit a more distant repeat if every retained route passes through a previously displayed nearer ancestor.
+    // Same membership on an unrelated maternal/paternal line must remain visible.
+    if(!earlier.some(n=>n.distance<r.distance&&r.members.every(e=>e.paths.every(p=>p.path.includes(n.aid))))){earlier.push(r);best.set(sig,earlier);out.push(r)}
+   }
+   return out;
+  }
+  const local=clusters.map(()=>[]),cross=[];
+  for(const [aid,entries] of index){
+   if(entries.size<2)continue;
+   const all=describe(aid,entries);
+   if(all.clusters.size>=2)cross.push(all);
+   const groups=new Map();
+   for(const [pid,e] of entries){
+    for(const ci of new Set(e.matches.map(m=>clusterBy.get(m.id)))){
+     if(!groups.has(ci))groups.set(ci,new Map());
+     groups.get(ci).set(pid,{...e,matches:e.matches.filter(m=>clusterBy.get(m.id)===ci)});
+    }
+   }
+   for(const [ci,es] of groups)if(es.size>=2)local[ci].push(describe(aid,es));
+  }
+  const close=clusters.map(()=>[]),crossClose=[],adj=new Map([...by.keys()].map(id=>[id,new Set()]));
+  const closeKeys=new Set(),addClose=(a,b,cm,why)=>{
+   const key=MM.pairKey(a,b);if(closeKeys.has(key))return;closeKeys.add(key);
+   const x={a:by.get(a),b:by.get(b),cm,why};if(clusterBy.get(a)===clusterBy.get(b))close[clusterBy.get(a)].push(x);else crossClose.push(x)
+  };
+  const measures=new Map();
+  for(const e of edges){if(!by.has(e.a)||!by.has(e.b))continue;adj.get(e.a).add(e.b);adj.get(e.b).add(e.a);measures.set(MM.pairKey(e.a,e.b),e.cm);if(Number(e.cm)>=400)addClose(e.a,e.b,e.cm,'High observed pair cM')}
+  // Recent recorded tree kin, even when no pair cM was imported.
+  for(const entries of reviewPeople.values()){
+   const ms=entries.matches;for(let i=0;i<ms.length;i++)for(let j=i+1;j<ms.length;j++)addClose(ms[i].id,ms[j].id,measures.get(MM.pairKey(ms[i].id,ms[j].id)),'Same linked person');
+  }
+  for(const entries of index.values()){
+   const recent=[...entries.values()].filter(e=>e.paths.some(p=>p.status==='recorded'&&p.path.length<=3));
+   for(let i=0;i<recent.length;i++)for(let j=i+1;j<recent.length;j++){
+    for(const a of recent[i].matches)for(const b of recent[j].matches)addClose(a.id,b.id,measures.get(MM.pairKey(a.id,b.id)),'Recent shared ancestor in tree (within two generations each)');
+   }
+  }
+  local.forEach((rows,i)=>local[i]=shortlist(rows));
+  const leads=clusters.map((ms,i)=>ms.filter(m=>!MM.resolvePerson(tree,m.personRef)).map(m=>{
+   let best=null;
+   for(const r of local[i]){
+    const people=new Set(),branches=new Set();
+    for(const e of r.members)if(e.matches.some(x=>adj.get(m.id).has(x.id))&&r.recorded.has(e.p.id)){
+     people.add(e.p.id);if(r.exclusive.has(e.p.id))branches.add(r.exclusive.get(e.p.id));
+    }
+    if(branches.size>=2&&(!best||branches.size>best.branches||branches.size===best.branches&&people.size>best.people))best={r,branches:branches.size,people:people.size};
+   }
+   return {m,best};
+  }).filter(x=>x.best).sort((a,b)=>b.best.branches-a.best.branches||b.best.people-a.best.people||(b.m.cm||0)-(a.m.cm||0)));
+  return {local,cross:shortlist(cross,true),close,crossClose,leads,reviewPeople,home,paths,clusterBy,truncated,coverage};
+ }
+ return {analyze};
+})();
+
+function cl24Name(p){return p?esc(p.name)+(p.birth?' <small>('+esc(p.birth)+')</small>':''):'Unknown'}
+function cl24Kit(r,a){
+ if(!a.home)return 'Home person not selected';
+ const ps=r.homePaths;
+ if(!ps.length)return 'No recorded path to kit';
+ const parts=[];
+ if(ps.some(p=>p.status==='recorded'))parts.push('Recorded path, not proof');
+ if(ps.some(p=>p.status==='flagged'))parts.push('Flagged / hypothetical path');
+ if(ps.some(p=>p.status==='marker'))parts.push('Person marker needs review');
+ return parts.join(' · ');
+}
+function cl24Path(p){return esc(p.path.map(id=>state.tree?.people[id]?.name||id).join(' → '))+' '+tag(p.status==='flagged'?'Flagged / hypothetical':p.status==='marker'?'Marker review':p.validated&&p.path.length>1?'Independently validated links':'Recorded, not proof',p.status==='recorded'?'gray':'warn')+(p.warnings.length?'<small class="cl24-line">'+esc(p.warnings.join(' · '))+'</small>':'')}
+function cl24Ancestor(r,a,cross){
+ const names=ids=>[...ids].map(id=>state.tree?.people[id]?.name||id).join(', ');
+ return '<details class="cl24-ancestor"><summary><b>'+cl24Name(r.p)+'</b> '+tag(r.members.length+' linked people')+tag(r.direct.size+' distinct unflagged child branches')+(r.flagged.size?tag(r.flagged.size+' flagged paths (people)','warn'):'')+(r.marker.size?tag(r.marker.size+' marker review (people)','warn'):'')+(cross?tag([...r.clusters].sort((a,b)=>a-b).map(i=>'Cluster '+(i+1)).join(', ')):'')+'<small class="cl24-line">'+esc(cl24Kit(r,a))+'</small></summary>'+
+ '<div class="cl24-inset"><h3>Descendant branches</h3>'+r.branches.map(b=>'<div class="cl24-branch"><b>'+ (b.id?cl24Name(state.tree.people[b.id]):'Ancestor is a linked person')+'</b>'+
+ (b.recorded.size?'<small class="cl24-line">Unflagged recorded: '+esc(names(b.recorded))+'</small>':'')+(b.flagged.size?'<small class="cl24-line warntext">Flagged: '+esc(names(b.flagged))+'</small>':'')+(b.marker.size?'<small class="cl24-line warntext">Marker review: '+esc(names(b.marker))+'</small>':'')+'</div>').join('')+
+ '<p class="subtle">Branch counts use people with an unflagged route through only one child among the routes found. A person reached through multiple unflagged child branches is not counted as a separate branch anchor. Different branches are not necessarily independent genetic evidence.</p>'+
+ '<details><summary>Recorded paths and warnings</summary>'+r.members.map(e=>'<div class="cl24-branch"><b>'+cl24Name(e.p)+'</b><small class="cl24-line">'+esc(e.matches.map(m=>displayName(m)+(cross?' (Cluster '+(a.clusterBy.get(m.id)+1)+')':'')).join(' · '))+'</small>'+e.paths.map(p=>'<p>'+cl24Path(p)+'</p>').join('')+'</div>').join('')+(a.home?'<div class="cl24-branch"><b>Path to kit: '+esc(a.home.name)+'</b>'+ (r.homePaths.length?r.homePaths.map(p=>'<p>'+cl24Path(p)+'</p>').join(''):'<p>No recorded path found.</p>')+'</div>':'')+'</details></div></details>';
+}
+function cl24Families(rows,a,cross=false){
+ if(!rows.length)return '<p>'+ (state.tree?'No shared recorded ancestors found for two distinct reviewed linked people in this scope.':'Import a GEDCOM and review match identity links to compare ancestral families.')+'</p>';
+ return rows.slice(0,8).map(r=>cl24Ancestor(r,a,cross)).join('')+(rows.length>8?'<details class="cl24-ancestor"><summary>More ancestral candidates ('+(rows.length-8)+')</summary>'+rows.slice(8).map(r=>cl24Ancestor(r,a,cross)).join('')+'</details>':'');
+}
+function cl24Close(pairs){
+ return pairs.length?'<details class="cl24-ancestor"><summary>Close-relative / same-person clues · '+pairs.length+' pairs</summary><p>High observed pair DNA (400 cM or more), same linked person, or an unflagged shared tree ancestor within two generations of each person. These are screening clues, not exact relationship estimates or independent lines. No matches are merged or removed.</p><div class="table-scroll"><table><thead><tr><th>Match A</th><th>Match B</th><th>Pair cM</th><th>Reason to review</th></tr></thead><tbody>'+pairs.slice(0,100).map(p=>'<tr><td>'+btn(displayName(p.a),'openMatch',p.a.id,'link')+'</td><td>'+btn(displayName(p.b),'openMatch',p.b.id,'link')+'</td><td>'+ (p.cm==null?'Not collected':fmt(p.cm))+'</td><td>'+esc(p.why)+'</td></tr>').join('')+'</tbody></table></div>'+(pairs.length>100?'<p>First 100 pairs shown.</p>':'')+'</details>':'<p class="subtle">No close-relative clues found in the observed pairs or recent unflagged tree paths.</p>';
+}
+function cl24Summary(a,multi,coverage){
+ if(!multi.length)return '';
+ const complete=multi.flat().filter(m=>coverage.get(m.id)==='complete').length,branchClusters=a.local.filter(rows=>rows.some(r=>r.direct.size>=2)).length,leads=a.leads.flat();
+ return '<article class="cl24-summary"><h3>Cluster research summary</h3><div class="cl24-metrics"><div><b>'+a.reviewPeople.size+'</b><span>Distinct reviewed tree people</span></div><div><b>'+branchClusters+' / '+multi.length+'</b><span>Clusters with multiple unflagged child branches</span></div><div><b>'+complete+' / '+multi.flat().length+'</b><span>Complete shared-match page sets</span></div><div><b>'+leads.length+'</b><span>Unlinked leads across recorded branches</span></div></div>'+
+ '<p><b>Suggested next step:</b> '+(!a.reviewPeople.size?'Review match identity links to your GEDCOM.':branchClusters?'Expand the ancestral candidates with multiple child branches. Review the underlying paths and alternative family lines before investigating unlinked matches.':'Review the linked people’s recorded ancestry and flag any uncertain connections; collect missing pages before interpreting clusters.')+'</p>'+
+ '<p class="subtle">Analyses use GEDCOM IDs, not surnames or Ancestry group labels. Only reviewed identity links count; unflagged recorded ancestry is not independently verified. More distant ancestors reached only through an already displayed nearer candidate with the same support pattern are summarized under that candidate. Clusters can change with imports. Flag experimental links using project uncertain parentage or a configured person marker.</p>'+
+ (a.truncated?'<p class="notice">Some ancestry searches reached the 24-generation / 20,000-route safety limit; results may omit paths.</p>':'')+
+ '<details class="cl24-ancestor" open><summary><b>Ancestors appearing across clusters</b> '+tag(a.cross.length+' candidates')+'</summary><p>Recorded shared ancestors of distinct linked people across the current clusters, even without a proven path to the kit.</p>'+cl24Families(a.cross,a,true)+'</details>'+
+ (a.crossClose.length?cl24Close(a.crossClose):'')+'</article>';
+}
+
 let clusterLimit=20;
 function renderClusterAnalysis(ms,es){
  const cs=MM.communities(ms,es),multi=cs.filter(c=>c.length>1),single=cs.length-multi.length,adj=new Map(ms.map(m=>[m.id,new Set()])),by=new Map(ms.map(m=>[m.id,m]));
  for(const e of es){adj.get(e.a).add(e.b);adj.get(e.b).add(e.a)}
- const h=home(),linked=new Map(ms.map(m=>[m.id,person(m)])),refs=new Map(),coverage=new Map(ms.map(m=>[m.id,dnaCoverageState(m)]));
- for(const m of ms){const p=linked.get(m.id);if(p&&!m.dnaAutoLink&&h){let rel=R5.relationships(state,h.id,p.id);const best=rel[0];refs.set(m.id,best?rel.filter(r=>r.a+r.b===best.a+best.b&&!r.hypothetical&&!r.markerCaution).map(r=>r.person):[])}}
+ const h=home(),linked=new Map(ms.map(m=>[m.id,person(m)])),refs=new Map(),kitCautions=new Map(),coverage=new Map(ms.map(m=>[m.id,dnaCoverageState(m)]));
+ for(const m of ms){const p=linked.get(m.id);if(p&&!m.dnaAutoLink&&h){let rel=R5.relationships(state,h.id,p.id);const best=rel[0];refs.set(m.id,best?rel.filter(r=>r.a+r.b===best.a+best.b&&!r.hypothetical&&!r.markerCaution).map(r=>r.person):[]);kitCautions.set(m.id,best?rel.filter(r=>r.a+r.b===best.a+best.b&&(r.hypothetical||r.markerCaution)).map(r=>r.person.name+' ('+(r.hypothetical?'flagged / hypothetical':'marker review')+')'):[])}}
  $('networkStats').innerHTML='<div class="inline">'+tag(ms.length+' eligible matches')+tag(es.length+' observed pair links')+tag(multi.length+' clusters')+tag(single+' singletons')+'</div><p>Clusters are communities inferred from observed links using local modularity optimization. They may overlap genealogically and change as more pages are imported. Unobserved pairs are unknown, not zero.</p>';
- $('networkGraph').innerHTML=multi.length?multi.slice(0,clusterLimit).map((members,i)=>{
+ const analysis=CL24.analyze(state,multi,es,coverage);
+ $('networkGraph').innerHTML=multi.length?cl24Summary(analysis,multi,coverage)+multi.slice(0,clusterLimit).map((members,i)=>{
  const ids=new Set(members.map(m=>m.id)),inside=m=>[...adj.get(m.id)].filter(id=>ids.has(id)),internal=members.reduce((n,m)=>n+inside(m).length,0)/2,confirmed=members.filter(m=>linked.get(m.id)&&!m.dnaAutoLink),tentative=members.filter(m=>linked.get(m.id)&&m.dnaAutoLink),anc=new Map();
  for(const m of confirmed)for(const p of refs.get(m.id)||[]){if(!anc.has(p.id))anc.set(p.id,{p,people:new Set()});anc.get(p.id).people.add(linked.get(m.id).id)}
  const common=[...anc.values()].sort((a,b)=>b.people.size-a.people.size||a.p.name.localeCompare(b.p.name));
  const leads=members.filter(m=>!linked.get(m.id)).map(m=>{let ids2=inside(m).filter(id=>linked.get(id)&&!by.get(id).dnaAutoLink),people=new Set(ids2.map(id=>linked.get(id).id)),lines=new Set(ids2.flatMap(id=>(refs.get(id)||[]).map(p=>p.id)));return {m,ids2,people,lines}}).filter(x=>x.people.size>=2).sort((a,b)=>b.people.size-a.people.size||(b.m.cm||0)-(a.m.cm||0));
  let rows=members.slice().sort((a,b)=>Number(!!linked.get(b.id))-Number(!!linked.get(a.id))||inside(b).length-inside(a).length||displayName(a).localeCompare(displayName(b)));
  const complete=members.filter(m=>coverage.get(m.id)==='complete').length;
- return '<details class="ri-line cluster-card"><summary><b>Cluster '+(i+1)+'</b> '+tag(members.length+' matches')+tag(new Set(confirmed.map(m=>linked.get(m.id).id)).size+' reviewed linked people')+tag(leads.length+' unknown match leads')+'</summary><p>'+internal+' observed internal pairs · '+complete+'/'+members.length+' matches have complete numbered-page coverage. '+tentative.length+' auto-linked awaiting confirmation.</p><h3>Recorded common ancestors with kit</h3>'+ (common.length?'<ul>'+common.slice(0,12).map(x=>'<li>'+esc(x.p.name)+' — '+x.people.size+' distinct linked people</li>').join('')+'</ul>':'<p>No unflagged recorded common-ancestor paths among reviewed links.</p>')+
- '<h3>Unknown matches to investigate</h3><p>Observed links to at least two distinct reviewed linked people inside this cluster; not proof of a shared ancestral path.</p>'+ (leads.length?leads.slice(0,30).map(x=>'<div class="group-row"><div><b>'+esc(displayName(x.m))+'</b> · '+fmt(x.m.cm)+' cM<small>'+x.people.size+' distinct linked people · '+esc(x.ids2.map(id=>displayName(by.get(id))).join(', '))+'</small></div>'+btn('View network','clusterOpen',x.m.id)+btn('Investigate','riFocus',x.m.id)+'</div>').join(''):'<p>No unlinked match with two reviewed linked people observed in this cluster.</p>')+(leads.length>30?'<small>Top 30 shown; all members below.</small>':'')+
- '<details><summary>All '+members.length+' cluster members</summary><div class="table-scroll cluster-members"><table><thead><tr><th>Match</th><th>Kit cM</th><th>Observed internal links</th><th>Tree link / recorded ancestors</th><th>Coverage</th><th></th></tr></thead><tbody>'+rows.map(m=>'<tr><td>'+esc(displayName(m))+'<small>'+esc(groupLabels(m))+'</small></td><td>'+fmt(m.cm)+'</td><td>'+inside(m).length+'</td><td>'+esc(linked.get(m.id)?(m.dnaAutoLink?'Awaiting confirmation: ':'Reviewed link: ')+linked.get(m.id).name:'Not linked')+'<small>'+esc((refs.get(m.id)||[]).map(p=>p.name).join(' · '))+'</small></td><td>'+esc(coverage.get(m.id))+'</td><td>'+btn('View network','clusterOpen',m.id)+'</td></tr>').join('')+'</tbody></table></div></details></details>'
+ return '<details class="ri-line cluster-card"><summary><b>Cluster '+(i+1)+'</b> '+tag(members.length+' matches')+tag(new Set(confirmed.map(m=>linked.get(m.id).id)).size+' reviewed linked people')+tag(leads.length+' unknown match leads')+'</summary><p>'+internal+' observed internal pairs · '+complete+'/'+members.length+' matches have complete numbered-page coverage. '+tentative.length+' auto-linked awaiting confirmation.</p><h3>Common ancestors among cluster members</h3>'+cl24Families(analysis.local[i],analysis)+cl24Close(analysis.close[i])+
+ (analysis.leads[i].length?'<h3>Unlinked leads across recorded child branches</h3><p>Observed shared matches to people on at least two distinct unflagged child branches of a recorded ancestor; not proof of that ancestral connection.</p>'+analysis.leads[i].map(x=>'<div class="group-row"><div><b>'+esc(displayName(x.m))+'</b> · '+fmt(x.m.cm)+' cM<small class="cl24-line">'+esc(x.best.r.p.name)+' · '+x.best.branches+' branches · '+x.best.people+' reviewed tree people</small></div>'+btn('Investigate','riFocus',x.m.id)+'</div>').join(''):'')+
+ '<details class="cl24-ancestor"><summary>Recorded common ancestors with kit</summary>'+ (common.length?'<ul>'+common.slice(0,12).map(x=>'<li>'+esc(x.p.name)+' — '+x.people.size+' distinct linked people</li>').join('')+'</ul>':'<p>No unflagged recorded common-ancestor paths among reviewed links.</p>')+'</details>'+
+ '<h3>Unknown matches to investigate</h3><p>Observed links to at least two distinct reviewed linked people inside this cluster; not proof of a shared ancestral path.</p>'+ (leads.length?leads.slice(0,30).map(x=>'<div class="group-row"><div><b>'+esc(displayName(x.m))+'</b> · '+fmt(x.m.cm)+' cM<small class="cl24-line">'+x.people.size+' distinct linked people · '+esc(x.ids2.map(id=>displayName(by.get(id))).join(', '))+'</small></div>'+btn('View network','clusterOpen',x.m.id)+btn('Investigate','riFocus',x.m.id)+'</div>').join(''):'<p>No unlinked match with two reviewed linked people observed in this cluster.</p>')+(leads.length>30?'<small>Top 30 shown; all members below.</small>':'')+
+ '<details><summary>All '+members.length+' cluster members</summary><div class="table-scroll cluster-members"><table><thead><tr><th>Match</th><th>Kit cM</th><th>Observed internal links</th><th>Tree link / recorded ancestors</th><th>Coverage</th><th></th></tr></thead><tbody>'+rows.map(m=>'<tr><td>'+esc(displayName(m))+'<small class="cl24-line">'+esc(groupLabels(m))+'</small></td><td>'+fmt(m.cm)+'</td><td>'+inside(m).length+'</td><td>'+esc(linked.get(m.id)?(m.dnaAutoLink?'Awaiting confirmation: ':'Reviewed link: ')+linked.get(m.id).name:'Not linked')+'<small>'+esc((refs.get(m.id)||[]).map(p=>p.name).join(' · '))+'</small>'+((kitCautions.get(m.id)||[]).length?'<small class="cl24-line warntext">'+esc(kitCautions.get(m.id).join(' · '))+'</small>':'')+'</td><td>'+esc(coverage.get(m.id))+'</td><td>'+btn('View network','clusterOpen',m.id)+'</td></tr>').join('')+'</tbody></table></div></details></details>'
  }).join('')+(multi.length>clusterLimit?btn('Show more clusters','clusterShow'):''):'<div class="empty">No multi-match clusters in these filters. Try lowering the pair cM threshold or including observed neighbors.</div>';
  $('networkTable').innerHTML='<p class="subtle">Single matches without a multi-match community: '+single+'. Group labels are recorded membership, not cluster assignments. Identity links and recorded ancestors are research clues only.</p>';
 }
