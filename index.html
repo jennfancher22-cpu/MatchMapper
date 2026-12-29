@@ -262,8 +262,8 @@
 .am29-evidence,.am29-alt{display:flex;align-items:flex-start;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid #e2eaf0;padding:7px 0;overflow-wrap:anywhere}
 .am29-evidence small,.am29-alt small{display:block;font-size:11px}.am29-observation{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
 @media(max-width:1000px){.am29-actions{justify-content:flex-start}.am29-lead-counts{width:100%;padding-left:15px}}@media(max-width:600px){.am29-panel{margin:4px;padding:7px}.am29-help{padding:8px}.am29-lead summary{padding:7px}.am29-lead-detail{padding:8px}}
-.import-id-link{margin-top:6px;font-size:12px;min-width:165px}.import-id-link summary{cursor:pointer;color:#286b9f}.import-id-link input{width:100%;margin:5px 0}.import-id-link small{display:block;overflow-wrap:anywhere}#previewRemaining{font-weight:600}</style></head><body>
-<header><div class="brand"><span class="brandmark" aria-hidden="true">⌘</span><div><h1>MatchMapper <span>v2.10.1</span></h1><p>DNA matches · Family connections · Research</p></div></div><div class="header-actions"><span class="private">🔒 Local data only</span><button class="light" data-act="gHelpOpen">Help</button><button id="importGed" class="light">Import / Update GEDCOM</button><button id="dataBtn" class="light">Data &amp; backup</button></div></header>
+.import-id-link{margin-top:6px;font-size:12px;min-width:165px}.import-id-link summary{cursor:pointer;color:#286b9f}.import-id-link input{width:100%;margin:5px 0}.import-id-link small{display:block;overflow-wrap:anywhere}#previewRemaining{font-weight:600}.identity-dialog{width:min(1180px,95vw);max-width:95vw}.identity-candidates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:12px}.identity-candidate{border:1px solid #d5e2ed;border-radius:9px;padding:14px;min-width:0;background:#fbfdff}.identity-candidate h3,.identity-candidate h4{margin:8px 0}.identity-candidate small{display:block;overflow-wrap:anywhere}.identity-candidate table{font-size:13px}.identity-candidate td{vertical-align:top;white-space:normal}.identity-neighbors{max-height:230px;overflow:auto}.identity-reference{margin:14px 0;border:1px solid #cbdced;border-radius:8px;padding:12px}.identity-reference>summary{font-weight:650;cursor:pointer;color:#286b9f}.identity-candidate .note{white-space:pre-wrap}.identity-dialog .well p{margin:6px 0}.identity-candidate button{margin-top:8px}</style></head><body>
+<header><div class="brand"><span class="brandmark" aria-hidden="true">⌘</span><div><h1>MatchMapper <span>v2.10.2</span></h1><p>DNA matches · Family connections · Research</p></div></div><div class="header-actions"><span class="private">🔒 Local data only</span><button class="light" data-act="gHelpOpen">Help</button><button id="importGed" class="light">Import / Update GEDCOM</button><button id="dataBtn" class="light">Data &amp; backup</button></div></header>
 <main>
  <div class="kitbar"><div><label for="kit" title="DNA amounts, sides and shared connections refer to this test kit.">Active DNA test kit</label><select id="kit"></select><button id="addKit" class="outline">+ Test kit</button></div><div class="kit-home"><span id="homeInfo">No home person selected</span><button id="homeBtn" class="outline">Choose home person</button></div></div>
  <div id="notice" class="notice" hidden></div>
@@ -323,10 +323,11 @@
 <dialog id="r6EdgeDialog"><form id="r6EdgeForm"><div class="dialog-head"><h2>Review exact parent-child relationship</h2><button type="button" class="x" data-close="r6EdgeDialog">×</button></div><p id="r6EdgeNames"></p><p id="r6EdgeHint"></p><label>Evidence status<select id="r6EdgeStatus"></select></label><label>Source citation / evidence / reasoning<textarea id="r6EdgeEvidence" rows="4"></textarea></label><div id="r6EdgeLegacy" hidden><label class="check"><input id="r6EdgeReplace" type="checkbox"> Replace existing uncertainty flags for this exact relationship in projects for this kit (original flags retained in history)</label></div><button class="primary">Save relationship review</button></form></dialog>
 <dialog id="r6PathDialog"><form id="r6PathForm"><div class="dialog-head"><h2>Review a proposed descent path</h2><button type="button" class="x" data-close="r6PathDialog">×</button></div><p class="g-hint">Review one generation at a time. Identity confirms who someone is; parent-child evidence evaluates the specific link to the proposed parent. Open a generation to edit it.</p><label>Path title<input id="r6PathTitle" placeholder="Optional"></label><label>Origin<select id="r6PathSource"><option>Copied note</option><option>ThruLines</option><option>Other tree</option><option>Documentary research</option><option>Personal hypothesis</option></select></label><label>Original path text (ancestor first; separate generations with &gt; or a new line)<textarea id="r6PathRaw" rows="4"></textarea></label><label>Source citation / provenance<textarea id="r6PathCitation" rows="2"></textarea></label><p>Only add biological parent-child generations. A couple, spouse, or manager name is not automatically an individual identity. Candidate names are suggestions. Mark independently validated only when you have examined independent evidence; repeated trees and ThruLines do not qualify.</p><button type="button" class="outline" data-act="r6BuildPath">Build generation review</button><div id="r6Nodes"></div><button class="primary">Save path review</button></form></dialog>
 <dialog id="r6FindingDialog"><form id="r6FindingForm"><div class="dialog-head"><h2>Review drafted research finding</h2><button type="button" data-close="r6FindingDialog" class="x">×</button></div><label>Save to<select id="r6FindingHyp"></select></label><label>When saving to a hypothesis<select id="r6FindingType"><option value="support">Supporting evidence / observations</option><option value="against">Contradictions / gaps</option></select></label><label>Findings (edit before saving)<textarea id="r6FindingText" rows="12"></textarea></label><button class="primary">Approve and save finding</button></form></dialog><dialog id="r5ParentDialog"><form id="r5ParentForm"><div class="dialog-head"><h2>Flag uncertain parentage</h2><button type="button" class="x" data-close="r5ParentDialog">×</button></div><p>Child: <strong id="r5ParentName"></strong></p><p id="r5ParentHint"></p><label>Parent<select id="r5Parents" required></select></label><label>Reason / evidence gap<textarea id="r5ParentReason" rows="3"></textarea></label><button id="r5ParentSave" class="primary">Save flag</button></form></dialog><dialog id="riDialog"><form id="riDialogForm"><div class="dialog-head"><h2 id="riDialogTitle">Research</h2><button type="button" data-close="riDialog" class="x">×</button></div><div id="riDialogFields"></div><button class="primary">Save</button></form></dialog><dialog id="projectDialog"><form id="projectForm"><div class="dialog-head"><h2>Research project</h2><button type="button" class="x" data-close="projectDialog">×</button></div><label>Project title<input id="projectName" required></label><label>Research question<textarea id="projectQuestion" rows="3"></textarea></label><label>Hypotheses and evidence<textarea id="projectNotes" rows="6" placeholder="Competing hypotheses, evidence for / against, next research steps…"></textarea></label><button class="primary">Save project</button></form></dialog>
+<dialog id="importCompareDialog" class="identity-dialog"><div class="dialog-head"><h2 id="importCompareTitle">Compare identities</h2><button data-close="importCompareDialog" class="x" aria-label="Close comparison">×</button></div><div id="importCompareIntro"></div><div class="identity-candidates" id="importCompareCandidates"></div><details class="identity-reference"><summary>Compare additional shared-match evidence (optional)</summary><p id="importCompareRefHint"></p><div id="importCompareRefBody"><label>Paste the assigned person’s own shared-match page<textarea id="importCompareRefPaste" rows="5" placeholder="Copy and paste a shared-match page here"></textarea></label><label class="check"><input type="checkbox" id="importCompareRefConfirm"> I copied this page from the assigned Ancestry DNA match</label><div class="inline"><button class="primary" id="importCompareRefAdd">Compare reference page</button><button id="importCompareRefClear" class="outline">Clear reference evidence</button></div><p id="importCompareRefStatus" role="status"></p><p id="importCompareRefError" role="alert" class="warntext"></p></div></details><div class="inline"><button data-close="importCompareDialog" class="outline">Return to preview without choosing</button></div></dialog>
 <dialog id="dataDialog"><div class="dialog-head"><h2>Data &amp; backup</h2><button data-close="dataDialog" class="x">×</button></div><p id="treeStatus"></p><div class="inline"><button id="backup" class="primary">Download full backup</button><button id="restore" class="outline">Restore backup</button></div><p class="subtle">Backups contain private DNA match and GEDCOM information in readable JSON. Keep them private. Never upload backups to GitHub.</p><hr><h3>DNA data CSV backup</h3><p>Portable DNA records for all test kits, including shared match pairs, observations, saved import pages, group definitions, notes and identity review decisions. Does not include the GEDCOM or research projects.</p><div class="inline"><button id="exportDnaCsv" class="primary">Download DNA data CSV</button><button id="importDnaCsv" class="outline">Import DNA data CSV</button></div><p class="subtle">Restore this exact MatchMapper CSV into an empty workspace or add nonconflicting records. Identical records are skipped; conflicts stop the entire import. Keep the original file unchanged for restoration (spreadsheet programs may truncate long fields). The JSON full backup is still recommended for projects, settings and complete recovery. Keep both files private.</p><p id="dnaCsvStatus" role="status" aria-live="polite"></p><hr><div class="panel-head"><h3>Ancestry group definitions</h3><button id="groupImport" class="outline">Import group definitions</button></div><div id="groupList"></div><form id="groupForm" class="inline"><input id="groupCode" aria-label="Group indicator" placeholder="Code" required maxlength="12"><input id="groupName" aria-label="Group name" placeholder="Group name" required><button class="outline">Add group</button></form><p class="subtle">Copied symbols are preserved. Ambiguous codes and hidden +N groups require manual review; the app does not assume a group identity.</p><hr><h3>Research interpretation settings</h3><label>Uncertainty markers (comma separated)<input id="r5Markers" placeholder="🤔"></label><p class="subtle">A marker indicates a person needs review; it does not identify a specific uncertain parent-child link. Explicit relationship reviews and existing flags apply individually.</p><label>Approved note label aliases<textarea id="r5Aliases" rows="4" placeholder="Preferred label | alternate label | another alternate"></textarea></label><p class="subtle">One group per line, separated by |. Only exact normalized labels are combined; no GEDCOM identity changes. Review before saving.</p><button data-act="r5Settings" class="primary">Save research settings</button><hr><h3>Test kits</h3><div id="kitList"></div><button id="exportCsv" class="outline">Export current-kit CSV report</button></dialog>
 <input type="file" id="dnaCsvFile" accept=".csv,text/csv" hidden><input type="file" id="gedFile" accept=".ged,.gedcom" hidden><input type="file" id="backupFile" accept=".json" hidden><input type="file" id="groupFile" accept=".json" hidden>
 <div id="toast" role="status" aria-live="polite"></div>
-<footer>MatchMapper v2.10.1 · Private research companion · Review relationships before treating them as evidence.</footer>
+<footer>MatchMapper v2.10.2 · Private research companion · Review relationships before treating them as evidence.</footer>
 <script>const MM=(()=>{
 const norm=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const nameKey=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
@@ -610,6 +611,78 @@ function identifyPasteRow(state,kitId,parsed,index,url){
  Object.assign(d,{external:info.external,kitExternal:info.kitExternal,url:info.url,manualIdentityLink:true});
  return d;
 }
+// Research clues only: compare already observed pair measurements, never
+// infer a pair from co-membership on a third person's shared list.
+function comparePasteIdentity(state,kitId,parsed,choices,index,reference=null){
+ const data=[parsed.target,...parsed.rows],incoming=data[index],records=state.matches.filter(m=>m.kitId===kitId),by=new Map(records.map(m=>[m.id,m]));
+ if(!incoming)return null;
+ const found=candidates(records,incoming),ids=new Set(found.choices.map(m=>m.id));
+ const graph=new Map();
+ for(const e of state.edges){if(!by.has(e.a)||!by.has(e.b)||e.a===e.b)continue;for(const [a,b] of [[e.a,e.b],[e.b,e.a]]){if(!graph.has(a))graph.set(a,new Map());const g=graph.get(a);if(!g.has(b))g.set(b,[]);g.get(b).push(e)}}
+ const comparisons=new Map(),ambiguousRefs=new Set();
+ function add(peer,measure,relationship,source,certainty,direction){
+  if(!peer||ids.has(peer.id)||measure==null)return;
+  if(ambiguousRefs.has(peer.id))return;
+  const old=comparisons.get(peer.id);
+  if(old&&old.cm!==measure){comparisons.delete(peer.id);ambiguousRefs.add(peer.id);return}
+  if(!old||old.certainty!=='Ancestry ID'&&certainty==='Ancestry ID')comparisons.set(peer.id,{peer,cm:measure,relationship,source,certainty,direction});
+ }
+ function resolved(d,choice){
+  if(!d)return null;
+  const f=candidates(records,d);
+  if(f.exact)return {peer:f.exact,certainty:'Ancestry ID'};
+  const peer=by.get(choice);
+  if(peer&&f.choices.some(x=>x.id===peer.id))return {peer,certainty:'Preview selection'};
+  return null;
+ }
+ if(index>0){const r=resolved(parsed.target,choices[0]);if(r)add(r.peer,incoming.pairCM,incoming.pairRelationship,'Current page',r.certainty,'peer')}
+ else for(let i=1;i<data.length;i++){const r=resolved(data[i],choices[i]);if(r)add(r.peer,data[i].pairCM,data[i].pairRelationship,'Current page',r.certainty,'candidate')}
+ // Supplementary paste is from the ambiguous individual's own list.
+ // A name-only neighbor match is usable for inspection, but never the
+ // basis of an automatic recommendation.
+ for(const ref of (Array.isArray(reference)?reference:reference?[reference]:[])){
+  const counts=new Map();for(const d of ref.rows){const k=nameKey(d.name);counts.set(k,(counts.get(k)||0)+1)}
+  for(const d of ref.rows){
+   let f=candidates(records,d),r=f.exact?{peer:f.exact,certainty:'Ancestry ID'}:null;
+   if(!r&&counts.get(nameKey(d.name))===1&&f.choices.length===1&&d.cm!=null&&f.choices[0].cm===d.cm)r={peer:f.choices[0],certainty:'Name / kit cM only'};
+   if(r)add(r.peer,d.pairCM,d.pairRelationship,'Reference paste',r.certainty,'candidate');
+  }
+ }
+ const refs=[...comparisons.values()],currentPagePeers=new Set();
+ for(let i=0;i<data.length;i++){if(i===index)continue;const r=resolved(data[i],choices[i]);if(r)currentPagePeers.add(r.peer.id)}
+ const rows=found.choices.map(m=>{
+  const neighbors=[...(graph.get(m.id)||new Map())].map(([id,es])=>{
+   const peer=by.get(id),observations=es.flatMap(e=>(e.observations||[]).map(o=>({cm:o.cm,date:o.date,source:o.source,relationship:o.relationship}))),values=[...new Set(es.map(e=>e.cm).filter(v=>v!=null))],history=[...new Set(observations.map(o=>o.cm).filter(v=>v!=null))];
+   return {peer,edges:es,values,history,observations,samePage:currentPagePeers.has(id)};
+  });
+  const nmap=new Map(neighbors.map(n=>[n.peer.id,n]));
+  const evidence=refs.map(r=>{
+   const n=nmap.get(r.peer.id),status=!n||!n.values.length?'unobserved':n.values.length!==1?'conflicting observations':n.values[0]===r.cm?'agrees':n.history.includes(r.cm)?'historical agreement':'different';
+   const relationships=n?[...new Set(n.edges.map(e=>relationshipTo(e,r.direction==='peer'?r.peer.id:m.id,[m,r.peer])).filter(Boolean))]:[];
+   return {...r,status,current:n?.values||[],history:n?.history||[],relationships};
+  });
+  const reliable=evidence.filter(e=>e.certainty!=='Name / kit cM only');
+  const agrees=reliable.filter(e=>e.status==='agrees').length,conflicts=reliable.filter(e=>['different','historical agreement','conflicting observations'].includes(e.status)).length;
+  const pages=state.imports.filter(p=>p.kitId===kitId&&p.targetId===m.id);
+  return {m,evidence,neighbors:neighbors.sort((a,b)=>Number(b.samePage)-Number(a.samePage)||(b.values[0]||0)-(a.values[0]||0)||a.peer.name.localeCompare(b.peer.name)),pages,agrees,conflicts};
+ });
+ const supported=rows.filter(r=>r.agrees>0),lead=supported.length===1&&supported[0].conflicts===0?supported[0].m.id:null;
+ return {incoming,rows,refs,lead,ambiguousRefs:ambiguousRefs.size};
+}
+// Verify that a temporary reference paste is from the same DNA kit and
+// individual where a stable target ID is present. No reference is imported.
+function validateIdentityReference(state,kitId,incoming,reference,verified){
+ const kit=state.kits.find(k=>k.id===kitId);
+ if(!reference?.target||reference.warnings.length||!reference.rows.length)throw Error('Paste a complete shared-match page for this individual.');
+ const k=kit?.external||incoming.kitExternal,ids=[reference.target,...reference.rows].map(r=>r.kitExternal).filter(Boolean);
+ if(new Set(ids).size>1||k&&ids.some(id=>id!==k))throw Error('The reference belongs to a different DNA kit.');
+ if(reference.target.external&&incoming.external&&reference.target.external!==incoming.external)throw Error('The reference is from a different Ancestry DNA match.');
+ if(nameKey(reference.target.name)!==nameKey(incoming.name))throw Error('The reference selected match name differs from this row.');
+ if(reference.target.cm!=null&&incoming.cm!=null&&reference.target.cm!==incoming.cm)throw Error('The reference kit cM differs from this row; verify the person before comparing.');
+ if(!incoming.external)throw Error('Assign this row its Ancestry DNA link first.');
+ if(!reference.target.external&&!verified)throw Error('Confirm you copied this page from the assigned Ancestry match URL.');
+ return reference;
+}
 function autoChoices(state,kitId,parsed){
  if(!parsed.target||parsed.warnings.length)throw Error(parsed.warnings.join(' ')||'No selected match found.');
  if(parsed.rows.length&&parsed.target.cm==null)throw Error('A complete selected-match header is needed for automatic import.');
@@ -752,7 +825,7 @@ function communities(matches,edges){
  const out=[];for(const members of buckets.values()){const set=new Set(members.map(m=>m.id)),seen=new Set();for(const m of members){if(seen.has(m.id))continue;const q=[m.id];seen.add(m.id);for(let i=0;i<q.length;i++)for(const n of adj.get(q[i]))if(set.has(n)&&!seen.has(n)){seen.add(n);q.push(n)}
   out.push(q.sort().map(id=>by.get(id)))}}return out.sort((a,b)=>b.length-a.length||a[0].id.localeCompare(b[0].id))
 }
-return {norm,nameKey,matchName,uid,year,num,safeLink,linkInfo,parsePaste,parseGedcom,personRef,resolvePerson,ancestors,commonAncestors,relationLabel,candidates,pairKey,initial,pageFingerprint,applyImport,identifyPasteRow,clusters,communities,relationshipTo,directionOf,relationshipValues,relationshipSignature,autoChoices,mergeMatches,sideMatches,cleanNote,noteKey,noteHistory,currentNote,noteAliases,dnaMarked,dnaScan,dnaRejected,dnaReject,dnaUnreject,autoLinkDNA,sortShared};
+return {norm,nameKey,matchName,uid,year,num,safeLink,linkInfo,parsePaste,parseGedcom,personRef,resolvePerson,ancestors,commonAncestors,relationLabel,candidates,pairKey,initial,pageFingerprint,applyImport,identifyPasteRow,comparePasteIdentity,validateIdentityReference,clusters,communities,relationshipTo,directionOf,relationshipValues,relationshipSignature,autoChoices,mergeMatches,sideMatches,cleanNote,noteKey,noteHistory,currentNote,noteAliases,dnaMarked,dnaScan,dnaRejected,dnaReject,dnaUnreject,autoLinkDNA,sortShared};
 })();if(typeof module!=='undefined')module.exports=MM;
 </script><script>let r5Focus=[],r5Search='',r5Union=false,r5Limit=100,r5Child=null,r5CompareProject=null;
 function r5UncertainHtml(p){
@@ -1114,7 +1187,8 @@ function identityChoice(data,index,previous){const found=MM.candidates(matches()
  if(previous&&options.some(([v])=>v===previous))def=previous;
  const needsLink=data.identityNote||data.manualIdentityLink||found.choices.length>1||preview?.problemRows?.includes(index);
  const linkUI=needsLink?'<details class="import-id-link" '+(preview.problemRows?.includes(index)?'open':'')+'><summary>Identify by Ancestry DNA link</summary><small>Open this person’s DNA match on Ancestry and copy its address. Verify which person it is first.</small><input id="importRowLink'+index+'" aria-label="Ancestry DNA link for row '+index+'" placeholder="Paste match URL" value="'+esc(data.manualIdentityLink?data.url:'')+'">'+btn('Use this link','importIdentityLink',String(index))+(data.external?'<small>Assigned ID: '+esc(data.external)+'</small>':'')+'</details>':'';
- return {html:'<select data-choice="'+index+'" aria-label="Match identity for '+esc(ancestryName(data))+'">'+choiceOptions(options,def)+'</select>'+linkUI,def}
+ const compareUI=!found.exact&&found.choices.length&&(found.choices.length>1||needsLink)?btn('Compare saved identities','importCompareIdentity',String(index)):'';
+ return {html:'<select data-choice="'+index+'" aria-label="Match identity for '+esc(ancestryName(data))+'">'+choiceOptions(options,def)+'</select>'+compareUI+linkUI,def}
 }
 function renderPreview(){
  let p=preview?.parsed;if(!p){$('preview').hidden=true;return}
@@ -1122,7 +1196,7 @@ function renderPreview(){
  if(!p.target||p.warnings.length){$('preview').innerHTML='<div class="notice">'+esc(p.warnings.join(' '))+'</div>';return}
  let rows=data.map((d,i)=>{let c=identityChoice(d,i,preview.choices?.[i]);return {d,c,i}});preview.choices=rows.map(x=>x.c.def);
  const id=preview.choices[0];let duplicate=id!=='new'&&state.imports.some(x=>x.targetId===id&&x.kitId===state.activeKit&&x.fingerprint===MM.pageFingerprint(p));
- $('preview').innerHTML='<hr><div class="panel-head"><div><h2>Preview · '+esc(ancestryName(p.target))+'</h2><p>'+esc(p.page?'Page '+p.page+' of '+p.totalPages:'Unnumbered import')+' · '+p.rows.length+' shared matches'+(p.target.cm!=null?' · '+fmt(p.target.cm)+' cM to your kit':'')+'</p></div></div>'+(duplicate?'<div class="notice">This exact paste has already been saved for this match.</div>':'')+(p.itemsPerPage&&p.rows.length!==p.itemsPerPage&&p.page<p.totalPages?'<div class="notice">Expected '+p.itemsPerPage+' rows on this page; parsed '+p.rows.length+'. Re-copy the full page rather than deleting unresolved entries.</div>':'')+'<p class="subtle">Review each row. Where an Ancestry identifier is not available, confirm the proposed identity yourself. No match is added until you save.</p><div class="table-scroll import-preview-table"><table><thead><tr><th>Match</th><th>To kit</th><th>To selected</th><th>Tree / notes / groups</th><th>Identity</th></tr></thead><tbody>'+rows.map(({d,c,i})=>'<tr id="preview-row-'+i+'" class="'+(preview.problemRows?.includes(i)?'import-problem-row':'')+'"><td><strong>'+esc(ancestryName(d))+'</strong><small>'+esc(i?'Shared match '+i:'Selected match')+'</small><small>'+esc(i?d.relationship:'Selected match · '+d.relationship)+'</small><small>'+esc(d.side)+'</small>'+(d.identityNote?'<small class="warntext">'+esc(d.manualIdentityLink?'Row identity verified by supplied Ancestry DNA link.':d.identityNote)+'</small>':'')+(preview.problemRows?.includes(i)?'<small class="warntext">Needs review</small>':'')+'</td><td>'+fmt(d.cm)+' cM</td><td>'+(i?fmt(d.pairCM)+' cM<small>'+esc(d.pairRelationship)+'</small>':'—')+'</td><td>'+esc(d.tree||'')+(d.notes?'<details><summary>Copied note</summary><div class="note">'+esc(d.notes)+'</div></details>':'')+'<small>'+esc([...(d.codes||[]),d.star?'⭐':'',d.hiddenGroups?'+'+d.hiddenGroups:''].filter(Boolean).join(' '))+'</small></td><td>'+c.html+'</td></tr>').join('')+'</tbody></table></div><div id="previewError" class="notice" role="alert" '+(preview.error?'':'hidden')+'>'+esc(preview.error||'')+'</div><div class="inline"><p id="previewRemaining" class="subtle" role="status"></p><button id="previewJump" class="outline" hidden>Go to first unresolved row</button></div><label class="check"><input id="confirmImport" type="checkbox"> I reviewed the identity choices and the imported information.</label><button id="saveImport" class="primary" disabled>Save '+p.rows.length+' shared matches</button>';
+ $('preview').innerHTML='<hr><div class="panel-head"><div><h2>Preview · '+esc(ancestryName(p.target))+'</h2><p>'+esc(p.page?'Page '+p.page+' of '+p.totalPages:'Unnumbered import')+' · '+p.rows.length+' shared matches'+(p.target.cm!=null?' · '+fmt(p.target.cm)+' cM to your kit':'')+'</p></div></div>'+(duplicate?'<div class="notice">This exact paste has already been saved for this match.</div>':'')+(p.itemsPerPage&&p.rows.length!==p.itemsPerPage&&p.page<p.totalPages?'<div class="notice">Expected '+p.itemsPerPage+' rows on this page; parsed '+p.rows.length+'. Re-copy the full page rather than deleting unresolved entries.</div>':'')+'<p class="subtle">Review each row. Where an Ancestry identifier is not available, confirm the proposed identity yourself. No match is added until you save.</p><div class="table-scroll import-preview-table"><table><thead><tr><th>Match</th><th>To kit</th><th>To selected</th><th>Tree / notes / groups</th><th>Identity</th></tr></thead><tbody>'+rows.map(({d,c,i})=>'<tr id="preview-row-'+i+'" class="'+(preview.problemRows?.includes(i)?'import-problem-row':'')+'"><td><strong>'+esc(ancestryName(d))+'</strong><small>'+esc(i?'Shared match '+i:'Selected match')+'</small><small>'+esc(i?d.relationship:'Selected match · '+d.relationship)+'</small><small>'+esc(d.side)+'</small>'+(d.identityNote?'<small class="warntext">'+esc(d.manualIdentityLink?'Ancestry ID assigned to this incoming row. Choose or compare a saved identity.':d.identityNote)+'</small>':'')+(preview.problemRows?.includes(i)?'<small class="warntext">Needs review</small>':'')+'</td><td>'+fmt(d.cm)+' cM</td><td>'+(i?fmt(d.pairCM)+' cM<small>'+esc(d.pairRelationship)+'</small>':'—')+'</td><td>'+esc(d.tree||'')+(d.notes?'<details><summary>Copied note</summary><div class="note">'+esc(d.notes)+'</div></details>':'')+'<small>'+esc([...(d.codes||[]),d.star?'⭐':'',d.hiddenGroups?'+'+d.hiddenGroups:''].filter(Boolean).join(' '))+'</small></td><td>'+c.html+'</td></tr>').join('')+'</tbody></table></div><div id="previewError" class="notice" role="alert" '+(preview.error?'':'hidden')+'>'+esc(preview.error||'')+'</div><div class="inline"><p id="previewRemaining" class="subtle" role="status"></p><button id="previewJump" class="outline" hidden>Go to first unresolved row</button></div><label class="check"><input id="confirmImport" type="checkbox"> I reviewed the identity choices and the imported information.</label><button id="saveImport" class="primary" disabled>Save '+p.rows.length+' shared matches</button>';
  $('preview').querySelectorAll('[data-choice]').forEach(el=>el.onchange=()=>{preview.choices[+el.dataset.choice]=el.value;preview.error='';$('previewError').hidden=true;$('confirmImport').checked=false;updateImportButton();renderImportProgress()});
  $('confirmImport').checked=false;$('confirmImport').onchange=updateImportButton;$('saveImport').onclick=commitImport;updateImportButton();renderImportProgress();
 }
@@ -1139,11 +1213,68 @@ function importIdentityLink(index){
  if(importBusy||!preview)return;
  try{
   const d=MM.identifyPasteRow(state,state.activeKit,preview.parsed,index,$('importRowLink'+index).value.trim());
+  if(preview.identityReference)delete preview.identityReference[index];
   const found=MM.candidates(matches(),d);preview.choices[index]=found.exact?found.exact.id:found.choices.length?'':'new';
   preview.error='';preview.problemRows=[];renderPreview();
-  importStatus('Ancestry ID assigned to '+(index?'shared match '+index:'selected match')+'. Review remaining identity choices and confirm.','ok');
+  importStatus('Ancestry ID assigned to '+(index?'shared match '+index:'selected match')+(found.exact?'. Saved identity matched.':found.choices.length?'. Saved records lack a matching Ancestry ID; compare before choosing.':'. No saved candidates found.')+' Review remaining identity choices and confirm.','ok');
+  if(!found.exact&&found.choices.length>1)openImportIdentityComparison(index);
  }catch(e){$('previewError').hidden=false;$('previewError').textContent=e.message;toast(e.message)}
 }
+let identityCompareIndex=null,identityRefLinks=[],identityRefRaw='';
+function identityComparison(){if(!preview||identityCompareIndex==null)return null;return MM.comparePasteIdentity(state,state.activeKit,preview.parsed,preview.choices,identityCompareIndex,preview.identityReference?.[identityCompareIndex]||[])}
+function evidenceLabel(s){return ({agrees:'Agrees',different:'Different cM',unobserved:'Not recorded','historical agreement':'Previously agreed; current differs','conflicting observations':'Conflicting saved values'})[s]||s}
+function evidenceCM(values){return values?.length?values.map(x=>fmt(x)+' cM').join(' / '):'Not recorded'}
+function identityNeighbor(n){
+ const sources=[...new Set(n.observations.map(o=>[o.source,o.date?dt(o.date):''].filter(Boolean).join(' · ')).filter(Boolean))];
+ return '<tr><td><b>'+esc(displayName(n.peer))+'</b><small>'+fmt(n.peer.cm)+' cM to kit'+(n.peer.external?' · ID …'+esc(n.peer.external.slice(-8)):'')+'</small></td><td>'+esc(evidenceCM(n.values))+(n.history.some(x=>!n.values.includes(x))?'<small>Prior: '+esc(evidenceCM(n.history))+'</small>':'')+'</td><td>'+esc(sources.slice(0,3).join(' · ')||'Source not recorded')+(sources.length>3?'<details><summary>More sources ('+(sources.length-3)+')</summary>'+sources.slice(3).map(x=>'<small>'+esc(x)+'</small>').join('')+'</details>':'')+'</td></tr>';
+}
+function renderImportIdentityComparison(){
+ const a=identityComparison();if(!a)return;
+ const d=a.incoming,refs=preview.identityReference?.[identityCompareIndex]||[],taken=new Set(preview.choices.filter((v,i)=>i!==identityCompareIndex&&v&&v!=='new'));
+ $('importCompareTitle').textContent='Compare identities · '+ancestryName(d);
+ $('importCompareIntro').innerHTML='<p><b>'+fmt(d.cm)+' cM to your kit</b>'+(identityCompareIndex? ' · '+fmt(d.pairCM)+' cM to '+esc(ancestryName(preview.parsed.target)):'')+'</p><small>'+esc(d.relationship||'')+' · '+esc(d.side||'Side not recorded')+'</small><p>'+(d.external?'Assigned Ancestry ID: <b>'+esc(d.external)+'</b>':'No Ancestry ID has been assigned to this row.')+'</p>'+(d.notes?'<p class="note">'+esc(d.notes)+'</p>':'')+(d.codes?.length?'<small>Incoming groups: '+esc(groupNames(d).map(x=>x.label).join(' · '))+'</small>':'')+
+ '<div class="well">'+(a.lead&&!taken.has(a.lead)?'<b>Review first: '+esc(importIdentityLabel(a.rows.find(x=>x.m.id===a.lead).m))+'</b><p>Only this candidate has an agreeing current pair measurement among the compared records, without a conflicting comparable measurement. This is a clue, not proof. Inspect the other candidate’s missing or conflicting observations before choosing.</p>':'<b>Identity remains unresolved.</b><p>The saved pair measurements do not distinguish one candidate. A missing pair is unknown, not zero DNA. Do not guess or create another copy just to proceed.</p>')+'</div>';
+ $('importCompareCandidates').innerHTML=a.rows.map(r=>{
+  const m=r.m,notes=[m.notes,MM.currentNote(m)].filter(Boolean),groups=groupNames(m).map(g=>g.label),personLink=person(m);
+  const evidence=r.evidence.length?'<div class="table-scroll"><table><thead><tr><th>Compared with</th><th>Incoming / saved</th><th>Finding</th></tr></thead><tbody>'+r.evidence.map(e=>'<tr><td><b>'+esc(displayName(e.peer))+'</b><small>'+esc(e.source+' · '+e.certainty)+'</small></td><td>'+fmt(e.cm)+' cM / '+esc(evidenceCM(e.current))+(e.history.some(x=>!e.current.includes(x))?'<small>Prior: '+esc(evidenceCM(e.history))+'</small>':'')+'<small>Incoming prediction: '+esc(e.relationship||'Not recorded')+'</small><small>Saved prediction: '+esc(e.relationships.join(' · ')||'Not recorded')+'</small></td><td>'+esc(evidenceLabel(e.status))+'</td></tr>').join('')+'</tbody></table></div>':'<p class="subtle">No safely identified comparison match is available yet.</p>';
+  const pages=r.pages.map(p=>'Page '+(p.page??'unnumbered')+' · '+(p.date?dt(p.date):'date not recorded')).join(' · ');
+  return '<section class="identity-candidate"><h3>'+esc(displayName(m))+'</h3><small>'+esc(importIdentityLabel(m))+'</small>'+(taken.has(m.id)?'<p class="warntext">Already selected for another row.</p>':'')+(a.lead===m.id&&!taken.has(m.id)?tag('Review first','ok'):'')+'<p><b>'+fmt(m.cm)+' cM to kit</b> · '+esc(m.relationship||'No saved prediction')+'</p><small>'+esc(m.side||'Side not recorded')+' · '+esc(m.tree||'Tree not recorded')+'</small><small>Groups: '+esc(groups.join(' · ')||'None recorded')+'</small>'+(personLink?'<small>GEDCOM: '+esc(personLink.name)+'</small>':'')+
+   (notes.length?'<details><summary>Saved notes</summary><div class="note">'+esc(notes.join('\n\n'))+'</div></details>':'<small>No saved notes</small>')+'<h4>Comparable pair measurements</h4>'+evidence+
+   '<h4>Recorded shared matches ('+r.neighbors.length+')</h4><p class="subtle">Previously observed connections, including import sources. A connection to another person on this page is context, not proof of identity.</p>'+(r.neighbors.length?'<div class="table-scroll identity-neighbors"><table><thead><tr><th>Match</th><th>Pair cM</th><th>Recorded from</th></tr></thead><tbody>'+r.neighbors.map(identityNeighbor).join('')+'</tbody></table></div>':'<p>No shared-match connections stored.</p>')+
+   '<details><summary>Own shared-match page imports ('+r.pages.length+')</summary><p>'+esc(pages||'No imports as selected match.')+'</p></details>'+
+   (taken.has(m.id)?'<p class="warntext">Resolve the other row’s choice first.</p>':btn('Choose this saved identity','importCompareChoose',m.id,'primary'))+'</section>';
+ }).join('');
+ $('importCompareRefStatus').textContent=refs.length?refs.length+' reference page(s) compared temporarily. Nothing has been imported.':'No reference pages added.';
+ $('importCompareRefBody').hidden=!d.external;
+ $('importCompareRefHint').textContent=d.external?'Open this exact match’s shared-match list in Ancestry, copy the whole page, and paste it below. Comparing does not import or replace any records. If links are absent, confirm you copied from the assigned URL.':'Assign an Ancestry DNA link to this row before adding a reference page.';
+}
+function openImportIdentityComparison(index){
+ if(importBusy||!preview)return;identityCompareIndex=index;identityRefLinks=[];identityRefRaw='';
+ $('importCompareRefPaste').value='';$('importCompareRefConfirm').checked=false;
+ $('importCompareRefError').textContent='';renderImportIdentityComparison();if(!$('importCompareDialog').open)$('importCompareDialog').showModal();
+}
+function addImportIdentityReference(){
+ if(!preview||identityCompareIndex==null)return;
+ const raw=$('importCompareRefPaste').value,d=[preview.parsed.target,...preview.parsed.rows][identityCompareIndex];
+ try{
+  const p=MM.parsePaste(raw,raw.replace(/\r\n/g,'\n').trim()===identityRefRaw.replace(/\r\n/g,'\n').trim()?identityRefLinks:[]);
+  MM.validateIdentityReference(state,state.activeKit,d,p,$('importCompareRefConfirm').checked);
+  const all=(preview.identityReference??={})[identityCompareIndex]??=[];
+  if(!all.some(x=>MM.pageFingerprint(x)===MM.pageFingerprint(p)))all.push(p);preview.identityReference[identityCompareIndex]=all;
+  $('importCompareRefPaste').value='';$('importCompareRefConfirm').checked=false;identityRefLinks=[];identityRefRaw='';$('importCompareRefError').textContent='';renderImportIdentityComparison();
+ }catch(e){$('importCompareRefError').textContent=e.message}
+}
+function chooseImportIdentity(id){
+ const a=identityComparison(),r=a?.rows.find(x=>x.m.id===id),index=identityCompareIndex;
+ if(!r||preview.choices.some((x,i)=>i!==index&&x===id))return;
+ if(!confirm('Use this saved DNA identity for this row? A name and matching measurements are clues, not proof. Confirm only if you have sufficient evidence.'))return;
+ preview.choices[index]=id;preview.error='';preview.problemRows=[];$('importCompareDialog').close();renderPreview();
+ $('preview-row-'+index)?.scrollIntoView?.({block:'center'});
+ importStatus('Saved identity selected for '+(index?'row '+index:'selected match')+'. The Ancestry ID will be saved only when you commit the page.','ok');
+}
+$('importCompareRefPaste').addEventListener('paste',e=>{identityRefLinks=htmlLinks(e.clipboardData?.getData('text/html'));identityRefRaw=e.clipboardData?.getData('text/plain')||''});
+$('importCompareRefAdd').onclick=addImportIdentityReference;
+$('importCompareRefClear').onclick=()=>{if(preview?.identityReference)delete preview.identityReference[identityCompareIndex];renderImportIdentityComparison();$('importCompareRefError').textContent=''};
 function showImportProblem(p,e,scroll=false){
  p.error=e.message;p.problemRows=[e.rowIndex,e.otherIndex].filter(Number.isInteger);
  renderPreview();
@@ -2489,6 +2620,8 @@ document.addEventListener('click',e=>{let b=e.target.closest('[data-act]');if(!b
  if(a.startsWith('integrity')||a.startsWith('merge')){integrityAction(a,id);return}
  switch(a){
  case 'importIdentityLink':importIdentityLink(Number(id));break;
+ case 'importCompareIdentity':openImportIdentityComparison(Number(id));break;
+ case 'importCompareChoose':chooseImportIdentity(id);break;
  case 'sharedSort':if(sharedSort.field===id)sharedSort.dir=sharedSort.dir==='asc'?'desc':'asc';else sharedSort={field:id,dir:id==='name'?'asc':'desc'};renderDetail();document.querySelector?.('[data-act="sharedSort"][data-id="'+id+'"]')?.focus();break;
  case 'coupleExpand':case 'coupleCollapse':document.querySelectorAll('#coupleSections details').forEach(d=>{d.open=a==='coupleExpand';if(d.open)openCouples.add(d.dataset.couple);else openCouples.delete(d.dataset.couple)});break;
  case 'branchMatches':{const b=branchSummary(matches()).find(x=>x.key===id);if(b){resetFilters();branchFilter=b.ids;branchLabel=b.couple+' → '+b.branch;selected=null;setTab('matches')}break}
