@@ -263,7 +263,7 @@
 .am29-evidence small,.am29-alt small{display:block;font-size:11px}.am29-observation{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
 @media(max-width:1000px){.am29-actions{justify-content:flex-start}.am29-lead-counts{width:100%;padding-left:15px}}@media(max-width:600px){.am29-panel{margin:4px;padding:7px}.am29-help{padding:8px}.am29-lead summary{padding:7px}.am29-lead-detail{padding:8px}}
 .import-id-link{margin-top:6px;font-size:12px;min-width:165px}.import-id-link summary{cursor:pointer;color:#286b9f}.import-id-link input{width:100%;margin:5px 0}.import-id-link small{display:block;overflow-wrap:anywhere}#previewRemaining{font-weight:600}.identity-dialog{width:min(1180px,95vw);max-width:95vw}.identity-candidates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:12px}.identity-candidate{border:1px solid #d5e2ed;border-radius:9px;padding:14px;min-width:0;background:#fbfdff}.identity-candidate h3,.identity-candidate h4{margin:8px 0}.identity-candidate small{display:block;overflow-wrap:anywhere}.identity-candidate table{font-size:13px}.identity-candidate td{vertical-align:top;white-space:normal}.identity-neighbors{max-height:230px;overflow:auto}.identity-reference{margin:14px 0;border:1px solid #cbdced;border-radius:8px;padding:12px}.identity-reference>summary{font-weight:650;cursor:pointer;color:#286b9f}.identity-candidate .note{white-space:pre-wrap}.identity-dialog .well p{margin:6px 0}.identity-candidate button{margin-top:8px}</style></head><body>
-<header><div class="brand"><span class="brandmark" aria-hidden="true">⌘</span><div><h1>MatchMapper <span>v2.10.2</span></h1><p>DNA matches · Family connections · Research</p></div></div><div class="header-actions"><span class="private">🔒 Local data only</span><button class="light" data-act="gHelpOpen">Help</button><button id="importGed" class="light">Import / Update GEDCOM</button><button id="dataBtn" class="light">Data &amp; backup</button></div></header>
+<header><div class="brand"><span class="brandmark" aria-hidden="true">⌘</span><div><h1>MatchMapper <span>v2.10.3</span></h1><p>DNA matches · Family connections · Research</p></div></div><div class="header-actions"><span class="private">🔒 Local data only</span><button class="light" data-act="gHelpOpen">Help</button><button id="importGed" class="light">Import / Update GEDCOM</button><button id="dataBtn" class="light">Data &amp; backup</button></div></header>
 <main>
  <div class="kitbar"><div><label for="kit" title="DNA amounts, sides and shared connections refer to this test kit.">Active DNA test kit</label><select id="kit"></select><button id="addKit" class="outline">+ Test kit</button></div><div class="kit-home"><span id="homeInfo">No home person selected</span><button id="homeBtn" class="outline">Choose home person</button></div></div>
  <div id="notice" class="notice" hidden></div>
@@ -327,7 +327,7 @@
 <dialog id="dataDialog"><div class="dialog-head"><h2>Data &amp; backup</h2><button data-close="dataDialog" class="x">×</button></div><p id="treeStatus"></p><div class="inline"><button id="backup" class="primary">Download full backup</button><button id="restore" class="outline">Restore backup</button></div><p class="subtle">Backups contain private DNA match and GEDCOM information in readable JSON. Keep them private. Never upload backups to GitHub.</p><hr><h3>DNA data CSV backup</h3><p>Portable DNA records for all test kits, including shared match pairs, observations, saved import pages, group definitions, notes and identity review decisions. Does not include the GEDCOM or research projects.</p><div class="inline"><button id="exportDnaCsv" class="primary">Download DNA data CSV</button><button id="importDnaCsv" class="outline">Import DNA data CSV</button></div><p class="subtle">Restore this exact MatchMapper CSV into an empty workspace or add nonconflicting records. Identical records are skipped; conflicts stop the entire import. Keep the original file unchanged for restoration (spreadsheet programs may truncate long fields). The JSON full backup is still recommended for projects, settings and complete recovery. Keep both files private.</p><p id="dnaCsvStatus" role="status" aria-live="polite"></p><hr><div class="panel-head"><h3>Ancestry group definitions</h3><button id="groupImport" class="outline">Import group definitions</button></div><div id="groupList"></div><form id="groupForm" class="inline"><input id="groupCode" aria-label="Group indicator" placeholder="Code" required maxlength="12"><input id="groupName" aria-label="Group name" placeholder="Group name" required><button class="outline">Add group</button></form><p class="subtle">Copied symbols are preserved. Ambiguous codes and hidden +N groups require manual review; the app does not assume a group identity.</p><hr><h3>Research interpretation settings</h3><label>Uncertainty markers (comma separated)<input id="r5Markers" placeholder="🤔"></label><p class="subtle">A marker indicates a person needs review; it does not identify a specific uncertain parent-child link. Explicit relationship reviews and existing flags apply individually.</p><label>Approved note label aliases<textarea id="r5Aliases" rows="4" placeholder="Preferred label | alternate label | another alternate"></textarea></label><p class="subtle">One group per line, separated by |. Only exact normalized labels are combined; no GEDCOM identity changes. Review before saving.</p><button data-act="r5Settings" class="primary">Save research settings</button><hr><h3>Test kits</h3><div id="kitList"></div><button id="exportCsv" class="outline">Export current-kit CSV report</button></dialog>
 <input type="file" id="dnaCsvFile" accept=".csv,text/csv" hidden><input type="file" id="gedFile" accept=".ged,.gedcom" hidden><input type="file" id="backupFile" accept=".json" hidden><input type="file" id="groupFile" accept=".json" hidden>
 <div id="toast" role="status" aria-live="polite"></div>
-<footer>MatchMapper v2.10.2 · Private research companion · Review relationships before treating them as evidence.</footer>
+<footer>MatchMapper v2.10.3 · Private research companion · Review relationships before treating them as evidence.</footer>
 <script>const MM=(()=>{
 const norm=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const nameKey=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
@@ -802,10 +802,10 @@ function applyImport(state,kitId,parsed,choices,raw){
   if(!m){m={id:uid(),kitId,name:d.name,status:'Unreviewed',favorite:false,notes:'',codes:[],ancestryNotes:[],changes:[]};state2.matches.push(m)}
   let result=mergeImported(m,d,now,source);state2.matches[state2.matches.findIndex(x=>x.id===m.id)]=result;return result;
  }
- const target=save(parsed.target,choices[0]);
- for(let i=0;i<parsed.rows.length;i++){let d=parsed.rows[i],m=save(d,choices[i+1]);mergeEdge(state2.edges,target.id,m.id,d.pairCM,d.pairRelationship,now,source)}
+ const target=save(parsed.target,choices[0]),rowIds=[target.id];
+ for(let i=0;i<parsed.rows.length;i++){let d=parsed.rows[i],m=save(d,choices[i+1]);rowIds.push(m.id);mergeEdge(state2.edges,target.id,m.id,d.pairCM,d.pairRelationship,now,source)}
  state2.imports.push({id:uid(),kitId,targetId:target.id,page:parsed.page,totalPages:parsed.totalPages,rows:parsed.rows.length,date:now,fingerprint,raw:String(raw||''),unassignedLinks:parsed.unassignedLinks||[]});
- return {state:state2,targetId:target.id,duplicate:false};
+ return {state:state2,targetId:target.id,rowIds,duplicate:false};
 }
 function clusters(matches,edges){const by=new Map(matches.map(m=>[m.id,m])),adj=new Map(matches.map(m=>[m.id,[]]));for(const e of edges)if(by.has(e.a)&&by.has(e.b)){adj.get(e.a).push(e.b);adj.get(e.b).push(e.a)}let seen=new Set(),out=[];for(const m of matches){if(seen.has(m.id))continue;let q=[m.id];seen.add(m.id);for(let i=0;i<q.length;i++)for(let n of adj.get(q[i]))if(!seen.has(n)){seen.add(n);q.push(n)}out.push(q.map(x=>by.get(x)))}return out.sort((a,b)=>b.length-a.length)}
 // Deterministic, unweighted local modularity optimization of observed edges.
@@ -1184,7 +1184,7 @@ function importIdentityLabel(m){return ancestryName(m)+' · '+fmt(m.cm)+' cM'+(m
 function identityChoice(data,index,previous){const found=MM.candidates(matches(),data);let options,def;
  if(found.exact){options=[[found.exact.id,importIdentityLabel(found.exact)+' · exact Ancestry match']];def=found.exact.id}
  else {options=[['','Choose identity…'],...found.choices.map(m=>[m.id,importIdentityLabel(m)]),['new','Create separate match']];def=found.choices.length===0?'new':found.choices.length===1&&!data.identityNote&&!data.manualIdentityLink?found.choices[0].id:''}
- if(previous&&options.some(([v])=>v===previous))def=previous;
+ if(previous!==undefined&&options.some(([v])=>v===previous))def=previous;else if(previous&& !found.exact)def='';
  const needsLink=data.identityNote||data.manualIdentityLink||found.choices.length>1||preview?.problemRows?.includes(index);
  const linkUI=needsLink?'<details class="import-id-link" '+(preview.problemRows?.includes(index)?'open':'')+'><summary>Identify by Ancestry DNA link</summary><small>Open this person’s DNA match on Ancestry and copy its address. Verify which person it is first.</small><input id="importRowLink'+index+'" aria-label="Ancestry DNA link for row '+index+'" placeholder="Paste match URL" value="'+esc(data.manualIdentityLink?data.url:'')+'">'+btn('Use this link','importIdentityLink',String(index))+(data.external?'<small>Assigned ID: '+esc(data.external)+'</small>':'')+'</details>':'';
  const compareUI=!found.exact&&found.choices.length&&(found.choices.length>1||needsLink)?btn('Compare saved identities','importCompareIdentity',String(index)):'';
@@ -1196,18 +1196,42 @@ function renderPreview(){
  if(!p.target||p.warnings.length){$('preview').innerHTML='<div class="notice">'+esc(p.warnings.join(' '))+'</div>';return}
  let rows=data.map((d,i)=>{let c=identityChoice(d,i,preview.choices?.[i]);return {d,c,i}});preview.choices=rows.map(x=>x.c.def);
  const id=preview.choices[0];let duplicate=id!=='new'&&state.imports.some(x=>x.targetId===id&&x.kitId===state.activeKit&&x.fingerprint===MM.pageFingerprint(p));
- $('preview').innerHTML='<hr><div class="panel-head"><div><h2>Preview · '+esc(ancestryName(p.target))+'</h2><p>'+esc(p.page?'Page '+p.page+' of '+p.totalPages:'Unnumbered import')+' · '+p.rows.length+' shared matches'+(p.target.cm!=null?' · '+fmt(p.target.cm)+' cM to your kit':'')+'</p></div></div>'+(duplicate?'<div class="notice">This exact paste has already been saved for this match.</div>':'')+(p.itemsPerPage&&p.rows.length!==p.itemsPerPage&&p.page<p.totalPages?'<div class="notice">Expected '+p.itemsPerPage+' rows on this page; parsed '+p.rows.length+'. Re-copy the full page rather than deleting unresolved entries.</div>':'')+'<p class="subtle">Review each row. Where an Ancestry identifier is not available, confirm the proposed identity yourself. No match is added until you save.</p><div class="table-scroll import-preview-table"><table><thead><tr><th>Match</th><th>To kit</th><th>To selected</th><th>Tree / notes / groups</th><th>Identity</th></tr></thead><tbody>'+rows.map(({d,c,i})=>'<tr id="preview-row-'+i+'" class="'+(preview.problemRows?.includes(i)?'import-problem-row':'')+'"><td><strong>'+esc(ancestryName(d))+'</strong><small>'+esc(i?'Shared match '+i:'Selected match')+'</small><small>'+esc(i?d.relationship:'Selected match · '+d.relationship)+'</small><small>'+esc(d.side)+'</small>'+(d.identityNote?'<small class="warntext">'+esc(d.manualIdentityLink?'Ancestry ID assigned to this incoming row. Choose or compare a saved identity.':d.identityNote)+'</small>':'')+(preview.problemRows?.includes(i)?'<small class="warntext">Needs review</small>':'')+'</td><td>'+fmt(d.cm)+' cM</td><td>'+(i?fmt(d.pairCM)+' cM<small>'+esc(d.pairRelationship)+'</small>':'—')+'</td><td>'+esc(d.tree||'')+(d.notes?'<details><summary>Copied note</summary><div class="note">'+esc(d.notes)+'</div></details>':'')+'<small>'+esc([...(d.codes||[]),d.star?'⭐':'',d.hiddenGroups?'+'+d.hiddenGroups:''].filter(Boolean).join(' '))+'</small></td><td>'+c.html+'</td></tr>').join('')+'</tbody></table></div><div id="previewError" class="notice" role="alert" '+(preview.error?'':'hidden')+'>'+esc(preview.error||'')+'</div><div class="inline"><p id="previewRemaining" class="subtle" role="status"></p><button id="previewJump" class="outline" hidden>Go to first unresolved row</button></div><label class="check"><input id="confirmImport" type="checkbox"> I reviewed the identity choices and the imported information.</label><button id="saveImport" class="primary" disabled>Save '+p.rows.length+' shared matches</button>';
+ $('preview').innerHTML='<hr><div class="panel-head"><div><h2>Preview · '+esc(ancestryName(p.target))+'</h2><p>'+esc(p.page?'Page '+p.page+' of '+p.totalPages:'Unnumbered import')+' · '+p.rows.length+' shared matches'+(p.target.cm!=null?' · '+fmt(p.target.cm)+' cM to your kit':'')+'</p></div></div><div id="previewTopStatus" class="notice" role="status"></div>'+(duplicate?'<div class="notice">This exact paste has already been saved for this match.</div>':'')+(p.itemsPerPage&&p.rows.length!==p.itemsPerPage&&p.page<p.totalPages?'<div class="notice">Expected '+p.itemsPerPage+' rows on this page; parsed '+p.rows.length+'. Re-copy the full page rather than deleting unresolved entries.</div>':'')+'<p class="subtle">Review each row. Where an Ancestry identifier is not available, confirm the proposed identity yourself. No match is added until you save.</p><div class="table-scroll import-preview-table"><table><thead><tr><th>Match</th><th>To kit</th><th>To selected</th><th>Tree / notes / groups</th><th>Identity</th></tr></thead><tbody>'+rows.map(({d,c,i})=>'<tr id="preview-row-'+i+'" class="'+(preview.problemRows?.includes(i)?'import-problem-row':'')+'"><td><strong>'+esc(ancestryName(d))+'</strong><small>'+esc(i?'Shared match '+i:'Selected match')+'</small><small>'+esc(i?d.relationship:'Selected match · '+d.relationship)+'</small><small>'+esc(d.side)+'</small>'+(d.identityNote?'<small class="warntext">'+esc(d.manualIdentityLink?'Ancestry ID assigned to this incoming row. Choose or compare a saved identity.':d.identityNote)+'</small>':'')+'<small id="previewChoiceStatus'+i+'"></small>'+'</td><td>'+fmt(d.cm)+' cM</td><td>'+(i?fmt(d.pairCM)+' cM<small>'+esc(d.pairRelationship)+'</small>':'—')+'</td><td>'+esc(d.tree||'')+(d.notes?'<details><summary>Copied note</summary><div class="note">'+esc(d.notes)+'</div></details>':'')+'<small>'+esc([...(d.codes||[]),d.star?'⭐':'',d.hiddenGroups?'+'+d.hiddenGroups:''].filter(Boolean).join(' '))+'</small></td><td>'+c.html+'</td></tr>').join('')+'</tbody></table></div><div id="previewError" class="notice" role="alert" '+(preview.error?'':'hidden')+'>'+esc(preview.error||'')+'</div><div class="inline"><p id="previewRemaining" class="subtle" role="status"></p><button id="previewJump" class="outline" hidden>Go to first unresolved row</button></div><label class="check"><input id="confirmImport" type="checkbox"> I reviewed the identity choices and the imported information.</label><button id="saveImport" class="primary" disabled>Save '+p.rows.length+' shared matches</button> <button id="saveResolvedImport" class="outline" hidden disabled>Save resolved rows only</button>';
  $('preview').querySelectorAll('[data-choice]').forEach(el=>el.onchange=()=>{preview.choices[+el.dataset.choice]=el.value;preview.error='';$('previewError').hidden=true;$('confirmImport').checked=false;updateImportButton();renderImportProgress()});
- $('confirmImport').checked=false;$('confirmImport').onchange=updateImportButton;$('saveImport').onclick=commitImport;updateImportButton();renderImportProgress();
+ $('confirmImport').checked=false;$('confirmImport').onchange=updateImportButton;$('saveImport').onclick=commitImport;$('saveResolvedImport').onclick=saveResolvedImport;updateImportButton();renderImportProgress();
+}
+// Preview and Save use the same row checks; no silent duplicate selections.
+function importBlockers(){
+ const data=[preview.parsed.target,...preview.parsed.rows],seen=new Map(),external=new Map(),missing=[],duplicates=[],invalid=[],bad=new Set();
+ const records=new Map(matches().map(m=>[m.id,m]));
+ data.forEach((d,i)=>{
+  const val=preview.choices[i],m=records.get(val);
+  if(!val){missing.push(i);bad.add(i)}
+  else if(val!=='new'&&(!m||m.external&&d.external&&m.external!==d.external||!MM.candidates([...records.values()],d).choices.some(x=>x.id===val))){invalid.push(i);bad.add(i)}
+  if(val&&val!=='new'){if(seen.has(val)){const j=seen.get(val);duplicates.push([j,i]);bad.add(j);bad.add(i)}else seen.set(val,i)}
+  if(d.external){if(external.has(d.external)){const j=external.get(d.external);duplicates.push([j,i]);bad.add(j);bad.add(i)}else external.set(d.external,i)}
+ });
+ return {data,missing,duplicates,invalid,bad};
 }
 function updateImportButton(){
- if(!preview)return;
- let missing=preview.choices.flatMap((x,i)=>x?[]:[i]),seen=new Map(),duplicates=[];
- preview.choices.forEach((x,i)=>{if(x&&x!=='new'){if(seen.has(x))duplicates.push([seen.get(x),i]);else seen.set(x,i)}});
- let data=[preview.parsed.target,...preview.parsed.rows],label=i=>(i?'row '+i:'selected match')+' ('+ancestryName(data[i])+')';
- $('previewRemaining').textContent=missing.length?'Choose an identity for '+missing.map(label).join(', ')+'.':duplicates.length?'The same saved identity is selected for '+duplicates.map(([a,b])=>label(a)+' and '+label(b)).join('; ')+'. Choose separate identities.':$('confirmImport').checked?'All rows have a choice. Ready to save.':'All rows have a choice. Check the confirmation box to save.';
- let first=missing[0]??duplicates[0]?.[1];$('previewJump').hidden=first==null;$('previewJump').onclick=()=>{const row=$('preview-row-'+first);row?.scrollIntoView?.({block:'center'});row?.querySelector?.('select')?.focus?.()};
- $('saveImport').disabled=!$('confirmImport').checked||missing.length>0||duplicates.length>0;
+ if(!preview||!$('confirmImport'))return;
+ const {data,missing,duplicates,invalid,bad}=importBlockers(),label=i=>(i?'row '+i:'selected match')+' ('+ancestryName(data[i])+')';
+ const parts=[];
+ if(missing.length)parts.push('Choose an identity for '+missing.map(label).join(', ')+'.');
+ if(duplicates.length)parts.push('The same saved identity or Ancestry ID is selected for '+duplicates.map(([a,b])=>label(a)+' and '+label(b)).join('; ')+'. Choose separate identities.');
+ if(invalid.length)parts.push('Review invalid identity choices for '+invalid.map(label).join(', ')+'.');
+ const checked=$('confirmImport').checked;
+ const message=parts.length?bad.size+' unresolved row(s). '+parts.join(' ')+(bad.has(0)?' Resolve the selected match first.':' You may save resolved rows only; unresolved rows will be retained and the numbered page will not be marked complete.'):checked?'All rows have a choice. Ready to save.':'All rows have a choice. Check the confirmation box to save.';
+ $('previewRemaining').textContent=message;$('previewTopStatus').textContent=message;
+ const first=[...bad].sort((a,b)=>a-b)[0];$('previewJump').hidden=first==null;$('previewJump').onclick=()=>{const row=$('preview-row-'+first);row?.scrollIntoView?.({block:'center'});row?.querySelector?.('select')?.focus?.()};
+ data.forEach((d,i)=>{
+  $('preview-row-'+i)?.classList.toggle?.('import-problem-row',bad.has(i));
+  const el=$('previewChoiceStatus'+i);if(el){el.className=bad.has(i)?'warntext':'';el.textContent=bad.has(i)?'Needs identity review':d.manualIdentityLink?'Identity selected for this import':''}
+ });
+ $('saveImport').disabled=importBusy||!checked||bad.size>0;
+ const count=data.length-1-[...bad].filter(i=>i>0).length,partial=bad.size>0&&!bad.has(0)&&count>0;
+ $('saveResolvedImport').hidden=!partial;$('saveResolvedImport').disabled=importBusy||!checked||!partial;
+ $('saveResolvedImport').textContent='Save '+count+' resolved shared matches only';
 }
 function importIdentityLink(index){
  if(importBusy||!preview)return;
@@ -1244,6 +1268,7 @@ function renderImportIdentityComparison(){
    '<details><summary>Own shared-match page imports ('+r.pages.length+')</summary><p>'+esc(pages||'No imports as selected match.')+'</p></details>'+
    (taken.has(m.id)?'<p class="warntext">Resolve the other row’s choice first.</p>':btn('Choose this saved identity','importCompareChoose',m.id,'primary'))+'</section>';
  }).join('');
+ $('importCompareCandidates').querySelectorAll('[data-act=importCompareChoose]').forEach(button=>button.onclick=e=>{e.stopPropagation();chooseImportIdentity(button.dataset.id)});
  $('importCompareRefStatus').textContent=refs.length?refs.length+' reference page(s) compared temporarily. Nothing has been imported.':'No reference pages added.';
  $('importCompareRefBody').hidden=!d.external;
  $('importCompareRefHint').textContent=d.external?'Open this exact match’s shared-match list in Ancestry, copy the whole page, and paste it below. Comparing does not import or replace any records. If links are absent, confirm you copied from the assigned URL.':'Assign an Ancestry DNA link to this row before adding a reference page.';
@@ -1266,9 +1291,12 @@ function addImportIdentityReference(){
 }
 function chooseImportIdentity(id){
  const a=identityComparison(),r=a?.rows.find(x=>x.m.id===id),index=identityCompareIndex;
- if(!r||preview.choices.some((x,i)=>i!==index&&x===id))return;
- if(!confirm('Use this saved DNA identity for this row? A name and matching measurements are clues, not proof. Confirm only if you have sufficient evidence.'))return;
- preview.choices[index]=id;preview.error='';preview.problemRows=[];$('importCompareDialog').close();renderPreview();
+ if(!r||preview.choices.some((x,i)=>i!==index&&x===id)){ $('importCompareIntro').textContent='That saved identity is already selected for another row or is no longer available. Return to the preview and review the other row.';return; }
+ preview.choices[index]=id;preview.error='';preview.problemRows=[];
+ const select=$('preview-row-'+index)?.querySelector?.('select');
+ if(select)select.value=id;
+ $('importCompareDialog').close();
+ $('previewError').hidden=true;$('confirmImport').checked=false;updateImportButton();renderImportProgress();
  $('preview-row-'+index)?.scrollIntoView?.({block:'center'});
  importStatus('Saved identity selected for '+(index?'row '+index:'selected match')+'. The Ancestry ID will be saved only when you commit the page.','ok');
 }
@@ -1289,7 +1317,7 @@ function recordIssue(raw,message){
 }
 function finishPaste(){ $('pasteBox').value='';pasteLinks=[];richPasteText='';preview=null;$('preview').hidden=true;$('pasteHint').textContent='';$('pasteBox').focus?.()}
 async function commitImport(event){
- if(importBusy||!preview)return;importBusy=true;const manual=!!event;
+ if(importBusy||!preview)return;const manual=!!event;if(manual&&(!$('confirmImport').checked||importBlockers().bad.size)){updateImportButton();return;}importBusy=true;
  $('pasteBox').readOnly=true;$('parseBtn').disabled=true;$('clearPaste').disabled=true;$('kit').disabled=true;
  const raw=$('pasteBox').value, p=preview,old=state,kitId=state.activeKit;
  const differenceCount=s=>s.matches.filter(m=>m.kitId===kitId).reduce((n,m)=>n+(m.changes||[]).filter(c=>!c.resolved).length,0)+s.edges.reduce((n,e)=>n+(e.changes||[]).filter(c=>!c.resolved).length,0);const beforeDifferences=differenceCount(old);
@@ -1305,11 +1333,39 @@ async function commitImport(event){
   finishPaste();render();
   importStatus(result.duplicate?page+' already imported. Nothing duplicated.'+(autoLinked?' '+autoLinked+' DNA tree links added.':''):page+' saved · '+p.parsed.rows.length+' shared matches · '+created+' new records · '+(p.parsed.rows.length+1-created)+' existing records (including selected match).'+(addedDifferences?' '+addedDifferences+' changed values queued in Data integrity.':'')+(next?' Next missing page: '+next+'.':'')+(autoLinked?' '+autoLinked+' DNA tree links added.':'')+' Ready for the next paste.');
  }catch(e){importStatus('Import stopped: '+e.message,'warn');showImportProblem(p,e,manual);await recordIssue(raw,e.message)}
- finally{importBusy=false;$('pasteBox').readOnly=false;$('parseBtn').disabled=false;$('clearPaste').disabled=false;$('kit').disabled=false}
+ finally{importBusy=false;$('pasteBox').readOnly=false;$('parseBtn').disabled=false;$('clearPaste').disabled=false;$('kit').disabled=false;if(preview)updateImportButton()}
+}
+async function saveResolvedImport(){
+ if(importBusy||!preview||!$('confirmImport').checked)return;
+ const p=preview,{data,bad}=importBlockers(),keep=data.map((_,i)=>i).filter(i=>!bad.has(i));
+ if(!bad.size||bad.has(0)||keep.length<2)return;
+ 
+ importBusy=true;updateImportButton();
+ const raw=$('pasteBox').value,old=state,kitId=state.activeKit;
+ $('pasteBox').readOnly=true;$('parseBtn').disabled=true;$('clearPaste').disabled=true;$('kit').disabled=true;
+ try{
+  const subset={...p.parsed,page:null,totalPages:null,itemsPerPage:null,rows:keep.slice(1).map(i=>data[i])};
+  const result=MM.applyImport(state,kitId,subset,keep.map(i=>p.choices[i]),raw);
+  state=result.duplicate?structuredClone(state):result.state;
+  const draft=structuredClone(p);draft.choices=draft.choices.map((v,i)=>bad.has(i)?'':v);
+  if(result.duplicate&&keep.some(i=>draft.choices[i]==='new'))throw Error('These resolved rows already appear to have been saved. Reopen the existing retained import to avoid duplicate records.');
+  if(!result.duplicate)keep.forEach((i,j)=>draft.choices[i]=result.rowIds[j]);
+  // Retain the full paste and assigned URLs for retry; do not claim full page coverage.
+  const issues=state.importIssues??=[];
+  let issue=issues.find(x=>x.kitId===kitId&&x.raw===raw&&!x.resolved);
+  if(!issue){issue={id:MM.uid(),kitId,raw,date:new Date().toISOString()};issues.push(issue)}
+  Object.assign(issue,{links:structuredClone(pasteLinks),draft,message:'Partial save: '+(keep.length-1)+' resolved shared matches; '+bad.size+' unresolved rows. Original page not marked complete.'});
+  selected=result.targetId||draft.choices[0];
+  MM.autoLinkDNA(state,kitId);
+  if(!await save())throw Error('Local save failed; original preview retained.');
+  finishPaste();render();importStatus(issue.message+' Reopen under Data integrity → Import issues to finish.','warn');
+ }catch(e){state=old;preview=p;importStatus('Partial save stopped: '+e.message,'warn');showImportProblem(p,e,true)}
+ finally{importBusy=false;$('pasteBox').readOnly=false;$('parseBtn').disabled=false;$('clearPaste').disabled=false;$('kit').disabled=false;if(preview)updateImportButton()}
 }
 async function autoPaste(){
  if(importBusy)return;
  const raw=$('pasteBox').value;const parsed=parsedPaste(raw);preview={parsed,choices:[]};
+ const retained=(state.importIssues||[]).find(x=>x.kitId===state.activeKit&&x.raw===raw&&!x.resolved&&x.draft);if(retained){preview=structuredClone(retained.draft);renderPreview();importStatus('Resuming the retained import. Review unresolved rows.','warn');return;}
  try{
   // Exact repeats can be skipped even when a saved cM has subsequently changed.
   const candidates=parsed.target?MM.candidates(matches(),parsed.target):{choices:[]};
@@ -1328,7 +1384,7 @@ $('pasteBox').addEventListener('paste',e=>{
 });
 $('autoImport').onchange=()=>{state.autoImport=$('autoImport').checked;save()};
 $('pasteBox').oninput=()=>{preview=null;$('preview').hidden=true};
-$('parseBtn').onclick=()=>{if(importBusy)return;let raw=$('pasteBox').value;preview={parsed:parsedPaste(raw),choices:[]};renderPreview()};
+$('parseBtn').onclick=()=>{if(importBusy)return;let raw=$('pasteBox').value;preview=structuredClone((state.importIssues||[]).find(x=>x.kitId===state.activeKit&&x.raw===raw&&!x.resolved&&x.draft)?.draft||{parsed:parsedPaste(raw),choices:[]});renderPreview()};
 $('clearPaste').onclick=()=>{if(importBusy)return;finishPaste();$('importResult').hidden=true;renderImportProgress()};
 function networkAllowed(){const side=$('netSide').value,both=$('netBoth').checked,g=$('netGroup').value,max=Number($('netMaxKit').value)||Infinity;let ms=matches().filter(m=>MM.sideMatches(m,side,both)&&(m.cm==null||m.cm<=max));if(!g)return ms;let seed=new Set(ms.filter(m=>inGroup(m,g)).map(m=>m.id));if($('netNeighbors').checked){let expanded=new Set(seed);for(const e of edges()){if(seed.has(e.a))expanded.add(e.b);if(seed.has(e.b))expanded.add(e.a)}seed=expanded}return ms.filter(m=>seed.has(m.id))}
 function pickerResults(input,menu,found,active,label,choose){
@@ -2352,7 +2408,7 @@ function integrityAction(act,id){
  }
  case 'integrityGroupUnknown':(r.m.groupResolutions??={})[r.code]={signature:r.signature,groupId:null};break;
  case 'integrityRetry':
-  $('pasteBox').value=r.issue.raw;pasteLinks=r.issue.links||[];richPasteText=r.issue.raw;preview={parsed:parsedPaste(r.issue.raw),choices:[]};setTab('import');renderPreview();importStatus('Review the retained page, then save or paste again.','warn');return;
+  $('pasteBox').value=r.issue.raw;pasteLinks=r.issue.links||[];richPasteText=r.issue.raw;preview=r.issue.draft?structuredClone(r.issue.draft):{parsed:parsedPaste(r.issue.raw),choices:[]};setTab('import');renderPreview();importStatus('Review the retained page, then save or paste again.','warn');return;
  case 'integrityDismiss':if(!confirm('Dismiss this import issue? Its original paste remains in the backup.'))return;r.issue.resolved='dismissed';break;
  default:return;
  }
