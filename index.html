@@ -250,8 +250,20 @@
 .am28-person{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid #dce6ed;margin-top:6px;min-width:0}.am28-person small{display:block;color:#61758a}
 @media(max-width:1000px){.am28-row,.am28-person{flex-wrap:wrap}.am28-actions{margin-left:30px}.am28-nested{margin-left:12px;padding-left:7px}}
 @media(max-width:600px){.am28-nested{margin-left:4px;padding-left:4px}.am28-row{padding:7px}.am28-actions{margin-left:0}.am28-actions button{font-size:11px;padding:5px 7px}}
+
+.am29-actions{flex-wrap:wrap;justify-content:flex-end;gap:7px;min-width:0}
+.am29-guide{margin:3px 0 8px}.am29-help{border:1px solid #d4e1ea;border-radius:8px;background:#f5f8fb;margin-top:8px;padding:12px 16px}.am29-help h4{margin:0 0 8px}.am29-help table{margin-top:10px}
+.am29-panel{margin:4px 12px 12px;padding:12px;border:1px solid #c0d8e8;border-radius:8px;background:#f1f7fb;min-width:0}.am29-panel h4{margin:0}.am29-panel small{color:#526a7f}
+.am29-lead{background:white;border:1px solid #cddce8;border-radius:7px;margin:8px 0;min-width:0;overflow:hidden}
+.am29-lead summary{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 12px;cursor:pointer;list-style:none}
+.am29-lead summary::-webkit-details-marker{display:none}.am29-lead summary::before{content:"▸";color:#28679d}.am29-lead[open] summary::before{content:"▾"}
+.am29-lead-name{flex:1;min-width:0;overflow-wrap:anywhere}.am29-lead-name small{display:block;font-size:11px}.am29-lead-counts{display:flex;flex-wrap:wrap;gap:3px;align-items:center}
+.am29-lead-detail{padding:12px 14px;border-top:1px solid #d8e4ed}.am29-lead-detail h5{font-size:13px;margin:12px 0 6px}
+.am29-evidence,.am29-alt{display:flex;align-items:flex-start;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid #e2eaf0;padding:7px 0;overflow-wrap:anywhere}
+.am29-evidence small,.am29-alt small{display:block;font-size:11px}.am29-observation{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+@media(max-width:1000px){.am29-actions{justify-content:flex-start}.am29-lead-counts{width:100%;padding-left:15px}}@media(max-width:600px){.am29-panel{margin:4px;padding:7px}.am29-help{padding:8px}.am29-lead summary{padding:7px}.am29-lead-detail{padding:8px}}
 </style></head><body>
-<header><div class="brand"><span class="brandmark" aria-hidden="true">⌘</span><div><h1>MatchMapper <span>v2.8.0</span></h1><p>DNA matches · Family connections · Research</p></div></div><div class="header-actions"><span class="private">🔒 Local data only</span><button class="light" data-act="gHelpOpen">Help</button><button id="importGed" class="light">Import / Update GEDCOM</button><button id="dataBtn" class="light">Data &amp; backup</button></div></header>
+<header><div class="brand"><span class="brandmark" aria-hidden="true">⌘</span><div><h1>MatchMapper <span>v2.9.0</span></h1><p>DNA matches · Family connections · Research</p></div></div><div class="header-actions"><span class="private">🔒 Local data only</span><button class="light" data-act="gHelpOpen">Help</button><button id="importGed" class="light">Import / Update GEDCOM</button><button id="dataBtn" class="light">Data &amp; backup</button></div></header>
 <main>
  <div class="kitbar"><div><label for="kit" title="DNA amounts, sides and shared connections refer to this test kit.">Active DNA test kit</label><select id="kit"></select><button id="addKit" class="outline">+ Test kit</button></div><div class="kit-home"><span id="homeInfo">No home person selected</span><button id="homeBtn" class="outline">Choose home person</button></div></div>
  <div id="notice" class="notice" hidden></div>
@@ -314,7 +326,7 @@
 <dialog id="dataDialog"><div class="dialog-head"><h2>Data &amp; backup</h2><button data-close="dataDialog" class="x">×</button></div><p id="treeStatus"></p><div class="inline"><button id="backup" class="primary">Download full backup</button><button id="restore" class="outline">Restore backup</button></div><p class="subtle">Backups contain private DNA match and GEDCOM information in readable JSON. Keep them private. Never upload backups to GitHub.</p><hr><div class="panel-head"><h3>Ancestry group definitions</h3><button id="groupImport" class="outline">Import group definitions</button></div><div id="groupList"></div><form id="groupForm" class="inline"><input id="groupCode" aria-label="Group indicator" placeholder="Code" required maxlength="12"><input id="groupName" aria-label="Group name" placeholder="Group name" required><button class="outline">Add group</button></form><p class="subtle">Copied symbols are preserved. Ambiguous codes and hidden +N groups require manual review; the app does not assume a group identity.</p><hr><h3>Research interpretation settings</h3><label>Uncertainty markers (comma separated)<input id="r5Markers" placeholder="🤔"></label><p class="subtle">A marker indicates a person needs review; it does not identify a specific uncertain parent-child link. Explicit relationship reviews and existing flags apply individually.</p><label>Approved note label aliases<textarea id="r5Aliases" rows="4" placeholder="Preferred label | alternate label | another alternate"></textarea></label><p class="subtle">One group per line, separated by |. Only exact normalized labels are combined; no GEDCOM identity changes. Review before saving.</p><button data-act="r5Settings" class="primary">Save research settings</button><hr><h3>Test kits</h3><div id="kitList"></div><button id="exportCsv" class="outline">Export current kit CSV</button></dialog>
 <input type="file" id="gedFile" accept=".ged,.gedcom" hidden><input type="file" id="backupFile" accept=".json" hidden><input type="file" id="groupFile" accept=".json" hidden>
 <div id="toast" role="status" aria-live="polite"></div>
-<footer>MatchMapper v2.8.0 · Private research companion · Review relationships before treating them as evidence.</footer>
+<footer>MatchMapper v2.9.0 · Private research companion · Review relationships before treating them as evidence.</footer>
 <script>const MM=(()=>{
 const norm=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const nameKey=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
@@ -1709,6 +1721,7 @@ function am28CandidateActions(c){
 }
 function am28RenderHierarchy(a,q){
  const h=am25.hierarchy||(am25.hierarchy=am28Hierarchy(a)),search=q?h.matches(q):null,open=am25.hierarchyOpen,all=am25.hierarchyExpandAll;
+ const leads=am25.leadContext||(am25.leadContext=am29Context(state,a,matches(),edges(),h));
  const visible=e=>!search||[...e.ids].some(id=>search.hit.has(id));
  let rendered=0,limited=false;const limit=2500;am25.hierarchyRenderedOpen=new Set();
  const card=(entry,path,gen)=>{
@@ -1725,20 +1738,127 @@ function am28RenderHierarchy(a,q){
    const children=show.map(e=>card(e,[...path,c.key],gen+1)).join('');
    nested='<div class="am28-nested">'+individual+(children?'<div class="am28-generation">Generation '+(gen+1)+' · '+show.length+' '+(show.length===1?'family / person':'families / people')+'</div>'+children:'')+'</div>';
   }
-  return '<section class="am28-unit" data-hierarchy-key="'+esc(c.key)+'"><div class="am28-row"><div class="am28-name">'+control+'<div class="am28-counts">'+info+own+'</div></div>'+am28CandidateActions(c)+'</div>'+nested+'</section>';
+  let line=null,count=leads.counts.get(key);if(count==null||am25.leadOpen===key){line=am29Line(leads,entry);count=line.hits.size;leads.counts.set(key,count)}
+  const potential=btn((am25.leadOpen===key?'Hide potential matches':'Potential matches · '+count),'amLeadToggle',key,'outline');
+  const leadPanel=am25.leadOpen===key?am29Panel(leads,entry,key,path[0]||c.key,line):'';
+  return '<section class="am28-unit" data-hierarchy-key="'+esc(c.key)+'"><div class="am28-row"><div class="am28-name">'+control+'<div class="am28-counts">'+info+own+'</div></div><div class="inline am29-actions">'+potential+am28CandidateActions(c)+'</div></div>'+leadPanel+nested+'</section>';
  };
  const roots=h.roots.filter(visible),proposed=h.proposed.filter(e=>!q||MM.norm(a.candidates.get(e.key).label+' '+a.candidates.get(e.key).detail).includes(q));
  const rootHtml=roots.map(e=>card(e,[],1)).join('');
  const proposedHtml=proposed.length?'<details class="am28-proposed" '+(q?'open':'')+'><summary>Proposed / unplaced paths · '+proposed.length+' candidates</summary><p class="subtle">These paths are separate from the recorded family hierarchy.</p>'+proposed.map(e=>{const c=a.candidates.get(e.key);return '<div class="am28-person"><div><b>'+esc(c.label)+'</b><small>'+esc(c.detail)+'</small>'+tag(c.proposedIds.size+' proposed matches','warn')+'</div>'+am28CandidateActions(c)+'</div>'}).join('')+'</details>':'';
  return '<p class="subtle">'+h.roots.length+' oldest recorded family anchors · '+a.candidates.size+' ancestral candidates. Counts are unique match records on each displayed line; the same match may occur on other lines. Dates sort the anchors, not match counts. Generation numbers are relative to each anchor.</p>'+
- '<div class="inline am28-controls">'+btn('Expand all','amHierarchyExpand','','outline')+btn('Collapse all','amHierarchyCollapse','','outline')+(q?'<small>Search opens matching family paths automatically.</small>':'')+'</div>'+
+ am29Guide()+'<div class="inline am28-controls">'+btn('Expand all','amHierarchyExpand','','outline')+btn('Collapse all','amHierarchyCollapse','','outline')+(q?'<small>Search opens matching family paths automatically.</small>':'')+'</div>'+
  (roots.length?'<div class="am28-generation">Generation 1 · Oldest recorded anchors</div>'+rootHtml:'')+
  (limited?'<p class="notice">2,500 visible family rows reached. Collapse branches or search for a specific family to continue.</p>':'')+
  proposedHtml+(!roots.length&&!proposed.length?'<div class="empty">No ancestral candidates found. Review tree identities or record a proposed descent path.</div>':'')+
  '<p class="subtle">Couples reflect recorded GEDCOM families, not proof of which spouse contributed the DNA. View descendants and comparison use the full candidate analysis. Individual ancestor analysis is available inside each expanded couple.</p>';
 }
 
-let am25={candidateView:'hierarchy',hierarchy:null,hierarchyOpen:new Set(),hierarchyClosed:new Set(),hierarchySearchCollapseAll:false,hierarchyExpandAll:false,mode:'overview',familyKey:'',branchKey:'',kit:'',group:'',side:'',both:true,proposed:true,search:'',rootKeys:null,limit:12,collapsed:new Set(),zoom:1,focus:'',analysis:null,graph:null};
+// Per-line research leads. Read-only, observed shared pairs only. The hierarchy
+// defines the reference line; the active kit defines the candidate pool.
+function am29Context(st,a,all,observed,h){
+ const ms=new Map(all.filter(m=>m.kitId===st.activeKit).map(m=>[m.id,m])),eligible=new Map(),byRef=new Map(),byLead=new Map(),parents=new Map();
+ for(const m of ms.values())if(!m.dnaAutoLink&&!MM.resolvePerson(st.tree,m.personRef))eligible.set(m.id,m);
+ for(const e of observed){
+  const mid=eligible.has(e.a)&&a.reviewed.has(e.b)?e.a:eligible.has(e.b)&&a.reviewed.has(e.a)?e.b:null;
+  if(!mid||!ms.has(e.a)||!ms.has(e.b))continue;
+  const ref=e.a===mid?e.b:e.a;
+  if(!byRef.has(ref))byRef.set(ref,new Map());if(!byLead.has(mid))byLead.set(mid,new Map());
+  // Repeated observations of one pair count once.
+  byRef.get(ref).set(mid,e);byLead.get(mid).set(ref,e);
+ }
+ const personParents=pid=>{
+  if(!parents.has(pid)){const p=st.tree?.people?.[pid],ids=new Set();for(const f of p?.parents||[])if(!/adopt|foster|sealing|step/i.test(f.pedi))for(const id of st.tree?.families?.[f.id]?.partners||[])if(id!==pid)ids.add(id);parents.set(pid,ids)}
+  return parents.get(pid);
+ };
+ return {a,h,ms,eligible,byRef,byLead,personParents,counts:new Map(),rootLines:null,current:null};
+}
+function am29Line(ctx,entry){
+ const {a,h,byRef}=ctx,c=a.candidates.get(entry.key),people=new Map(),refs=new Map(),reviewOnly=new Set(),hits=new Set();
+ const clean=r=>r.source==='GEDCOM'&&!r.proposed&&(r.status==='recorded'||r.status==='validated');
+ for(const id of entry.ids){
+  const g=h.groups.get(id);if(!g)continue;const rs=[...g.routes.values()],mid=g.mid,pid=a.reviewed.get(mid);if(!pid)continue;
+  let p=people.get(pid);if(!p){p={pid,branches:new Set(),refs:new Set()};people.set(pid,p)}
+  for(const r of rs)if(r.path[1])p.branches.add(r.path[1]);
+  // For a recorded couple, both spouse routes must be unflagged through
+  // the identical downstream chain. A disputed or missing spouse is not
+  // treated as evidence for the couple.
+  const usable=c.kind==='couple'?c.roots.every(k=>rs.some(r=>r.path[0]===k&&clean(r))):rs.some(clean);
+  if(!usable){reviewOnly.add(mid);continue}
+  p.refs.add(mid);refs.set(mid,pid);
+ }
+ for(const mid of refs.keys())for(const lead of byRef.get(mid)?.keys()||[])hits.add(lead);
+ const excludedPeople=new Set([...reviewOnly].filter(mid=>!refs.has(mid)).map(mid=>a.reviewed.get(mid)));
+ return {key:entry.key,people,refs,hits,excludedPeople,referencePeople:new Set(refs.values())};
+}
+function am29Rank(ctx,line,side=''){
+ const rows=[];
+ for(const mid of line.hits){
+  const m=ctx.eligible.get(mid);if(!m)continue;
+  const people=new Map();
+  for(const [ref,e] of ctx.byLead.get(mid)||[]){
+   const pid=line.refs.get(ref);if(!pid)continue;
+   if(!people.has(pid))people.set(pid,{pid,branches:line.people.get(pid).branches,records:[]});
+   people.get(pid).records.push({ref,e});
+  }
+  // Collapse known immediate relatives conservatively into close-family
+  // groups (parent/child or siblings sharing any recorded biological parent).
+  const pids=[...people.keys()],dsu=new Map(pids.map(p=>[p,p])),seenParent=new Map();
+  const find=p=>{while(dsu.get(p)!==p){dsu.set(p,dsu.get(dsu.get(p)));p=dsu.get(p)}return p};
+  const union=(p,q)=>{const x=find(p),y=find(q);if(x!==y)dsu.set(x,y)};
+  for(const p of pids)for(const parent of ctx.personParents(p)){
+   if(dsu.has(parent))union(p,parent);
+   if(seenParent.has(parent))union(p,seenParent.get(parent));else seenParent.set(parent,p);
+  }
+  const families=new Map();
+  for(const p of pids){const k=find(p);if(!families.has(k))families.set(k,{people:[],branches:new Set()});const f=families.get(k);f.people.push(people.get(p));for(const b of people.get(p).branches)f.branches.add(b)}
+  // A group that appears on more than one child branch does not count
+  // independently for any child branch. Direct/branchless people still count
+  // as distinct people, not as child branches.
+  const branches=new Set();for(const f of families.values())if(f.branches.size===1)branches.add([...f.branches][0]);
+  const n=people.size,g=families.size,b=branches.size,level=b>=2&&g>=2&&n>=3?2:g>=2?1:0;
+  const sideConflict=(side==='Paternal side'&&m.side==='Maternal side')||(side==='Maternal side'&&m.side==='Paternal side');
+  rows.push({mid,m,people,families,branches,level,sideConflict,records:[...people.values()].reduce((n,p)=>n+p.records.length,0)});
+ }
+ return rows.sort((x,y)=>Number(x.sideConflict)-Number(y.sideConflict)||y.level-x.level||y.branches.size-x.branches.size||y.families.size-x.families.size||y.people.size-x.people.size||(y.m.cm||0)-(x.m.cm||0)||MM.matchName(x.m,true).localeCompare(MM.matchName(y.m,true))||x.mid.localeCompare(y.mid));
+}
+function am29Alternatives(ctx,row,line,rootKey){
+ if(!ctx.rootLines)ctx.rootLines=ctx.h.roots.map(entry=>({key:entry.key,line:am29Line(ctx,entry)}));
+ const observed=ctx.byLead.get(row.mid)||new Map(),besides=[];
+ for(const alt of ctx.rootLines){
+  if(alt.key===rootKey)continue;
+  const ps=new Set();for(const ref of observed.keys())if(alt.line.refs.has(ref))ps.add(alt.line.refs.get(ref));
+  if(!ps.size)continue;const extra=[...ps].filter(p=>!row.people.has(p)).length;
+  besides.push({key:alt.key,n:ps.size,extra});
+ }
+ return besides.sort((a,b)=>b.extra-a.extra||b.n-a.n||a.key.localeCompare(b.key));
+}
+function am29Guide(){
+ return '<div class="am29-guide"><div class="inline">'+btn(am25.leadGuide?'Hide prioritization guide':'How potential matches are prioritized','amLeadGuide','','outline')+'</div>'+
+ (am25.leadGuide?'<div class="am29-help"><h4>Potential match prioritization</h4><p>Each line uses reviewed GEDCOM-linked descendants with recorded or validated, unflagged paths. Both recorded spouse routes must be unflagged for a couple. Proposed, disputed and automatic identity links do not count as support. Candidate matches are unlinked matches in the active kit, including those outside the selected Ancestry group; unresolved automatic links are excluded.</p><table><thead><tr><th>Research priority</th><th>Definition</th></tr></thead><tbody><tr><td><b>Stronger lead</b></td><td>At least 2 distinct supported child branches, 2 close-family groups and 3 distinct linked people.</td></tr><tr><td><b>Promising lead</b></td><td>At least 2 close-family groups, but not all stronger-lead criteria are met.</td></tr><tr><td><b>Limited support</b></td><td>One close-family group, even if several shared matches belong to that group. A single observed connection is still a lead.</td></tr></tbody></table><p>Distinct linked people are counted by GEDCOM ID, not match profiles. A close-family group combines linked people who are recorded parents, children or siblings (including half siblings) of one another, including connected chains of those relationships. Groups appearing on multiple child branches are not counted as branch support. A child branch is an immediate descendant of the displayed ancestor or couple. People linked directly to the ancestor without a child branch do not count as branch evidence.</p><p>Matches are ordered by priority, branch count, close-family groups, distinct linked people and finally cM shared with the kit. When a paternal or maternal filter is selected, explicitly opposite-side matches are flagged and listed last. Other oldest anchors in this hierarchy are checked for possible alternative connections; overlapping reference people are distinguished from additional linked people.</p><p>Only observed imported shared-match pairs are used. Two pair observations, large cM, or multiple paths do not establish a chromosome segment or independent inheritance. Missing pairs and incomplete imports are unknown. The labels are research priorities, not probability estimates or proof of connection. Shared DNA may come through another line.</p></div>':'')+'</div>';
+}
+function am29Panel(ctx,entry,pathKey,rootKey,line){
+ if(!ctx.current||ctx.current.key!==pathKey)ctx.current={key:pathKey,rows:am29Rank(ctx,line,am25.side)};
+ const rows=ctx.current.rows,shown=rows.slice(0,am25.leadLimit||15);
+ const a=ctx.a,branchName=k=>a.nodes.get(k)?.label||k,personName=pid=>a.nodes.get('p:'+pid)?.label||pid;
+ const out=shown.map(row=>{
+  const m=row.m,level=row.sideConflict?'Side conflict — review':['Limited support','Promising lead','Stronger lead'][row.level],style=row.sideConflict||!row.level?'warn':row.level===2?'ok':'';
+  const alternatives=am29Alternatives(ctx,row,line,rootKey),extra=alternatives.filter(x=>x.extra),overlap=alternatives.filter(x=>!x.extra);
+  const branches=[...row.branches].map(branchName);
+  const evidence=[...row.people.values()].sort((x,y)=>personName(x.pid).localeCompare(personName(y.pid))).map(p=>{
+   const names=[...p.branches].map(branchName),label=names.length>1?'Multiple recorded child branches — not counted independently':names[0]||'Linked directly to this ancestor';
+   return '<div class="am29-evidence"><div><b>'+esc(personName(p.pid))+'</b><small>'+esc(label)+'</small></div><div>'+p.records.map(({ref,e})=>'<div class="am29-observation">'+btn(displayName(ctx.ms.get(ref)),'openMatch',ref,'link')+'<small>'+esc(e.cm==null?'Observed shared match · cM unknown':fmt(e.cm)+' cM between these matches')+'</small></div>').join('')+'</div></div>';
+  }).join('');
+  const other=alternatives.length?'<h5>Other oldest family anchors in this view</h5>'+alternatives.map(x=>'<div class="am29-alt"><b>'+esc(a.candidates.get(x.key).label)+'</b><small>'+x.n+' linked '+(x.n===1?'person':'people')+' · '+(x.extra?x.extra+' additional '+(x.extra===1?'person':'people')+' outside this lead’s reference set':'same reference people only')+'</small></div>').join(''):'<p class="subtle">No observed support through another oldest anchor in this view. Unobserved pairs are unknown.</p>';
+  const outside=am25.group&&!inGroup(m,am25.group),metadata=[m.side||'Side unassigned',outside?'Outside selected Ancestry group':'',m.personRef?'Unresolved tree reference — review':''].filter(Boolean).join(' · ');
+  return '<details class="am29-lead"><summary><span class="am29-lead-name"><b>'+esc(displayName(m))+'</b><small>'+fmt(m.cm)+' cM to kit · '+esc(metadata)+'</small></span><span class="am29-lead-counts">'+tag(level,style)+tag(row.people.size+' linked '+(row.people.size===1?'person':'people'))+tag(row.branches.size+' child '+(row.branches.size===1?'branch':'branches'))+tag(row.families.size+' close-family '+(row.families.size===1?'group':'groups'))+(extra.length?tag(extra.length+' other anchor'+(extra.length===1?'':'s')+' with extra support','warn'):overlap.length?tag(overlap.length+' overlapping anchor'+(overlap.length===1?'':'s')):'')+'</span></summary><div class="am29-lead-detail"><div class="inline">'+btn('Investigate match','riFocus',m.id,'primary')+btn('Match details','openMatch',m.id,'outline')+'</div><p class="subtle">'+riCoverage(m)+'</p><p><b>Why suggested:</b> '+row.records+' observed shared pair'+(row.records===1?'':'s')+' with '+row.people.size+' distinct reviewed '+(row.people.size===1?'person':'people')+(branches.length?', through '+esc(branches.join(' · ')):'; no exclusive child branch counted')+'.</p><h5>Linked reference people and observed shared DNA</h5>'+evidence+other+'</div></details>';
+ }).join('');
+ return '<div class="am29-panel"><div class="panel-head"><div><h4>Potential matches · '+rows.length+'</h4><small>'+line.referencePeople.size+' distinct reviewed reference people on this line'+(line.excludedPeople.size?' · '+line.excludedPeople.size+' people with review-only links excluded':'')+'. All imported unlinked matches in this kit are searched.</small></div>'+btn('Close','amLeadToggle',pathKey,'outline')+'</div>'+
+ (rows.length?'<p class="subtle">Expand a suggestion for the evidence and possible alternative family lines. Priorities are not probabilities.</p>'+out:'<p class="subtle">No observed unlinked matches supported by unflagged recorded paths on this line yet.</p>')+
+ (rows.length>shown.length?btn('Show more potential matches ('+(rows.length-shown.length)+' remaining)','amLeadMore',pathKey,'outline'):'')+'</div>';
+}
+
+let am25={leadContext:null,leadOpen:'',leadLimit:15,leadGuide:false,candidateView:'hierarchy',hierarchy:null,hierarchyOpen:new Set(),hierarchyClosed:new Set(),hierarchySearchCollapseAll:false,hierarchyExpandAll:false,mode:'overview',familyKey:'',branchKey:'',kit:'',group:'',side:'',both:true,proposed:true,search:'',rootKeys:null,limit:12,collapsed:new Set(),zoom:1,focus:'',analysis:null,graph:null};
 const amColors=['#67798c','#2967a2','#8058a7','#267b70','#b16b23','#a04d72','#566e32','#2a7d9a','#b14f41','#6779bb','#765c43','#3c897e'];
 function amColor(n){return amColors[n?1+(n-1)%(amColors.length-1):0]}
 function amTag(c){return tag(c.kind==='couple'?'GEDCOM couple':c.kind==='person'?'GEDCOM person':'Proposed label',c.kind==='label'?'warn':'gray')}
@@ -1749,10 +1869,10 @@ function am25Scope(){
 }
 function am25Render(){
  if(am25.kit!==state.activeKit){
-  am25={...am25,kit:state.activeKit,candidateView:'hierarchy',hierarchy:null,hierarchyOpen:new Set(),hierarchyClosed:new Set(),hierarchySearchCollapseAll:false,hierarchyExpandAll:false,mode:'overview',familyKey:'',branchKey:'',group:$('netGroup').value||'',side:'',both:true,rootKeys:null,search:'',limit:12,collapsed:new Set(),zoom:1,focus:''};
+  am25={...am25,kit:state.activeKit,leadContext:null,leadOpen:'',leadLimit:15,leadGuide:false,candidateView:'hierarchy',hierarchy:null,hierarchyOpen:new Set(),hierarchyClosed:new Set(),hierarchySearchCollapseAll:false,hierarchyExpandAll:false,mode:'overview',familyKey:'',branchKey:'',group:$('netGroup').value||'',side:'',both:true,rootKeys:null,search:'',limit:12,collapsed:new Set(),zoom:1,focus:''};
  }
  $('amSearch').value=am25.search;
- const ms=am25Scope();am25.analysis=AM25.analyze(state,ms,edges(),{includeProposed:am25.proposed});am25.hierarchy=null;
+ const ms=am25Scope();am25.analysis=AM25.analyze(state,ms,edges(),{includeProposed:am25.proposed});am25.hierarchy=null;am25.leadContext=null;
  if(am25.rootKeys===null)am25.rootKeys=am25.analysis.defaultRoots();
  am25.rootKeys=am25.rootKeys.filter(k=>am25.analysis.candidates.has(k));
  const a=am25.analysis,proposed=new Set([...a.candidates.values()].flatMap(c=>[...c.proposedIds]));
@@ -1870,6 +1990,10 @@ function am25Summary(){
  '<h3>Suggested matches to investigate</h3><p class="subtle">These matches have observed connections to reviewed tree people on different unflagged child branches or to multiple selected families. Close kin, overlapping family lines and other connections still require review.</p>'+leads+(g.leads.length>15?'<small>Showing first 15 of '+g.leads.length+' leads.</small>':'')+'</article>';
 }
 function am25Action(a,id){
+ if(a==='amLeadToggle'){am25.leadOpen=am25.leadOpen===id?'':id;am25.leadLimit=15;am25Candidates();return}
+ if(a==='amLeadMore'){am25.leadLimit+=15;am25Candidates();return}
+ if(a==='amLeadGuide'){am25.leadGuide=!am25.leadGuide;am25Candidates();return}
+
  if(a==='amCandidateView'){am25.candidateView=id;am25Candidates();return}
  if(a==='amHierarchyToggle'){if(am25.hierarchyRenderedOpen.has(id)){am25.hierarchyOpen.delete(id);am25.hierarchyClosed.add(id)}else{am25.hierarchyOpen.add(id);am25.hierarchyClosed.delete(id)}am25Candidates();return}
  if(a==='amHierarchyExpand'){am25.hierarchyExpandAll=true;am25.hierarchyClosed.clear();am25.hierarchySearchCollapseAll=false;am25Candidates();return}
@@ -1895,7 +2019,7 @@ function am25Action(a,id){
  if(a==='amFit'&&am25.layout){am25SetZoom(Math.min(1,($('amViewport').clientWidth||900)/am25.layout.width));$('amViewport').scrollLeft=0;$('amViewport').scrollTop=0}
 }
 function am25Change(){
- am25.group=$('amGroup').value;am25.side=$('amSide').value;am25.both=$('amBoth').checked;am25.proposed=$('amProposed').checked;am25.rootKeys=null;am25.hierarchyOpen.clear();am25.hierarchyClosed.clear();am25.hierarchySearchCollapseAll=false;am25.hierarchyExpandAll=false;am25.mode='overview';am25.familyKey='';am25.branchKey='';am25.search='';am25.limit=12;am25.focus='';am25.collapsed.clear();am25Render();
+ am25.group=$('amGroup').value;am25.side=$('amSide').value;am25.both=$('amBoth').checked;am25.proposed=$('amProposed').checked;am25.rootKeys=null;am25.leadOpen='';am25.leadLimit=15;am25.hierarchyOpen.clear();am25.hierarchyClosed.clear();am25.hierarchySearchCollapseAll=false;am25.hierarchyExpandAll=false;am25.mode='overview';am25.familyKey='';am25.branchKey='';am25.search='';am25.limit=12;am25.focus='';am25.collapsed.clear();am25Render();
 }
 for(const id of ['amGroup','amSide','amBoth','amProposed'])$(id).onchange=am25Change;
 $('amSearch').oninput=()=>{am25.search=$('amSearch').value;am25.limit=12;am25.hierarchyClosed.clear();am25.hierarchySearchCollapseAll=false;am25Candidates()};
