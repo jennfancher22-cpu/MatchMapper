@@ -1,0 +1,89 @@
+MATCHMAPPER — FUNCTIONAL REVIEW
+Baseline: v2.10.3; guide release: v2.11.0
+December 29, 2026
+
+GOAL
+Leave MatchMapper in a reliable, self-explanatory state so research can
+resume after a long break without rebuilding the database or relearning
+every tool.
+
+REVIEW SCOPE
+Reviewed the existing source, workflows and automated regression tests.
+Reproduced the following four gaps with disposable test data. No live user
+database was inspected; none of these findings establishes a problem with
+any of your previously imported pages or records. The guide release leaves
+all four underlying behaviors unchanged pending separate repairs.
+
+P1 — DATA PROTECTION / COLLECTION ACCURACY
+
+1. Manual save can overstate numbered-page coverage.
+   Reproduced: a fixture describing a 20-row nonfinal page, with only
+   five parsed rows, was credited as a complete numbered page by the
+   manual import engine. The automatic safe-import path has a completeness
+   guard; the explicit Save resolved rows only path does not mark the page
+   complete. Manual full-save needs the same completeness protection.
+   For now: copy each complete page including header and page footer.
+   Review the preview and expected row count. Use the explicit partial-save
+   option for unresolved identities rather than deleting rows from a paste.
+   Proposed: unify coverage checks; flag older incomplete-looking saves for
+   review without removing valid match observations.
+
+2. JSON restore can report or display a replacement despite failed storage.
+   Reproduced: when persistence returned false, the replacement still
+   became the active in-memory workspace. This creates confusion about
+   what will survive a reload. CSV import already has stronger safeguards.
+   For now: keep multiple private JSON backups, plus raw DNA CSV exports and
+   GEDCOM exports. Do not experiment with restore in the populated workspace.
+   Proposed: validate the backup, perform a checked transactional restore,
+   retain the existing state if storage fails, and verify the restored state.
+   Test failures, unchanged old data and round-trip restoration.
+
+P2 — PICK UP WHERE YOU LEFT OFF
+
+3. Home project progress can disagree with the project roadmap.
+   Reproduced: a project with two recorded roadmap stages shows zero of five
+   in the older Home summary. The Home discovery list also does not include
+   the newer roadmap journal.
+   For now: use the project roadmap for the current stage and research notes.
+   Proposed: use the current roadmap as the single source of progress and
+   surface recent discoveries without treating completed activities as proof.
+
+4. Switching the active test kit can discard unsaved paste text.
+   Reproduced: a kit change cleared the editor without warning.
+   For now: finish or retain the import before changing kits/reloading;
+   explicitly saved partial imports can be retried from Import issues.
+   Proposed: retain a per-kit draft or warn before discarding it. Keep the
+   pending identity review together with its source paste where practical.
+
+P3 — RESEARCH AND CONVENIENCE (DESIGN GAPS, NOT CONFIRMED DATA BUGS)
+
+5. Remember collection and research context.
+   Proposed: restore the last tool, group/family, filters and expanded
+   branch for each kit; one-click Continue known-relative collection.
+   Keep per-kit settings separate. No need for another dashboard.
+
+6. Review promising unlinked matches by family line.
+   Proposed: preserve per-family lead dispositions (to review, follow up,
+   deferred, reviewed) and notes. Retain other possible lines; do not
+   automatically link people, assign a common ancestor, or alter Ancestry
+   group membership based on a ranking.
+
+7. Consolidate page-coverage follow-up.
+   Proposed: make page-count changes, missing pages and stored incomplete
+   imports easy to resume from the existing collection worklist and
+   integrity tools.
+
+PROPOSED READINESS CHECKLIST
+[ ] Shared-match coverage verified; ambiguous matches safely saved or held.
+[ ] Full JSON backup restoration tested with an independent test workspace.
+[ ] DNA CSV archive verified to round-trip match records, observed pairs and
+    page history; distinguish CSV scope from full research backups.
+[ ] Updated GEDCOM link checks do not overwrite reviewed decisions.
+[ ] Home and project roadmap show consistent progress.
+[ ] Incomplete work can be resumed without reproducing imports or research.
+[ ] A return-after-a-break walkthrough succeeds using the in-app guide alone.
+
+RECOMMENDED NEXT RELEASE
+Prioritize the two P1 items and their regression tests, then the resume
+workflow. Consider P3 enhancements separately if they prove useful.
+No additional feature is required merely to have a larger app.
