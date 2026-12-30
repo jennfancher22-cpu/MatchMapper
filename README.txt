@@ -1,15 +1,33 @@
-MATCHMAPPER v2.13.3 — Research possibility priority order
+MATCHMAPPER v2.14.0 — Ranked research match worklists
 
-UPGRADE FROM v2.13.2
+UPGRADE FROM v2.13.3
 1. Finish the current paste or save resolved rows to retain the issue.
 2. Download a fresh full JSON backup and DNA-data CSV archive. Store privately.
 3. Extract this ZIP. In the MATCHMAPPER repository, replace ONLY index.html
    at the existing GitHub Pages branch and directory. Do not upload the ZIP,
    backup, GEDCOM, CSV, or the documentation files. Wait for deployment.
-4. Refresh the SAME MatchMapper URL. Confirm v2.13.3, active kit, counts,
+4. Refresh the SAME MatchMapper URL. Confirm v2.14.0, active kit, counts,
    GEDCOM, recent imports, and your research projects. Do not clear browser data.
 
-NEW IN v2.13.3
+NEW IN v2.14.0
+- Research Projects > Investigate each possibility: rank leads for that
+  particular possibility using observed links to its criterion-matching or
+  assigned references, group/text clues, reviewed identity and page coverage.
+- Previously researched / queued matches show specific prior-work reasons,
+  including other possibility assignments and assessments. Prior work is
+  displayed only once, not again in suggested leads. Unrelated global
+  descent paths alone no longer place a match in this project worklist.
+- Display explicit GEDCOM-link status and actual shared-match coverage,
+  saved descent paths and match status. Details opens the match without
+  assigning it; Assign retains existing global and project research.
+- Ten matches per page in each list; all eligible leads remain available.
+- Expand How research leads are prioritized for the scoring definition.
+  The score is a heuristic, not ancestry proof or relationship probability.
+  Multiple linked people do not necessarily represent independent branches.
+- Existing project collection queue ranking is unchanged.
+No data engine, schema or backup format changes.
+
+PREVIOUS v2.13.3
 - Investigate each possibility lists high, normal, low, then comparison groups.
 - Equal priorities retain original order; changing priority updates the list.
 - Research notes, evidence, assignments, active selection and stored order retained.

@@ -1,3 +1,15 @@
+MATCHMAPPER v2.14.0 — December 30, 2026
+- Hypothesis-specific recommendation ranking with capped reviewed identity
+  and other observed reference match counts, specific criteria and coverage.
+- Disjoint prior-work and suggested lists, explicit prior-work reasons,
+  candidate match details, coverage and ten-row pagination.
+- Seven current targeted suites passed: test-v214, test-roadmap, test-v2133,
+  test-v2132, test-v213, test-v211, test-ui.
+- Obsolete pre-roadmap test-guided assertion fails identically on v2.13.3
+  and v2.14.0 (expects superseded project layout).
+- No live-browser or live-data verification.
+
+Previous checkpoint
 MATCHMAPPER v2.13.3 — December 30, 2026
 - Research possibility cards sorted by priority with comparison groups last.
 - Stable ordering within each priority; no stored record reordering.
