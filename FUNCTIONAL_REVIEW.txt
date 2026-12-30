@@ -1,26 +1,40 @@
-MATCHMAPPER — STABILIZATION CHECKPOINT v2.12.0
+MATCHMAPPER v2.13.1 — December 30, 2026
+- Match detail: Copied Ancestry notes, Research notes, optional value-review
+  action, closest recorded common ancestors (collapsed), Research clues
+  (collapsed), then existing projects and shared matches.
+- Note history distinguishes earlier distinct note versions from import
+  sources. Data and raw provenance remain intact.
+- Five targeted automated suites passed: test-ui, test-v13, test-v211,
+  test-v213 and test-v2131. No live-browser or live-data verification.
+
+Previous checkpoint (retained for reference)
+MATCHMAPPER — STABILIZATION CHECKPOINT v2.13.0
 December 29, 2026
 
-Addressed since the v2.11.0 audit:
-- Manual incomplete-page coverage: observations saved independently of
-  coverage credit; older evidence rechecked, no records deleted.
-- Backup restore: structure check, explicit confirmation, atomic verified
-  transaction, failure keeps the existing workspace. A read-only file
-  check is available.
-- Home/project roadmap progress and recent discoveries: aligned.
-- Accidental loss of paste during kit switch: confirmation guard.
+Implemented
+- Kit-local browser preferences and Home resume actions.
+- Resume previously started known-relative collection, with next missing page.
+- Searchable saved per-family-line lead reviews, disposition/status filters,
+  research notes, journal retention, backup validation and merge retention.
+- Separate page-count reconciliation queue and current-round coverage.
+  Re-copying old identical pages in a new round is permitted; prior
+  observations are not removed.
+- Updated in-app user guide and backup/upgrade instructions.
 
-Still to consider:
-- Persist research context per kit: selected tool, group, filters, branch,
-  and last collection tasks; resume without having to reconstruct context.
-- Per-family-line lead dispositions and research notes. Do not confuse
-  reviewed identity, family membership, and independently proven descent.
-- Consolidated page-count change/reconciliation worklist.
-- Test a complete JSON backup restore and CSV round trip in a separate
-  browser profile using the user's own data (not a live-workspace restore).
-- Final real-world walkthrough using only the in-app guide.
+Verification
+- 21 existing automated suites plus new v2.13 regression suite passed.
+- Simulated save failure preserves editable notes and rolls back the review.
+- Prior transactional backup tests and CSV round-trip tests passed.
+- No private database imported into the release. No live deployment performed.
+- Chromium launch failed in this build environment; actual-browser tests
+  not completed. DOM ordering and released inline JS were checked statically.
+- No database schema version change: optional familyLeadReviews list is additive.
+- View preferences are browser-local and not included in backup files.
 
-The v2.12.0 release intentionally concentrates on the high-priority
-data-protection issues and the two small related continuity fixes. It
-does not attempt to change the ancestry-analysis ranking or add another
-research workflow at the same time.
+Remaining user-side checkpoint
+- Verify normal app navigation, filter persistence, lead reviews and coverage
+  in your deployed copy.
+- Check current full JSON backup and test actual JSON restore and CSV round-trip
+  in a separate browser profile or isolated origin, never the working app.
+  Confirm counts, sample pair measurements, page histories, project notes and
+  saved family-line reviews. Walk through the guide as needed.

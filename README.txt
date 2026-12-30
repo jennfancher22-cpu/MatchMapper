@@ -1,59 +1,74 @@
-MATCHMAPPER v2.12.0 — Data protection and research continuity
+MATCHMAPPER v2.13.1 — DNA match detail layout and note history
 
-UPGRADE FROM v2.11.0 (or v2.10.3)
+UPGRADE FROM v2.13.0 (or v2.12.0)
 1. Finish the current paste or save resolved rows to retain the issue.
-2. Download a fresh full JSON backup and a DNA-data CSV archive.
-3. Keep these files private. Never upload your DNA, GEDCOM or backups to GitHub.
-4. Extract this ZIP and replace ONLY index.html at your existing GitHub Pages
-   repository, branch and directory. Wait for deployment; refresh the SAME URL.
-5. Confirm v2.12.0 and check kit, match counts, GEDCOM and recent imports.
-   Do not clear browser storage.
+2. Download a fresh full JSON backup and DNA-data CSV archive. Store privately.
+3. Extract this ZIP. In the MATCHMAPPER repository, replace ONLY index.html
+   at the existing GitHub Pages branch and directory. Do not upload the ZIP,
+   backup, GEDCOM, CSV, or the documentation files. Wait for deployment.
+4. Refresh the SAME MatchMapper URL. Confirm v2.13.1, active kit, counts,
+   GEDCOM, recent imports, and your research projects. Do not clear browser data.
 
-PAGE COVERAGE
-A numbered paste now records whether the parsed row count satisfies the
-page requirements. Nonfinal pages must have the advertised number of rows;
-a final page can contain fewer rows (at least one). Missing pagination
-metadata cannot establish complete coverage. A row count is not proof that
-Ancestry's current results have not changed or that every final-page row
-was copied.
+NEW IN v2.13.1
+Copied Ancestry notes are above personal Research notes. Closest recorded
+common ancestors (when available) follows the notes, directly above Research
+clues. Both sections start collapsed. Expand either when needed.
+Note history displays the number of earlier distinct note versions. Expand
+Import sources for the pages where that note was encountered. Identical
+notes are grouped; source observations and original pasted text are retained.
+The most recently observed note is displayed first, which does not establish
+when it was edited on Ancestry. Personal research notes remain independent.
+No data schema, stored notes, import logic, or backup format changed.
 
-An incomplete manual paste can still save observed DNA matches and pairs;
-the button explicitly says observations only. It will not credit a full
-page. The existing unresolved-identity partial-save/retry workflow remains.
-After copying a full page, its coverage is credited and existing matching
-identities and observations are retained without duplicate matching records.
+PICK UP WHERE YOU LEFT OFF (v2.13.0)
+Home remains the starting screen. The new Resume [tool] button opens the last
+used tool. Saved contexts are separate for each kit. Browse filters, DNA
+collection filters, network scope, Ancestral Mapping group, search, hierarchy
+expansion, selected families/branch, comparison focus and descent context
+are remembered in the same browser. Invalid or missing references fall back
+to available records. Browser preferences are not part of JSON or CSV backup;
+unsaved pasted text is not preserved by this feature.
 
-Older records are evaluated against their retained original source without
-rewriting or deleting their observations. Missing or unverifiable pages
-appear in the existing Data integrity > Missing imported pages list and
-linked DNA collection progress. A complete replacement page clears the
-unverified flag for that page and page total. Counts may therefore decrease
-on upgrade even though no match or pair has been deleted.
+From Home, Resume collection returns to the last unfinished reviewed, linked
+relative opened using DNA tree connections > Import shared matches.
+If finished, unavailable or not yet started, Open collection worklist opens
+Already linked with Needs collection / review and Collection work first.
+The selected group and other worklist filters remain in place. Existing
+Return to DNA tree connections works from a resumed collection.
 
-BACKUP PROTECTION
-Data & backup > Check backup file checks the JSON structure and basic
-references and reports counts without changing the current workspace.
-It does not test a storage write or prove all genealogical data is correct.
+FAMILY-LINE REVIEWS
+Investigate a Match > Ancestral Mapping > Family hierarchy > Potential matches.
+Expand a lead. Review this family lead saves a status and your notes:
+To review, Follow up, Deferred or Reviewed. Filter the suggestions by status.
+This is a workflow disposition for a match on a particular recorded hierarchy
+path, NOT confirmation of a family relationship or group membership.
+The same match on a different family path has a separate review.
+Saved family-line reviews (at the top of Ancestral Mapping) is a searchable
+journal, including reviews of matches that have since been linked or no
+longer appear as potential matches. After a GEDCOM update, a changed identity
+or path may no longer attach automatically; the original journal stays saved.
+A merge retains the saved reviews under the surviving match.
+Research reviews are saved in IndexedDB and full JSON backups, not DNA CSV.
 
-Restore backup validates the file and shows the proposed/current counts
-before confirmation. It writes the replacement into a single IndexedDB
-transaction, reads back and compares the stored snapshot within that
-transaction, and aborts if verification fails. Only after transaction
-completion does it replace the active in-memory workspace. Keep a separate
-current JSON backup before any restore. Test real recovery using an
-isolated browser profile, never your working research workspace.
+PAGE-COUNT RECONCILIATION
+Data & Maintenance > Data integrity > Page-count reconciliation shows matches
+with changed numbered-page totals and missing pages in the latest round.
+Review the page-total history and next missing page; copy complete pages.
+If the total changes 10 > 11 > 10, earlier 10-page coverage no longer counts
+for the new 10-page round. All previous match and pair observations and import
+history are retained; an identical older page can be imported into a new
+round. Complete latest-round coverage clears the reconciliation worklist.
+A changed page count is not proof of an unchanged or complete source list.
 
-Research progress on Home now uses the same roadmap calculation as
-Research Projects; the recent discoveries include roadmap journal entries.
-Changing or creating a kit with an unsaved paste now prompts you first.
-Cancel preserves the paste; confirming intentionally discards it.
+BACKUP AND VERIFICATION
+The existing checked/transactional JSON restore and raw DNA CSV import/export
+remain available. The user guide includes the new features and backup scope.
+The preceding v2.13.0 automated tests (22 suites) cover synthetic recovery, CSV round-trip,
+identity protection, prior releases and new continuity/review/reconciliation
+behavior. Real-browser tests could not launch Chromium in the build environment.
+Your own database and recovery were not accessed or tested. To finish the
+recovery checkpoint, test a fresh backup in a separate empty browser profile
+or isolated copy on a different origin; never restore over your live workspace.
 
-The in-app user guide has been updated. No IndexedDB schema or backup
-format change. New page status fields are additive and included in CSV
-and JSON exports.
-
-TESTING
-21 current automated suites passed, including a new transactional storage
-simulation (quota/write failure, verification mismatch, success and reload).
-Browser-specific tests and obsolete pre-roadmap tests were not run.
-No live browser or user database was accessed.
+For v2.13.1, five targeted automated suites passed, including the new
+layout and note-history regression. Live-browser verification remains open.
