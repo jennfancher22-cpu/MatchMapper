@@ -1,141 +1,15 @@
-MATCHMAPPER v2.17.1 — December 30, 2026
-- Opportunity-specific notes/findings, saved work archive, persistent
-  opportunity selection and project return focus. Match-level notes editable
-  directly and guarded by the rendered match identity. No assignment needed.
-- Connected reference comparison charts with per-edge status and exact
-  GEDCOM-ID merging; textual relationships and warnings retained.
-- Project report includes opportunity work. Full JSON backups preserve
-  additive fields. Raw DNA CSV format unchanged.
-- 18 targeted suites passed: test-v2171, test-v217, test-v2161, test-v216,
-  test-v215, test-roadmap, test-v2133, test-v2132, test-v213, test-v211,
-  test-ui, test-v28, test-v29, test-v24, test-v25, test-v26, test-v27, test-v212.
-- Chromium executable unavailable; live browser and actual user data not
-  verified. Verify live layout and return behavior in deployed Chrome.
+MATCHMAPPER v2.18.0 — Research feedback checkpoint
 
-Previous checkpoint
-MATCHMAPPER v2.17.0 — December 30, 2026
-- Generic research opportunity interpretation with question context, direct
-  pair/bridge distinction, exact observed measurements, existing notes,
-  recorded paths, related reference comparisons, coverage and next steps.
-- Review is read-only; assessment navigation and explicit targeted assignment
-  reuse existing workflow. Same-session opportunity return, stale scope
-  handling and bounded detail; no changes to database schema.
-- 17 targeted suites passed: test-v217, test-v2161, test-v216, test-v215,
-  test-roadmap, test-v2133, test-v2132, test-v213, test-v211, test-ui,
-  test-v28, test-v29, test-v24, test-v25, test-v26, test-v27, test-v212.
-- test-v217-browser attempted against built index.html; Chromium executable
-  unavailable. No live browser or actual user data verification.
+Implemented opportunity-scoped evidence, competing alternatives, comparison
+matches, explicit disposition, current-data reanalysis and change summaries.
+The app does not rewrite the tree or existing DNA observations. Existing
+notes, archived work, project assessment and prior assignments remain separate.
+GEDCOM refresh tracks changes conservatively; all research projects use the
+same code and established side filters. Full JSON includes added fields.
 
-Previous checkpoint
-MATCHMAPPER v2.16.1 — December 30, 2026
-- Shared research-side context for reference, family, discovery, cluster,
-  lead and collection recommendation filters.
-- Mirrored paternal and maternal fixtures cover unknown imported side but
-  known opposite tree side, both sides, conflicting duplicate identities,
-  step-parent exclusion, opposite-side bridge omission, family roots,
-  scope inheritance/override and missing parent warnings.
-- 16 targeted suites passed: test-v2161, test-v216, test-v215, test-roadmap,
-  test-v2133, test-v2132, test-v213, test-v211, test-ui, test-v28, test-v29,
-  test-v24, test-v25, test-v26, test-v27, test-v212.
-- No live browser or live user data verification. Verify in deployed Chrome.
-
-Previous checkpoint
-MATCHMAPPER v2.16.0 — December 30, 2026
-- Discovery analysis distinguishes selected-family baseline, external direct
-  pair evidence, recorded routes, flagged routes and comparison/alternate
-  routes. Unlinked leads require links beyond the selected family baseline.
-- External references are grouped by recorded branch candidates without
-  inferring new parents or counting duplicate identity records twice.
-  Direct observations are distinguished from two-hop leads.
-- Existing project research, backup/import features, ancestry mapping and
-  saved assignments retained. In-app guide refreshed.
-- 15 targeted suites passed: test-v216, test-v215, test-roadmap, test-v2133,
-  test-v2132, test-v213, test-v211, test-ui, test-v28, test-v29, test-v24,
-  test-v25, test-v26, test-v27, test-v212.
-- No live browser or live user data verification. Verify in deployed Chrome.
-
-Previous checkpoint
-MATCHMAPPER v2.15.0 — December 30, 2026
-- Replaced the match-first suggestion workflow with question-driven read-only
-  analysis: reference people, selected family branches, scoped charts,
-  observed cross-branch comparisons, clusters, ranked unlinked leads and
-  collection opportunities. Existing assignments remain intact.
-- Explicitly distinguish recorded paths, flagged/marker paths, distinct
-  people, convergent routes and overlapping families. No invented ancestry.
-- Added compact identity/coverage rows, optional per-possibility question and
-  saved family selection; updated user guide.
-- 14 suites passed: test-v215, test-roadmap, test-v2133, test-v2132,
-  test-v213, test-v211, test-ui, test-v28, test-v29, test-v24, test-v25,
-  test-v26, test-v27, test-v212. Older ranking UI assertions superseded.
-- Chromium binary was unavailable; browser test did not execute.
-  No live user data accessed. Verify the upgrade and new layout in Chrome.
-
-Previous checkpoint
-MATCHMAPPER v2.14.0 — December 30, 2026
-- Hypothesis-specific recommendation ranking with capped reviewed identity
-  and other observed reference match counts, specific criteria and coverage.
-- Disjoint prior-work and suggested lists, explicit prior-work reasons,
-  candidate match details, coverage and ten-row pagination.
-- Seven current targeted suites passed: test-v214, test-roadmap, test-v2133,
-  test-v2132, test-v213, test-v211, test-ui.
-- Obsolete pre-roadmap test-guided assertion fails identically on v2.13.3
-  and v2.14.0 (expects superseded project layout).
-- No live-browser or live-data verification.
-
-Previous checkpoint
-MATCHMAPPER v2.13.3 — December 30, 2026
-- Research possibility cards sorted by priority with comparison groups last.
-- Stable ordering within each priority; no stored record reordering.
-- Five targeted automated suites passed: test-v2133, test-roadmap, test-v211,
-  test-v2132, test-v213. No live browser verification.
-
-Previous checkpoint
-MATCHMAPPER v2.13.2 — December 30, 2026
-- Compact metric cards and paired, matching GEDCOM/Ancestry panels.
-- Smaller link buttons beside the name/dates; wrapping and narrow-screen layout.
-- Existing auto-link confirmation, missing link warning, group tags,
-  other-kit details and notes retained.
-- Five targeted automated checks passed: test-v2132, test-v2131, test-ui,
-  test-v211, test-v213. Data engine unchanged. No live browser verification.
-
-Previous checkpoint
-MATCHMAPPER v2.13.1 — December 30, 2026
-- Match detail: Copied Ancestry notes, Research notes, optional value-review
-  action, closest recorded common ancestors (collapsed), Research clues
-  (collapsed), then existing projects and shared matches.
-- Note history distinguishes earlier distinct note versions from import
-  sources. Data and raw provenance remain intact.
-- Five targeted automated suites passed: test-ui, test-v13, test-v211,
-  test-v213 and test-v2131. No live-browser or live-data verification.
-
-Previous checkpoint (retained for reference)
-MATCHMAPPER — STABILIZATION CHECKPOINT v2.13.0
-December 29, 2026
-
-Implemented
-- Kit-local browser preferences and Home resume actions.
-- Resume previously started known-relative collection, with next missing page.
-- Searchable saved per-family-line lead reviews, disposition/status filters,
-  research notes, journal retention, backup validation and merge retention.
-- Separate page-count reconciliation queue and current-round coverage.
-  Re-copying old identical pages in a new round is permitted; prior
-  observations are not removed.
-- Updated in-app user guide and backup/upgrade instructions.
-
-Verification
-- 21 existing automated suites plus new v2.13 regression suite passed.
-- Simulated save failure preserves editable notes and rolls back the review.
-- Prior transactional backup tests and CSV round-trip tests passed.
-- No private database imported into the release. No live deployment performed.
-- Chromium launch failed in this build environment; actual-browser tests
-  not completed. DOM ordering and released inline JS were checked statically.
-- No database schema version change: optional familyLeadReviews list is additive.
-- View preferences are browser-local and not included in backup files.
-
-Remaining user-side checkpoint
-- Verify normal app navigation, filter persistence, lead reviews and coverage
-  in your deployed copy.
-- Check current full JSON backup and test actual JSON restore and CSV round-trip
-  in a separate browser profile or isolated origin, never the working app.
-  Confirm counts, sample pair measurements, page histories, project notes and
-  saved family-line reviews. Walk through the guide as needed.
+Testing: 19 automated suites passed (18 prior regression suites plus new
+v2.18 scenario). New tests cover alternative evidence, search/comparison,
+disposition changing recommendations while preserving raw counts, measured
+pair change detection, recorded tree change detection, persistence, and
+preservation of notes and DNA/tree inputs. No live user data was accessed.
+Browser-specific test not run: Chromium executable is unavailable.
