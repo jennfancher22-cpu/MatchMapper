@@ -1,3 +1,51 @@
+MATCHMAPPER v2.16.0 — Missing ancestral connections
+
+UPGRADE FROM v2.15.0
+1. Finish any pending paste and download a fresh full JSON backup and DNA-data
+   CSV archive. Keep both private.
+2. Extract the ZIP. Replace ONLY index.html in the existing MatchMapper
+   repository and Pages branch/folder (not GraveHopper).
+3. Refresh the SAME MatchMapper URL once deployed. Check v2.16.0, active kit,
+   match counts, GEDCOM and saved projects. Do not clear browser storage.
+
+NEW IN v2.16.0
+- Research Projects > Investigate each possibility > Discover missing
+  ancestral connections. Choose the known reference families; their shared
+  matches form the selected-family baseline, not new discoveries.
+- Search the entire active kit for reviewed linked people outside the
+  selected families. Exclude unresolved identity links, broad relatives
+  and side discrepancies. Distinct GEDCOM IDs prevent duplicate counts.
+- Separate direct observed pairs with a recorded common route, uncertain
+  paths, comparison-group connections/recorded alternate routes, and pairs
+  without a recorded common ancestor found. No new ancestry is inferred.
+- Group external references by recorded family when multiple exclusive
+  child branches exist, with individual fallback. Show actual linked match
+  records and observed pairs. Grouping is heuristic and non-exhaustive.
+- Rank unlinked matches linking selected references AND external gap
+  references. Direct observed pairs are distinct from two-hop shared-match
+  leads. Baseline-only and alternative/uncertain leads remain accessible
+  in separate collapsed lists. Recorded alternative routes to any connected
+  target or directly observed target suppress that external identity's
+  discovery priority. This is deliberately conservative.
+- Selected-family branch details remain available, default collapsed.
+  Suggested next step now begins with external gap references, not the
+  strongest known-family match. Updated user guide and ranking definitions.
+- No changes to existing data schema, assignments, backup formats or imports.
+  All analysis is read-only until user explicitly assigns or edits research.
+- Recorded routes are possible explanations, not confirmed DNA attribution.
+  Shortest recorded paths, ancestry limits and incomplete trees can miss
+  possible routes. Shared matches are not chromosome triangulation. Absence
+  of a route or pair observation is not evidence of unrelatedness.
+
+TESTING
+15 current automated suites passed, including new synthetic direct-gap,
+  baseline-only, recorded/flagged/alternative, duplicate/kit exclusion,
+  external-family, two-hop, empty-selection, and UI navigation cases.
+  Previous v2.15 UI heading assertion was updated to the new discovery view.
+  Browser binary unavailable in the workspace; live Chrome layout and real
+  user data are not verified.
+
+PREVIOUS RELEASE
 MATCHMAPPER v2.15.0 — Question-driven research analysis
 
 UPGRADE FROM v2.14.0

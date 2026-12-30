@@ -317,8 +317,8 @@
 @media(max-width:550px){#matchDetail .match-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#matchDetail .match-metrics>div:last-child{grid-column:1/-1}}
 
 .rp-workspace{display:grid;gap:8px}.rp-workspace h3{margin:15px 0 2px}.rp-workspace p{margin:4px 0 8px}.rp-workspace .g-disclosure{margin:3px 0}.rp-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0}.rp-metrics>div{background:#eff5fa;border:1px solid #dce6ef;border-radius:7px;padding:10px}.rp-metrics b{display:block;font-size:1.3rem;color:#284f75}.rp-metrics small,.rp-workspace small{display:block;color:#526579;font-weight:400}.rp-next{background:#edf5ed;border:1px solid #cddfce;border-radius:8px;padding:12px}.rp-chips{display:flex;gap:6px;flex-wrap:wrap}.rp-chip{background:#edf3f8;border:1px solid #dce6ef;border-radius:6px;padding:4px 8px}.rp-family{border:1px solid #dce6ef;border-radius:8px;padding:10px;background:#f7f9fb}.rp-branch{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #dce6ef;padding:7px 0;flex-wrap:wrap}.rp-branch>span:last-child{color:#526579;font-size:.88rem}.rp-row{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #dce4ec;padding:8px 0}.rp-row>div:first-child{min-width:0;flex:1;overflow-wrap:anywhere}.rm-candidate-meta{align-items:center;gap:5px}.rm-candidate-meta .rm-ged-name{color:#526579;font-size:.9rem}.rm-candidate-meta .tag{margin:0}.rp-workspace select{max-width:100%;min-width:0;flex:1}@media(max-width:700px){.rp-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.rp-row{flex-direction:column;align-items:flex-start}.rp-workspace .panel-head{flex-wrap:wrap}}
-</style></head><body>
-<header><div class="brand"><span class="brandmark" aria-hidden="true">⌘</span><div><h1>MatchMapper <span>v2.15.0</span></h1><p>DNA matches · Family connections · Research</p></div></div><div class="header-actions"><span class="private">🔒 Local data only</span><button class="light" data-act="gHelpOpen">User guide</button><button id="importGed" class="light">Import / Update GEDCOM</button><button id="dataBtn" class="light">Data &amp; backup</button></div></header>
+.rd-panel{border:1px solid #cadceb;background:#f7fafc;padding:12px;border-radius:9px;margin:12px 0}.rd-family{padding:8px;border-bottom:1px solid #d9e3ed}.rd-family summary{cursor:pointer}.rd-panel>.g-disclosure{background:white}.rd-panel .rp-metrics{margin:10px 0}.rd-panel h3{margin-top:15px}.rd-family small{margin:5px 0}</style></head><body>
+<header><div class="brand"><span class="brandmark" aria-hidden="true">⌘</span><div><h1>MatchMapper <span>v2.16.0</span></h1><p>DNA matches · Family connections · Research</p></div></div><div class="header-actions"><span class="private">🔒 Local data only</span><button class="light" data-act="gHelpOpen">User guide</button><button id="importGed" class="light">Import / Update GEDCOM</button><button id="dataBtn" class="light">Data &amp; backup</button></div></header>
 <main>
  <div class="kitbar"><div><label for="kit" title="DNA amounts, sides and shared connections refer to this test kit.">Active DNA test kit</label><select id="kit"></select><button id="addKit" class="outline">+ Test kit</button></div><div class="kit-home"><span id="homeInfo">No home person selected</span><button id="homeBtn" class="outline">Choose home person</button></div></div>
  <div id="notice" class="notice" hidden></div>
@@ -382,7 +382,7 @@
 <dialog id="dataDialog"><div class="dialog-head"><h2>Data &amp; backup</h2><button id="dataClose" data-close="dataDialog" class="x">×</button></div><p id="treeStatus"></p><div class="inline"><button type="button" class="outline" data-act="gHelpOpen" data-id="backup">Backup &amp; restore guide</button></div><div class="inline"><button id="backup" class="primary">Download full backup</button><button id="checkBackup" class="outline">Check backup file</button><button id="restore" class="outline">Restore backup</button></div><p id="restoreStatus" role="status" aria-live="polite"></p><p class="subtle">Backups contain private DNA match and GEDCOM information in readable JSON. Keep them private. Never upload backups to GitHub.</p><hr><h3>DNA data CSV backup</h3><p>Portable DNA records for all test kits, including shared match pairs, observations, saved import pages, group definitions, notes and identity review decisions. Does not include the GEDCOM or research projects.</p><div class="inline"><button id="exportDnaCsv" class="primary">Download DNA data CSV</button><button id="importDnaCsv" class="outline">Import DNA data CSV</button></div><p class="subtle">Restore this exact MatchMapper CSV into an empty workspace or add nonconflicting records. Identical records are skipped; conflicts stop the entire import. Keep the original file unchanged for restoration (spreadsheet programs may truncate long fields). The JSON full backup is still recommended for projects, settings and complete recovery. Keep both files private.</p><p id="dnaCsvStatus" role="status" aria-live="polite"></p><hr><div class="panel-head"><h3>Ancestry group definitions</h3><button id="groupImport" class="outline">Import group definitions</button></div><div id="groupList"></div><form id="groupForm" class="inline"><input id="groupCode" aria-label="Group indicator" placeholder="Code" required maxlength="12"><input id="groupName" aria-label="Group name" placeholder="Group name" required><button class="outline">Add group</button></form><p class="subtle">Copied symbols are preserved. Ambiguous codes and hidden +N groups require manual review; the app does not assume a group identity.</p><hr><h3>Research interpretation settings</h3><label>Uncertainty markers (comma separated)<input id="r5Markers" placeholder="🤔"></label><p class="subtle">A marker indicates a person needs review; it does not identify a specific uncertain parent-child link. Explicit relationship reviews and existing flags apply individually.</p><label>Approved note label aliases<textarea id="r5Aliases" rows="4" placeholder="Preferred label | alternate label | another alternate"></textarea></label><p class="subtle">One group per line, separated by |. Only exact normalized labels are combined; no GEDCOM identity changes. Review before saving.</p><button data-act="r5Settings" class="primary">Save research settings</button><hr><h3>Test kits</h3><div id="kitList"></div><button id="exportCsv" class="outline">Export current-kit CSV report</button></dialog>
 <input type="file" id="dnaCsvFile" accept=".csv,text/csv" hidden><input type="file" id="gedFile" accept=".ged,.gedcom" hidden><input type="file" id="backupFile" accept=".json" hidden><input type="file" id="groupFile" accept=".json" hidden>
 <div id="toast" role="status" aria-live="polite"></div>
-<footer>MatchMapper v2.15.0 · Private research companion · Review relationships before treating them as evidence.</footer>
+<footer>MatchMapper v2.16.0 · Private research companion · Review relationships before treating them as evidence.</footer>
 <dialog id="leadJournalDialog" class="identity-dialog"><div class="panel-head"><h2>Saved family-line reviews</h2><button type="button" data-close="leadJournalDialog">Close</button></div><p>Reviews remain here even when the match is linked or the original suggestion is no longer displayed. A review does not establish a relationship.</p><div class="inline"><label>Search reviews<input id="leadJournalSearch" type="search" placeholder="Match, family line or notes"></label><label>Status<select id="leadJournalStatus"><option value="">All statuses</option><option>To review</option><option>Follow up</option><option>Deferred</option><option>Reviewed</option></select></label></div><div id="leadJournalRows"></div></dialog>
 <dialog id="leadEditDialog"><form id="leadEditForm"><h2 id="leadEditTitle"></h2><p id="leadEditLine"></p><label>Research status<select id="leadStatus"></select></label><label>Research notes<textarea id="leadNotes" rows="6" placeholder="Evidence, alternative paths, and next steps"></textarea></label><p class="warntext" id="leadEditError"></p><div class="inline"><button type="button" id="leadEditCancel">Cancel</button><button type="submit" class="primary" id="leadSave">Save review</button></div></form></dialog>
 <script>const MM=(()=>{
@@ -2862,7 +2862,7 @@ document.querySelectorAll('[data-close]').forEach(x=>x.onclick=()=>{if(x.dataset
 $('tabs').onclick=e=>{let b=e.target.closest('[data-tab]');if(b&&rmCanLeave())setTab(b.dataset.tab)};
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.network-node')){e.preventDefault();selectMatch(e.target.dataset.id)}});
 document.addEventListener('click',e=>{let b=e.target.closest('[data-act]');if(!b)return;let id=b.dataset.id,a=b.dataset.act,m=byId(id),s=byId(selected),p=state.projects.find(p=>p.id===project);
- if(a.startsWith('gRM')||a.startsWith('gRP')){if(!['gRMReason','gRMAssessment','gRMHypResult','gRMSaveNode','gRMPre','gRPQuestion'].includes(a)&&!rmCanLeave())return;rmAction(a,id);return} if(/^g[A-Z]/.test(a)){gAction(a,id);return}
+ if(a.startsWith('gRM')||a.startsWith('gRP')||a.startsWith('gRD')){if(!['gRMReason','gRMAssessment','gRMHypResult','gRMSaveNode','gRMPre','gRPQuestion'].includes(a)&&!rmCanLeave())return;rmAction(a,id);return} if(/^g[A-Z]/.test(a)){gAction(a,id);return}
  if(a.startsWith('r6')){r6Action(a,id);return}
  if(a.startsWith('r5')){r5Action(a,id);return}
  if(a.startsWith('ri')){riAction(a,id);return}
@@ -3250,11 +3250,11 @@ const MM_GUIDE=[
  {id:'project',section:'Research & interpretation',title:'Create a brick-wall research project',summary:'Organize competing explanations and evaluate matches against each one.',keywords:'William Poland brick wall possibilities hypothesis roadmap research project relevance six steps preliminary defer findings',steps:[
  'Open Research Projects → New project. Enter a name and a specific research question.',
  'Add research possibilities (hypotheses) and optional comparison groups. Set useful names, surnames, group criteria, side or an anchor under advanced tools; these are filters and clues, not automatic answers.',
- 'Expand a possibility. Read the research question and suggested next step. Known reference matches are already linked; do not assign them merely to repeat completed work. Choose the families you want to compare, inspect recorded routes to your kit and shared links between child branches, and open the focused descent chart.',
- 'Review the ranked unlinked leads, ten at a time. Open Details without assigning; assign targeted research only when the match could distinguish relationships. Use data collection opportunities for missing reference pages, and criteria-only leads for lower-priority work. Existing assigned roadmaps and assessments remain available.',
+ 'Expand a possibility. Choose the known reference families, read the research question, and open Discover missing ancestral connections. Selected families are your baseline. Review external families with observed unexplained pairs first, then unlinked bridge leads; inspect recorded and comparison routes as possible alternatives.',
+ 'Review discovery leads ten at a time. A discovery lead has observed links to selected reference people and external reviewed identities with no recorded route found; shared matches are not triangulation. Open Details without assigning; assign targeted research only when the match could distinguish relationships. Use data collection opportunities for missing reference pages, and criteria-only leads for lower-priority work. Existing assigned roadmaps and assessments remain available.',
  'Save the match-specific assessment. Compare findings from the possibility’s assigned matches and save a hypothesis assessment.',
  'Record the project conclusion, including evidence that contradicts a possibility and questions still unresolved. Use the research journal and collection queue to record next steps.']
- ,facts:[['Reference matches and leads','Reviewed identities provide reference points; they are not new assignments. Selected families use unflagged recorded GEDCOM routes for branch counts. Overlapping people and converging routes do not count as exclusive branches. Unlinked leads are prioritized by observed links across selected families, child branches and other possibilities. Expand How research leads are prioritized for the ranking definition. In tree means linked to a resolved GEDCOM person, not proof of ancestry. Not linked to tree does not prove the person is absent from your GEDCOM.'],['Shared vs separate work','Shared-match imports and descent reviews belong to the match; assessments of relevance and what it supports belong to each possibility. A single match can be assigned to more than one.'],['Return to project','The research context can return you to the project and current roadmap task from another tool. Save edited fields before navigating.'],['Priority','Investigation sections appear high, normal, low, then comparison groups. Equal priorities keep their original order. Priority also affects collection recommendation order; it is not a probability the hypothesis is correct.']],links:['inspect','compare','descent','flags','evidence'],go:'projects'},
+ ,facts:[['Reference matches and leads','Reviewed identities provide reference points; they are not new assignments. Selected families use unflagged recorded GEDCOM routes for branch counts. Overlapping people and converging routes do not count as exclusive branches. Internal reference links remain baseline. Discovery ranks external gap identities and observed bridge leads; recorded common ancestry, comparison groups and uncertain routes are separated. Expand How discovery leads are prioritized for the ranking definition. In tree means linked to a resolved GEDCOM person, not proof of ancestry. Not linked to tree does not prove the person is absent from your GEDCOM.'],['Shared vs separate work','Shared-match imports and descent reviews belong to the match; assessments of relevance and what it supports belong to each possibility. A single match can be assigned to more than one.'],['Return to project','The research context can return you to the project and current roadmap task from another tool. Save edited fields before navigating.'],['Priority','Investigation sections appear high, normal, low, then comparison groups. Equal priorities keep their original order. Priority also affects collection recommendation order; it is not a probability the hypothesis is correct.']],links:['inspect','compare','descent','flags','evidence'],go:'projects'},
  {id:'evidence',section:'Research & interpretation',title:'What the analysis can and cannot establish',summary:'Use observed DNA, recorded genealogy and research decisions without confusing them.',keywords:'glossary evidence triangulation independent DNA cM proof unknown statuses hypothesis',steps:[
  'Start with an observation: a match amount, pair measurement, source record, or documented parent-child relationship.',
  'Review identities, the evidence for each genealogy link and plausible alternative relationships. Do not count siblings or multiple routes as independent support automatically.',
@@ -3472,6 +3472,154 @@ function rmJournal(p){
  return rows.map(x=>'<details class="ri-line"><summary>'+esc(dt(x.date))+' · '+esc(x.kind||'Discovery')+(x.context?' · '+esc(x.context):'')+'</summary><div class="well note">'+esc(x.text)+'</div></details>').join('')||'<p>No dated discoveries yet.</p>';
 }
 function rmLog(p,kind,text,context){(RM.write(p).journal??=[]).push({kind,text,context,date:new Date().toISOString()})}
+// Discovery is a read-only triage of observed DNA edges. A genealogical
+// route is a possible explanation, never proof of the source of shared DNA.
+const RD=(()=>{
+ function analyze(st,p,h,plan,x){
+  const blank=()=>({baseline:[],known:[],review:[],gap:[],alternative:[],families:[],leads:[],otherLeads:[],comparisonLeads:[],incomplete:false,externalCount:0});
+  const out=blank(),tree=st.tree,baselineLeads=()=>x.leads.map(l=>({...l,discoveryTargets:new Map(),gaps:new Map(),alts:new Map(),explained:new Map(),review:new Map(),directGapPeople:0}));
+  if(!tree||!x.lines.length)return {...out,otherLeads:baselineLeads()};
+  const ms=st.matches.filter(m=>m.kitId===p.kitId),by=new Map(ms.map(m=>[m.id,m])),side=h.side||p.research?.side;
+  const target=new Map(),targetPeople=new Set(),selectedPeople=new Set(),branchBy=new Map(),targetRecord=new Map();
+  for(const l of x.lines){
+   for(const pid of l.people.keys())selectedPeople.add(pid);
+   for(const [mid,pid] of l.refs){target.set(mid,pid);targetPeople.add(pid);targetRecord.set(pid,mid);
+    if(!branchBy.has(pid))branchBy.set(pid,new Set());
+    const branch=l.placed.get(pid);if(branch)branchBy.get(pid).add(l.key+'|'+branch);
+   }
+  }
+  if(!target.size)return {...out,otherLeads:baselineLeads()};
+  const home=MM.resolvePerson(tree,st.kits.find(k=>k.id===p.kitId)?.homeRef),external=new Map(),externalRecord=new Map(),alternativePeople=new Set(),comparisonNames=new Map();
+  const comparisonIds=new Map();
+  for(const a of plan.hypotheses.filter(o=>o.id!==h.id&&R5.role(o)==='comparison'))for(const mid of [...a.ids,...RM.entries(p,a).map(e=>e.mid)]){
+   if(!comparisonIds.has(mid))comparisonIds.set(mid,new Set());comparisonIds.get(mid).add(a.name);
+  }
+  const homeRelationships=new Map();
+  for(const m of ms){
+   const pid=MM.resolvePerson(tree,m.personRef)?.id;
+   if(!pid||m.dnaAutoLink||selectedPeople.has(pid)||R6.opposite(side,m.side)||R5.broad(m,[]))continue;
+   if(!homeRelationships.has(pid))homeRelationships.set(pid,home?R5.relationships(st,home.id,pid,p.kitId):[]);
+   const rs=homeRelationships.get(pid),closest=rs.filter(r=>r.a+r.b===rs[0]?.a+rs[0]?.b);
+   if(R5.broad(m,closest)||R6.sideMismatch(st,m,closest))continue;
+   external.set(m.id,pid);externalRecord.set(pid,m.id);
+   if(comparisonIds.has(m.id)){alternativePeople.add(pid);if(!comparisonNames.has(pid))comparisonNames.set(pid,new Set());for(const n of comparisonIds.get(m.id))comparisonNames.get(pid).add(n)}
+  }
+  // Cache ancestry and path review by distinct GEDCOM ID; avoid counting
+  // duplicate DNA records as different people. Shortest recorded paths only.
+  const ancestry=new Map(),routeStatus=new Map(),relationships=new Map();
+  const anc=id=>{if(!ancestry.has(id))ancestry.set(id,MM.ancestors(tree,id));return ancestry.get(id)};
+  function usable(id,a,path){
+   const k=JSON.stringify([id,a]);if(!routeStatus.has(k)){const r=R6.path(st,path,p.kitId);routeStatus.set(k,!r.warnings.length&&!r.caution)}return routeStatus.get(k)
+  }
+  function relation(a,b){
+   const k=MM.pairKey(a,b);if(relationships.has(k))return relationships.get(k);
+   if(relationships.size>=20000){out.incomplete=true;return {status:'limited',ancestors:[]}}
+   const aa=anc(a),bb=anc(b),common=[...aa].filter(([id])=>bb.has(id)).sort((u,v)=>(u[1].depth+bb.get(u[0]).depth)-(v[1].depth+bb.get(v[0]).depth));
+   let status='gap',names=[],best=Infinity;
+   for(const [id,r] of common){
+    const s=bb.get(id),depth=r.depth+s.depth;if(depth>best)break;
+    if(usable(a,id,r.path)&&usable(b,id,s.path)){status='known';best=depth;names.push(tree.people[id]?.name||id)}
+   }
+   if(status==='gap'&&common.length){status='review';names=common.slice(0,3).map(([id])=>tree.people[id]?.name||id)}
+   const result={status,ancestors:names};relationships.set(k,result);return result
+  }
+  const edges=[],seen=new Set();for(const e of st.edges||[])if(e.a!==e.b&&by.has(e.a)&&by.has(e.b)){const k=MM.pairKey(e.a,e.b);if(!seen.has(k)){seen.add(k);edges.push(e)}}
+  const direct=new Map(),baseline=new Map(),leadIds=new Set(x.leads.map(l=>l.m.id)),leadTargets=new Map(),leadExternal=new Map();
+  function add(map,mid,pid,ref){if(!map.has(mid))map.set(mid,new Map());map.get(mid).set(pid,ref)}
+  for(const e of edges){
+   const a=target.get(e.a),b=target.get(e.b);
+   if(a&&b&&a!==b){const k=MM.pairKey(a,b);if(!baseline.has(k))baseline.set(k,{a,b,am:e.a,bm:e.b,...relation(a,b)})}
+   for(const [mid,ref] of [[e.a,e.b],[e.b,e.a]]){
+    const tp=target.get(ref),ep=external.get(mid);
+    if(tp&&ep){const k=MM.pairKey(tp,ep);if(!direct.has(k)){const r=relation(tp,ep);direct.set(k,{a:tp,b:ep,am:ref,bm:mid,...r,comparison:[...(comparisonNames.get(ep)||[])]})}}
+    if(leadIds.has(mid)){if(target.has(ref))add(leadTargets,mid,target.get(ref),ref);if(external.has(ref))add(leadExternal,mid,external.get(ref),ref)}
+   }
+  }
+  out.baseline=[...baseline.values()];
+  const gapBy=new Map(),bridgeBy=new Map(),knownExternal=new Map();
+  for(const row of direct.values())if(row.status==='known'){if(!knownExternal.has(row.b))knownExternal.set(row.b,new Set());for(const n of row.ancestors)knownExternal.get(row.b).add(n)}
+  const note=(map,pid,row)=>{if(!map.has(pid))map.set(pid,[]);map.get(pid).push(row)};
+  for(const row of direct.values()){
+   if(row.status==='known')out.known.push(row);
+   else if(row.status==='review'||row.status==='limited')out.review.push(row);
+   else if(row.comparison.length||knownExternal.has(row.b))out.alternative.push({...row,otherRoute:[...(knownExternal.get(row.b)||[])]});
+   else {out.gap.push(row);note(gapBy,row.b,row)}
+  }
+  for(const l of x.leads){
+   const ts=leadTargets.get(l.m.id),xs=leadExternal.get(l.m.id),gaps=new Map(),alts=new Map(),explained=new Map(),review=new Map();
+   if(ts&&xs)for(const [ep,em] of xs){
+    const statuses=new Set(),gapTargets=new Set();
+    for(const [tp,tm] of ts){const r=relation(tp,ep);statuses.add(r.status);if(r.status==='gap')gapTargets.add(tp)}
+    // A recorded common route to ANY of this lead's selected references is
+    // a plausible alternative: don't call this external person a clean bridge.
+    if(statuses.has('known')||knownExternal.has(ep))explained.set(ep,em);
+    else if(statuses.has('review')||statuses.has('limited'))review.set(ep,em);
+    else if(alternativePeople.has(ep))alts.set(ep,em);
+    else if(gapTargets.size){gaps.set(ep,em);note(bridgeBy,ep,{mid:l.m.id,targets:gapTargets})}
+   }
+   const row={...l,discoveryTargets:ts||new Map(),gaps,alts,explained,review,directGapPeople:[...gaps.keys()].filter(pid=>gapBy.has(pid)).length};
+   if(gaps.size)out.leads.push(row);
+   else if(alts.size||explained.size||review.size)out.comparisonLeads.push(row);
+   else out.otherLeads.push(row)
+  }
+  const targetBranches=ids=>new Set([...ids].flatMap(pid=>[...(branchBy.get(pid)||[])]));
+  const rank=(a,b)=>b.directGapPeople-a.directGapPeople||b.gaps.size-a.gaps.size||targetBranches(b.discoveryTargets.keys()).size-targetBranches(a.discoveryTargets.keys()).size||b.discoveryTargets.size-a.discoveryTargets.size||(b.m.cm||0)-(a.m.cm||0)||a.m.id.localeCompare(b.m.id);
+  out.leads.sort(rank);out.comparisonLeads.sort((a,b)=>b.alts.size-a.alts.size||b.explained.size-a.explained.size||b.review.size-a.review.size||rank(a,b));
+  const relevant=new Set([...gapBy.keys(),...bridgeBy.keys()]);out.externalCount=relevant.size;
+  // Group external people by recorded ancestry (including people outside
+  // the hypothesis group). Suppress repeated family cards covering the
+  // same people by greedily using disjoint displayed reference subsets.
+  const input=ms.filter(m=>relevant.has(external.get(m.id))),a=AM25.analyze(st,input,[],{includeProposed:false});
+  out.incomplete ||= a.incomplete;
+  const remaining=new Set(relevant);
+  function family(key,label,detail,people,c=null){
+   const pairs=[...people].flatMap(pid=>gapBy.get(pid)||[]),bridges=[...people].flatMap(pid=>bridgeBy.get(pid)||[]),ts=new Set([...pairs.map(r=>r.a),...bridges.flatMap(r=>[...r.targets])]),branches=new Set();
+   if(c)for(const pid of people){const k=c.exclusive.get(pid);if(k)branches.add(k);}
+   return {key,label,detail,people,branches,pairs,bridges:new Set(bridges.map(r=>r.mid)),targetPeople:ts,targetBranches:targetBranches(ts),records:[...people].map(pid=>externalRecord.get(pid)).filter(Boolean)}
+  }
+  // Multi-child candidates first; an individual fallback is not an
+  // inferred ancestral family. Avoid hundreds of repeated ancestor cards.
+  for(const c of a.rank){const ps=new Set([...c.recordedIds].map(mid=>a.reviewed.get(mid)).filter(pid=>remaining.has(pid)));if(ps.size<2||c.cleanBranches.size<2)continue;
+   const f=family(c.key,c.label,c.detail,ps,c);if(f.branches.size<2)continue;out.families.push(f);for(const pid of ps)remaining.delete(pid)
+  }
+  for(const pid of remaining)out.families.push(family('p:'+pid,tree.people[pid]?.name||pid,'Individual reference',new Set([pid])));
+  out.families.sort((a,b)=>Number(b.pairs.length>0)-Number(a.pairs.length>0)||b.targetBranches.size-a.targetBranches.size||b.branches.size-a.branches.size||b.people.size-a.people.size||b.pairs.length-a.pairs.length||b.bridges.size-a.bridges.size||a.label.localeCompare(b.label));
+  return out;
+ }
+ return {analyze};
+})();
+function rdPairRows(rows,limit=12){
+ return rows.slice(0,limit).map(r=>'<div class="rp-row"><div><b>'+esc(displayName(byId(r.am)))+' ↔ '+esc(displayName(byId(r.bm)))+'</b><small>'+esc(r.status==='known'?'Recorded common ancestor: '+r.ancestors.join(', '):r.status==='review'?'Only flagged/marker routes found: '+r.ancestors.join(', '):r.status==='limited'?'Path check limited':r.comparison?.length?'Comparison group: '+r.comparison.join(', '):r.otherRoute?.length?'Recorded route to another selected reference: '+r.otherRoute.join(', '):'No recorded common ancestor found')+'</small></div><div class="rm-candidate-actions">'+btn('First match','gRMCandidate',r.am)+btn('Second match','gRMCandidate',r.bm)+'</div></div>').join('')||'<p class="subtle">None currently observed.</p>';
+}
+function rdRows(kind,page=0){
+ const v=rpView,arr=v?.discovery?.[kind]||[],last=Math.max(0,Math.ceil(arr.length/10)-1);page=Math.max(0,Math.min(last,page));
+ const body=arr.slice(page*10,(page+1)*10).map(row=>{
+  if(kind==='families')return '<details class="rd-family"><summary><b>'+esc(row.label)+'</b> · '+row.people.size+' external people · '+row.pairs.length+' directly observed gap pairs · '+row.bridges.size+' unlinked bridge leads</summary><small>'+esc(row.detail)+' · '+row.branches.size+' recorded child branches · '+row.targetPeople.size+' selected reference '+(row.targetPeople.size===1?'person':'people')+'</small><p>External reference matches</p>'+row.records.map(mid=>rpRow(byId(mid))).join('')+(row.pairs.length?'<details><summary>Observed cross-family pairs</summary>'+rdPairRows(row.pairs,12)+(row.pairs.length>12?'<small>First 12 pairs; open the full gap-pair worklist for more.</small>':'')+'</details>':'<p class="subtle">Connections via unlinked leads only; no direct gap pair observed for this group.</p>')+'</details>';
+  if(['known','gap','review','alternative','baseline'].includes(kind))return rdPairRows([row],1);
+  const list=(m)=>[...m.values()].slice(0,6).map(mid=>displayName(byId(mid))).join(', ')+(m.size>6?' + '+(m.size-6)+' more':'');
+  const extra=(row.discoveryTargets.size?'<small><b>'+row.discoveryTargets.size+' selected reference '+(row.discoveryTargets.size===1?'person':'people')+'</b>: '+esc(list(row.discoveryTargets))+'</small>':'<small>No selected-family reference link currently available.</small>')+
+   (row.gaps.size?'<small><b>'+row.gaps.size+' external gap references</b>: '+esc(list(row.gaps))+' · '+row.directGapPeople+' also have directly observed gap pairs</small>':'')+
+   (row.alts.size?'<small>Comparison references: '+esc(list(row.alts))+'</small>':'')+(row.explained.size?'<small>Recorded alternative routes: '+esc(list(row.explained))+'</small>':'')+(row.review.size?'<small>Uncertain routes needing review: '+esc(list(row.review))+'</small>':'');
+  return rpRow(row.m,extra,btn(row.prior?'Continue research':'Assign targeted research',row.prior?'gRMMatch':'gRPAssign',rmArg(v.h.id,row.m.id),'primary'))
+ }).join('');
+ return (body||'<p class="subtle">None currently observed.</p>')+(arr.length>10?'<div class="rm-candidate-page">'+(page?btn('Previous','gRDPage',rmArg(kind,page-1)):'')+'<small>Showing '+(page*10+1)+'–'+Math.min(arr.length,(page+1)*10)+' of '+fmt(arr.length)+'</small>'+(page<last?btn('Next 10','gRDPage',rmArg(kind,page+1)):'')+'</div>':'');
+}
+function rdPanel(d){
+ const section=(kind,title,desc,open=false)=>'<details class="g-disclosure" '+(open?'open':'')+'><summary>'+esc(title)+' · '+fmt(d[kind].length)+'</summary><p class="subtle">'+esc(desc)+'</p><div id="rd-'+kind+'">'+rdRows(kind)+'</div></details>';
+ return '<div class="rd-panel"><h3>Discover missing ancestral connections</h3><p class="subtle">Your selected families are the reference baseline, not a new discovery. Search observed links to other reviewed tree people across this kit, including outside the current Ancestry group.</p>'+
+ (d.incomplete?'<p class="notice">A route or pair-check limit was reached. Results may be incomplete; narrow your selected families.</p>':'')+
+ '<div class="rp-metrics"><div><b>'+d.baseline.length+'</b><small>Within selected families (baseline)</small></div><div><b>'+d.known.length+'</b><small>External pairs with recorded routes</small></div><div><b>'+d.gap.length+'</b><small>External pairs with no recorded route found</small></div><div><b>'+d.leads.length+'</b><small>Unlinked discovery leads</small></div></div>'+
+ section('families','External families and people to explore','Grouped by unflagged recorded descent when multiple child branches are represented. Each external person appears in one displayed group; other possible ancestors may exist. Direct gap pairs come first; two-hop leads are listed separately.',true)+
+ section('gap','Direct unexplained pair links','Both identities are reviewed, one belongs to a selected family and the other is outside it. No usable recorded common ancestor was found. Incomplete trees may conceal ordinary relationships; this is not a newly proven connection.')+
+ section('known','Recorded genealogical explanations','A recorded unflagged common ancestor provides a possible explanation for an observed pair. It does not identify the DNA segment or prove attribution.')+
+ section('alternative','Comparison group connections','External identities meet a comparison hypothesis criterion/assignment or have an observed pair with a recorded route to another selected reference. These are alternative routes to test, not established explanations.')+
+ section('review','Uncertain recorded routes','Flagged, marker or limited path checks are excluded from discovery priority until reviewed.')+
+ section('baseline','Selected family baseline','Observed pairs between selected family members. Even when recorded parentage is missing, these are existing reference families, not new discovery leads.')+
+ '<h3>Unlinked discovery leads · '+fmt(d.leads.length)+'</h3><p class="subtle">These matches connect to selected references and other linked people for whom no recorded route to those references was found. The two observed legs need not share a chromosome segment. Investigate the external line rather than repeating known descent.</p><details class="g-disclosure"><summary>How discovery leads are prioritized</summary><p>First, external gap identities that also have directly observed gap pairs; then number of external gap identities, represented target child branches, target people and kit cM. External comparison memberships, flagged paths and any recorded common route to a connected target or directly observed target pair suppress priority for that external identity. Counts are not independent DNA evidence, probabilities or proof of shared descent. Missing observations and incomplete genealogy remain unknown.</p></details><div id="rd-leads">'+rdRows('leads')+'</div>'+
+ section('comparisonLeads','Unlinked leads with alternative or uncertain routes','These have external links, but a recorded alternative route, comparison membership or review-only route could account for the pattern. Review only if relevant.')+
+ section('otherLeads','Unlinked baseline leads without a new external connection','These currently have no usable observed connection to another reviewed family beyond the selected baseline. Their ancestry may still be unknown; lower priority for discovery.')+'</div>';
+}
+
 // Read-only, hypothesis-scoped research analysis. No inferred parentage or identity.
 const RP=(()=>{
  const anchorSignature=c=>JSON.stringify([c.label,c.detail,c.roots]);
@@ -3606,9 +3754,9 @@ function rpList(kind,page=0){
  return (body||'<p class="subtle">None in this category.</p>')+(arr.length>10?'<div class="rm-candidate-page">'+(page?btn('Previous','gRPPage',rmArg(kind,page-1)):'')+'<small>Showing '+(page*10+1)+'–'+Math.min(arr.length,(page+1)*10)+' of '+fmt(arr.length)+'</small>'+(page<last?btn('Next 10','gRPPage',rmArg(kind,page+1)):'')+'</div>':'');
 }
 function rpPanel(p,h,plan){
- const x=RP.analyze(state,p,h,plan);rpView={p:p.id,h,model:x};
- const name=k=>rpName(x,k),hasRefs=x.refPeople.size>0,clean=x.lines.some(l=>l.referencePeople.size),top=x.leads[0];
- const next=!hasRefs?'Link or confirm a relevant reference match first. You can use an existing match if its identity is known.':!x.lines.length?'Choose the recorded family or individual you want to compare. Without a selected family, shared links cannot distinguish recorded child branches.':!clean?'Review the selected family’s flagged or experimental paths, or select a better documented branch. Do not treat these paths as established.':top?(top.exclusive>=2?'Compare the highest-ranked unlinked lead with references exclusive to the selected families. Look for the ancestor or spouse line that could explain the overlap.':top.branches>=2?'Review the highest-ranked unlinked lead across child branches. Look for a route not already represented in your tree.':top.alternates.length?'Review the highest-ranked lead with links to another possibility. Test alternative ancestor and spouse lines.':'Review the highest-ranked unlinked lead only if its tree or records could distinguish the possibilities. More of the same branch may not advance the question.') :x.collection.length?'Collect missing pages from a selected reference if the data could distinguish branches. Otherwise, review documentary evidence for the question.':'Review the recorded family paths and alternative relationships. No new unlinked match with an observed reference link is currently available; do not assume no relationship exists.';
+ const x=RP.analyze(state,p,h,plan),d=RD.analyze(state,p,h,plan,x);rpView={p:p.id,h,model:x,discovery:d};
+ const name=k=>rpName(x,k),hasRefs=x.refPeople.size>0,clean=x.lines.some(l=>l.referencePeople.size),top=d.leads[0],family=d.families[0];
+ const next=!hasRefs?'Link or confirm a relevant reference match first. You can use an existing match if its identity is known.':!x.lines.length?'Choose the recorded family or individual that represents the relationship you already know.':!clean?'Review selected family’s flagged or experimental paths, or select a better documented branch.':family?.pairs.length?'Inspect the first external family or person with directly observed unexplained pair links. Look for the missing common ancestor or alternative relationship, not more descendants of the selected families.':top?'Inspect the highest-ranked discovery lead. Compare its links to the selected families and external references, then seek the missing genealogical connection.':d.review.length?'Review flagged or uncertain external routes that might explain observed links.':d.alternative.length||d.known.length?'Review possible recorded or comparison-group explanations. No new external gap lead is currently observed; investigate documentary evidence rather than repeat established family research.':x.collection.length?'Collect missing pages from selected references only if additional observations could distinguish families.':'No external discovery lead is currently observed. Review the documentary gap or select different reference families; more matches inside the baseline may not help.';
  const opts=x.options.slice().sort((a,b)=>a.label.localeCompare(b.label)||a.detail.localeCompare(b.detail)||a.key.localeCompare(b.key));
  const selected=x.lines.map(l=>'<span class="rp-chip">'+esc(l.c.label)+' '+btn('Remove','gRPRemove',l.key,'link')+'</span>').join('');
  const families=x.lines.map(l=>'<div class="rp-family"><div class="panel-head"><div><b>'+esc(l.c.label)+'</b><small>'+l.referencePeople.size+' distinct people on unflagged recorded routes · '+l.branches.size+' exclusive child branches'+(l.excludedPeople.size?' · '+l.excludedPeople.size+' review-only people':'')+(l.flaggedPeople.size?' · '+l.flaggedPeople.size+' people with flagged or marker paths':'')+'</small></div>'+btn('Show descent chart','gRPChart',l.key)+'</div>'+([...l.branches].length?[...l.branches].sort((a,b)=>name(a[0]).localeCompare(name(b[0]))).map(([k,ps])=>'<div class="rp-branch"><span>'+esc(name(k))+'</span><b>'+ps.size+' people</b></div>').join(''):'<p class="subtle">No exclusive unflagged child branch in this scope.</p>')+(l.referencePeople.size>l.placed.size?'<small>'+ (l.referencePeople.size-l.placed.size)+' people have converging or direct routes; not counted as exclusive branches.</small>':'')+rpKitPaths(p,l)+(l.cross.length?'<details><summary>Observed links between child branches · '+l.cross.length+' branch pairs</summary>'+l.cross.map(c=>'<div class="rp-branch"><span>'+esc(name(c.a)+' ↔ '+name(c.b))+'</span><b>'+c.pairs+' distinct person pairs</b></div>').join('')+'</details>':'')+'</div>').join('');
@@ -3617,16 +3765,15 @@ function rpPanel(p,h,plan){
  const clusters=[...x.clusters].filter(([id])=>id).sort((a,b)=>b[1].length-a[1].length);
  const clusterRows=clusters.map(([id,ms])=>{const refs=x.distinct(ms.map(m=>m.id)),hits=x.lines.map(l=>({l,n:[...refs].filter(pid=>l.referencePeople.has(pid)).length})).filter(r=>r.n);return '<div class="rp-branch"><span>Cluster '+id+' · '+ms.length+' matches · '+refs.size+' distinct linked people</span><span>'+esc(hits.map(y=>y.l.c.label+': '+y.n).join('; ')||'No selected unflagged family route')+'</span></div>'}).join('');
  return '<div class="rp-workspace"><h3>Research analysis</h3><div class="well"><b>Question this possibility is testing</b><p>'+esc(p.question||'Set the project research question')+'</p><label>Specific question for this possibility (optional)<input id="rpQuestion" value="'+esc(h.analysisQuestion||'')+'" placeholder="How could this family explain the project question?"></label>'+btn('Save question','gRPQuestion',h.id)+'</div>'+
- '<div class="rp-metrics"><div><b>'+x.refPeople.size+'</b><small>Known reference people</small></div><div><b>'+x.leads.length+'</b><small>Unlinked observed leads</small></div><div><b>'+x.collection.length+'</b><small>Reference records with missing pages</small></div><div><b>'+clusters.length+'</b><small>Shared-match clusters</small></div></div>'+
- '<div class="rp-next"><b>Suggested next step</b><p>'+esc(next)+'</p>'+(top&&clean?btn('Inspect '+displayName(top.m),'gRMCandidate',top.m.id,'primary'):'')+'</div>'+
+ '<div class="rp-metrics"><div><b>'+x.refPeople.size+'</b><small>Known reference people</small></div><div><b>'+x.leads.length+'</b><small>Unlinked matches (including baseline)</small></div><div><b>'+x.collection.length+'</b><small>Reference records with missing pages</small></div><div><b>'+clusters.length+'</b><small>Shared-match clusters</small></div></div>'+
+ '<div class="rp-next"><b>Suggested next step</b><p>'+esc(next)+'</p>'+(top&&clean&&!family?.pairs.length?btn('Inspect '+displayName(top.m),'gRMCandidate',top.m.id,'primary'):'')+'</div>'+
  '<h3>Known reference matches</h3><p class="subtle">Known identities meeting this possibility’s criteria or explicitly assigned here. You do not need to assign or re-prove these identities. Their recorded ancestry still may need review.</p><details class="g-disclosure"><summary>Reference matches · '+x.reference.length+' records</summary><div id="rp-reference">'+rpList('reference')+'</div></details>'+
  (x.pending.length||x.broad.length?'<details class="g-disclosure"><summary>Tree links or broad references needing review · '+(x.pending.length+x.broad.length)+'</summary><p>Automatic or unresolved identities, close-family references and side discrepancies are not used in the focused branch counts.</p>'+[...x.pending,...x.broad].slice(0,20).map(m=>rpRow(m)).join('')+((x.pending.length+x.broad.length)>20?'<small>Showing 20; use Add existing match for the rest.</small>':'')+'</details>':'')+
  '<h3>Connections between family branches</h3><p class="subtle">Select up to four recorded ancestral families or people. Starting suggestions are based on recorded branch coverage, not on which ancestor is most likely yours.</p><div class="rp-chips">'+selected+'</div><div class="inline"><select id="rpAnchor" aria-label="Choose recorded family">'+choiceOptions([['','Choose a family or person…'],...opts.filter(c=>!x.keys.includes(c.key)).map(c=>[c.key,c.label+' · '+c.detail+' · '+c.people.size+' people'])],'')+'</select>'+btn('Add family','gRPAdd',h.id)+btn('Reset suggestions','gRPReset',h.id)+'</div>'+
- (x.missing.length?'<p class="notice">A saved family is not available in the current scope. Select a family again or reset suggestions.</p>':'')+(x.a.incomplete?'<p class="notice">Ancestral Mapping reached a route safety limit. Counts may be incomplete.</p>':'')+(families||'<p class="subtle">No selected recorded family yet. Choose one when you have linked descendants.</p>')+
- (pairs?'<details class="g-disclosure" open><summary>Between selected families</summary>'+pairs+'<p class="subtle">Shared people are excluded from exclusive pair counts. Nested or overlapping families do not represent independent evidence.</p></details>':'')+
+ (x.missing.length?'<p class="notice">A saved family is not available in the current scope. Select a family again or reset suggestions.</p>':'')+(x.a.incomplete?'<p class="notice">Ancestral Mapping reached a route safety limit. Counts may be incomplete.</p>':'')+rdPanel(d)+'<details class="g-disclosure"><summary>Selected family branch details</summary>'+(families||'<p class="subtle">No selected recorded family yet. Choose one when you have linked descendants.</p>')+
+ (pairs?'<details class="g-disclosure"><summary>Between selected families</summary>'+pairs+'<p class="subtle">Shared people are excluded from exclusive pair counts. Nested or overlapping families do not represent independent evidence.</p></details>':'')+'</details>'+
  '<details class="g-disclosure"><summary>Shared-match clusters in this possibility · '+clusters.length+'</summary><p>Clusters use only criterion-matching or assigned records in scope, excluding broad/side-discrepant references. They may change with imports. '+(x.clusters.get(0)?.length||0)+' singleton matches.</p>'+clusterRows+'</details>'+
  (comparisons?'<details class="g-disclosure"><summary>Connections to other research possibilities</summary><p>These are criterion/assignment groups, not confirmed descent lines. Shared people do not count as exclusive pair links.</p>'+comparisons+'</details>':'')+
- '<h3>Potentially informative research leads · '+x.leads.length+'</h3><p class="subtle">Unlinked matches with observed shared-match connections to known reference identities. Prioritize distinct selected families, multiple child branches, then connections to other possibilities. Already assessed/deferred assignments stay in existing research.</p><details class="g-disclosure"><summary>How research leads are prioritized</summary><p>First: observed links to reference people exclusive to at least two selected families. Next: links across multiple exclusive child branches of a selected family (known immediate relatives grouped). Next: links to additional reviewed identities in another possibility. Then branch, close-family and distinct-person counts, kit cM and ID. These are research leads, not independent DNA evidence or relationship probabilities; shared matches may connect through spouses or other lines. Unobserved pairs remain unknown.</p></details><div id="rp-leads">'+rpList('leads')+'</div>'+
  '<details class="g-disclosure"><summary>Data collection opportunities · '+x.collection.length+'</summary><p>Reviewed reference matches with missing numbered pages. Less represented selected child branches come first; use only where new observations could help resolve the question.</p><div id="rp-collection">'+rpList('collection')+'</div></details>'+
  '<details class="g-disclosure"><summary>Criteria-only leads · '+x.criteriaOnly.length+'</summary><p>Text/group clues without an imported link to a known reference. Lower priority; not evidence of no relationship.</p><div id="rp-criteriaOnly">'+rpList('criteriaOnly')+'</div></details></div>';
 }
@@ -3700,6 +3847,7 @@ function rmAction(a,id){
   }
   save();rmRender();return
  }
+ else if(a==='gRDPage'){const [kind,page]=JSON.parse(id);if(!h||rpView?.p!==p.id||rpView.h.id!==h.id||!['families','known','gap','review','alternative','baseline','leads','comparisonLeads','otherLeads'].includes(kind))return;$('rd-'+kind).innerHTML=rdRows(kind,page);return}
  else if(a==='gRPPage'){const [kind,page]=JSON.parse(id);if(!h||rpView?.p!==p.id||rpView.h.id!==h.id||!['reference','leads','collection','criteriaOnly'].includes(kind))return;$('rp-'+kind).innerHTML=rpList(kind,page);return}
  else if(a==='gRPCollect'){const mm=byId(id);if(!mm||mm.kitId!==p.kitId)return;gReturn=p.id;selected=mm.id;dnaBack=null;setTab('import');return}
  else if(a==='gRPChart'){if(!h||rpView?.p!==p.id||rpView.h.id!==h.id||!rpView.model.keys.includes(id))return;

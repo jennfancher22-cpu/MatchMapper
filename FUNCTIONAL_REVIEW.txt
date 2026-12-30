@@ -1,3 +1,18 @@
+MATCHMAPPER v2.16.0 — December 30, 2026
+- Discovery analysis distinguishes selected-family baseline, external direct
+  pair evidence, recorded routes, flagged routes and comparison/alternate
+  routes. Unlinked leads require links beyond the selected family baseline.
+- External references are grouped by recorded branch candidates without
+  inferring new parents or counting duplicate identity records twice.
+  Direct observations are distinguished from two-hop leads.
+- Existing project research, backup/import features, ancestry mapping and
+  saved assignments retained. In-app guide refreshed.
+- 15 targeted suites passed: test-v216, test-v215, test-roadmap, test-v2133,
+  test-v2132, test-v213, test-v211, test-ui, test-v28, test-v29, test-v24,
+  test-v25, test-v26, test-v27, test-v212.
+- No live browser or live user data verification. Verify in deployed Chrome.
+
+Previous checkpoint
 MATCHMAPPER v2.15.0 — December 30, 2026
 - Replaced the match-first suggestion workflow with question-driven read-only
   analysis: reference people, selected family branches, scoped charts,
