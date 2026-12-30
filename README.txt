@@ -1,15 +1,23 @@
-MATCHMAPPER v2.13.1 — DNA match detail layout and note history
+MATCHMAPPER v2.13.2 — Compact match detail summary
 
-UPGRADE FROM v2.13.0 (or v2.12.0)
+UPGRADE FROM v2.13.1
 1. Finish the current paste or save resolved rows to retain the issue.
 2. Download a fresh full JSON backup and DNA-data CSV archive. Store privately.
 3. Extract this ZIP. In the MATCHMAPPER repository, replace ONLY index.html
    at the existing GitHub Pages branch and directory. Do not upload the ZIP,
    backup, GEDCOM, CSV, or the documentation files. Wait for deployment.
-4. Refresh the SAME MatchMapper URL. Confirm v2.13.1, active kit, counts,
+4. Refresh the SAME MatchMapper URL. Confirm v2.13.2, active kit, counts,
    GEDCOM, recent imports, and your research projects. Do not clear browser data.
 
-NEW IN v2.13.1
+NEW IN v2.13.2
+- Shorter Shared DNA, Segments and Predicted relationship cards.
+- Compact GEDCOM name/date and Change link/Unlink buttons on the same row
+  when space permits; controls wrap on smaller screens.
+- Matching gray background and border for the Ancestry details panel.
+- All existing information and linking/review functionality retained.
+No data engine, database schema, or backup format changes.
+
+PREVIOUS v2.13.1
 Copied Ancestry notes are above personal Research notes. Closest recorded
 common ancestors (when available) follows the notes, directly above Research
 clues. Both sections start collapsed. Expand either when needed.
@@ -72,3 +80,6 @@ or isolated copy on a different origin; never restore over your live workspace.
 
 For v2.13.1, five targeted automated suites passed, including the new
 layout and note-history regression. Live-browser verification remains open.
+
+For v2.13.2, five targeted automated suites passed. Visual verification
+in a live browser remains outstanding.
