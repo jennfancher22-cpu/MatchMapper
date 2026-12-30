@@ -1,3 +1,39 @@
+MATCHMAPPER v2.16.1 — Project family-side filtering
+
+UPGRADE FROM v2.16.0
+1. Finish pending imports and download a fresh full JSON backup and DNA-data CSV
+   archive. Keep them private.
+2. Extract ZIP. Replace ONLY index.html in the existing MatchMapper repository
+   and Pages branch/folder. Do not upload to GraveHopper.
+3. Refresh the same URL after deployment. Verify v2.16.1, active kit, match
+   counts, GEDCOM and research projects. Do not clear browser storage.
+4. Open Research Projects > Investigate each possibility. Under Research side,
+   choose the intended Project default (Paternal or Maternal), leave the
+   possibility set to Use project default unless it needs a different side,
+   then Apply side filters. Check the effective side and discovery results.
+
+NEW IN v2.16.1
+- One project-side filter for paternal and maternal projects: references,
+  candidate families, shared-match clusters, external discovery pairs,
+  unlinked leads, and collection recommendations.
+- Uses imported Ancestry side and recorded biological GEDCOM paths relative
+  to the active kit's home person, independently tracing each parent.
+- Opposite-side people excluded. Both-side or conflicting records are kept
+  separately for review rather than counted in side-specific rankings.
+  Duplicate reviewed identities with inconsistent labels also require review.
+- Unknown-side matches remain eligible as clues, explicitly labeled.
+  Uncertain recorded paths may warrant side caution, never ancestry proof.
+- The project default and possibility override are saved. All sides is valid
+  for unscoped projects; no automatic assumption from titles or group names.
+  Existing assignments and saved family selections are preserved.
+- Guide updated. No changes to database schema, import or backup format.
+
+TESTING
+16 targeted automated suites passed, including mirrored paternal/maternal
+fixtures. No live browser or user's actual DNA data verified.
+
+Previous release notes follow.
+
 MATCHMAPPER v2.16.0 — Missing ancestral connections
 
 UPGRADE FROM v2.15.0
