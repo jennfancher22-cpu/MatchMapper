@@ -1,15 +1,22 @@
-MATCHMAPPER v2.13.2 — Compact match detail summary
+MATCHMAPPER v2.13.3 — Research possibility priority order
 
-UPGRADE FROM v2.13.1
+UPGRADE FROM v2.13.2
 1. Finish the current paste or save resolved rows to retain the issue.
 2. Download a fresh full JSON backup and DNA-data CSV archive. Store privately.
 3. Extract this ZIP. In the MATCHMAPPER repository, replace ONLY index.html
    at the existing GitHub Pages branch and directory. Do not upload the ZIP,
    backup, GEDCOM, CSV, or the documentation files. Wait for deployment.
-4. Refresh the SAME MatchMapper URL. Confirm v2.13.2, active kit, counts,
+4. Refresh the SAME MatchMapper URL. Confirm v2.13.3, active kit, counts,
    GEDCOM, recent imports, and your research projects. Do not clear browser data.
 
-NEW IN v2.13.2
+NEW IN v2.13.3
+- Investigate each possibility lists high, normal, low, then comparison groups.
+- Equal priorities retain original order; changing priority updates the list.
+- Research notes, evidence, assignments, active selection and stored order retained.
+- In-app guide and priority help updated.
+No data engine, database schema, or backup format changes.
+
+PREVIOUS v2.13.2
 - Shorter Shared DNA, Segments and Predicted relationship cards.
 - Compact GEDCOM name/date and Change link/Unlink buttons on the same row
   when space permits; controls wrap on smaller screens.

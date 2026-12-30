@@ -1,3 +1,10 @@
+MATCHMAPPER v2.13.3 — December 30, 2026
+- Research possibility cards sorted by priority with comparison groups last.
+- Stable ordering within each priority; no stored record reordering.
+- Five targeted automated suites passed: test-v2133, test-roadmap, test-v211,
+  test-v2132, test-v213. No live browser verification.
+
+Previous checkpoint
 MATCHMAPPER v2.13.2 — December 30, 2026
 - Compact metric cards and paired, matching GEDCOM/Ancestry panels.
 - Smaller link buttons beside the name/dates; wrapping and narrow-screen layout.
