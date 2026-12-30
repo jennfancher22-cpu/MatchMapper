@@ -1,3 +1,50 @@
+MATCHMAPPER v2.17.1 — Opportunity research workspace and descent charts
+
+UPGRADE FROM v2.17.0
+1. Finish pending imports and download fresh full JSON and DNA-data CSV
+   backups. Keep them private.
+2. Extract ZIP and replace ONLY index.html in the existing MatchMapper
+   repository and Pages branch/folder. Do not upload to GraveHopper.
+3. Refresh the same URL after deployment. Verify v2.17.1, active kit,
+   match counts, GEDCOM and research projects. Do not clear browser storage.
+4. Open the existing research possibility and review the opportunity.
+
+NEW IN v2.17.1
+- Each opportunity has editable Research notes and separate Opportunity
+  findings. Save manually or on leaving the field. The Record opportunity
+  findings action focuses its own local field, not the combined assessment.
+- Saved opportunity work is listed within the possibility. It remains
+  available even when a lead disappears from current discovery results.
+  Research notes and findings are included in full JSON backups and the
+  project report; they are not raw DNA-data CSV records. Combined assessment
+  remains separate and shows a collapsed summary of saved opportunity findings.
+- Match page research notes are editable in place with save-on-blur and an
+  explicit Save research notes button. Copied Ancestry notes are unchanged.
+- Open DNA match buttons within the opportunity open the relevant match.
+  Open in Ancestry appears when a valid saved Ancestry URL exists.
+- Persist the selected opportunity with the research possibility; Return to
+  project restores the open opportunity and scrolls to it. Explicit Close
+  clears the open selection, not the saved research. If the current lead
+  changes, saved work is still accessible; it is not automatically attached
+  to a different recorded identity or label.
+- Under How the reference people relate to one another, display connected
+  descendancy charts using the existing DAG layout: repeated GEDCOM people
+  appear once, shared ancestors and converging paths are visible, and link
+  status is preserved. The individual relationship details and warnings
+  remain available in a collapsed section. Charts show returned recorded
+  common-ancestor paths, not proof of DNA attribution.
+- Generic for all projects and sides. Additive project fields; existing
+  match data and research remain. No database schema or backup format change.
+- User guide updated.
+
+TESTING
+18 targeted automated suites passed (including simulated storage reload,
+return, notes isolation, archived work, and chart convergence/flagged paths).
+Real Chromium is unavailable in this environment; live layout and user's
+actual database have not been verified.
+
+Previous release notes follow.
+
 MATCHMAPPER v2.17.0 — Guided research opportunities
 
 UPGRADE FROM v2.16.1

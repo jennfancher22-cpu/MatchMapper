@@ -1,3 +1,18 @@
+MATCHMAPPER v2.17.1 — December 30, 2026
+- Opportunity-specific notes/findings, saved work archive, persistent
+  opportunity selection and project return focus. Match-level notes editable
+  directly and guarded by the rendered match identity. No assignment needed.
+- Connected reference comparison charts with per-edge status and exact
+  GEDCOM-ID merging; textual relationships and warnings retained.
+- Project report includes opportunity work. Full JSON backups preserve
+  additive fields. Raw DNA CSV format unchanged.
+- 18 targeted suites passed: test-v2171, test-v217, test-v2161, test-v216,
+  test-v215, test-roadmap, test-v2133, test-v2132, test-v213, test-v211,
+  test-ui, test-v28, test-v29, test-v24, test-v25, test-v26, test-v27, test-v212.
+- Chromium executable unavailable; live browser and actual user data not
+  verified. Verify live layout and return behavior in deployed Chrome.
+
+Previous checkpoint
 MATCHMAPPER v2.17.0 — December 30, 2026
 - Generic research opportunity interpretation with question context, direct
   pair/bridge distinction, exact observed measurements, existing notes,
