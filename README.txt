@@ -1,3 +1,47 @@
+MATCHMAPPER v2.17.0 — Guided research opportunities
+
+UPGRADE FROM v2.16.1
+1. Finish pending imports and download fresh full JSON and DNA-data CSV backups.
+   Keep them private.
+2. Extract ZIP. Replace ONLY index.html in the existing MatchMapper GitHub
+   repository and Pages branch/folder (not GraveHopper).
+3. Refresh the same URL after deployment. Verify v2.17.0, the active kit,
+   match counts, GEDCOM and research projects. Do not clear browser storage.
+4. Open your research project and possibility. Under Discover missing
+   ancestral connections, Start here recommends the next opportunity.
+   Click Review research opportunity. The effective research side remains
+   the saved project or possibility setting.
+
+NEW IN v2.17.0
+- Contextual, question-driven guidance explaining what was found, why it
+  matters, what is already known, what to investigate next and when to stop.
+  Uses the actual project/possibility question, not a specific family name.
+- Review any external family/person or unidentified discovery lead. Show
+  the actual imported pair measurements, separate kit vs pair cM, selected
+  reference descent paths, closest recorded relationships to the active kit,
+  relationships between selected reference people, and identity/page coverage.
+- Show both measured legs of bridge matches, existing copied/personal notes,
+  tree availability, and recorded alternative/comparison/uncertain routes.
+  Unknown measurements remain unknown. Direct pairs and indirect bridges
+  remain separate; no inferred parentage or triangulation.
+- Focus the existing possibility assessment for recording findings, or open
+  match details and assign targeted research only as appropriate. Reviewing
+  an opportunity does not assign matches, modify tree links, or change data.
+- Open opportunity is retained when returning to the possibility in the same
+  app session, if still present in the recalculated analysis. Reload starts
+  with the current recommendation; saved projects and findings remain intact.
+- Evidence detail is bounded for responsiveness, with stated display limits;
+  the original worklists and match details remain available.
+- Both paternal and maternal projects use the same guidance and scope.
+  In-app guide updated. No database schema or backup format changes.
+
+TESTING
+17 targeted automated suites passed. The packaged Chromium test could not
+launch because the browser binary is missing. The real browser layout and
+user's live DNA database have not been verified.
+
+Previous release notes follow.
+
 MATCHMAPPER v2.16.1 — Project family-side filtering
 
 UPGRADE FROM v2.16.0
