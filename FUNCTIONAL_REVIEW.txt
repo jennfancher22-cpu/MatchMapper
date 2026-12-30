@@ -1,3 +1,19 @@
+MATCHMAPPER v2.15.0 — December 30, 2026
+- Replaced the match-first suggestion workflow with question-driven read-only
+  analysis: reference people, selected family branches, scoped charts,
+  observed cross-branch comparisons, clusters, ranked unlinked leads and
+  collection opportunities. Existing assignments remain intact.
+- Explicitly distinguish recorded paths, flagged/marker paths, distinct
+  people, convergent routes and overlapping families. No invented ancestry.
+- Added compact identity/coverage rows, optional per-possibility question and
+  saved family selection; updated user guide.
+- 14 suites passed: test-v215, test-roadmap, test-v2133, test-v2132,
+  test-v213, test-v211, test-ui, test-v28, test-v29, test-v24, test-v25,
+  test-v26, test-v27, test-v212. Older ranking UI assertions superseded.
+- Chromium binary was unavailable; browser test did not execute.
+  No live user data accessed. Verify the upgrade and new layout in Chrome.
+
+Previous checkpoint
 MATCHMAPPER v2.14.0 — December 30, 2026
 - Hypothesis-specific recommendation ranking with capped reviewed identity
   and other observed reference match counts, specific criteria and coverage.

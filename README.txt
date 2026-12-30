@@ -1,3 +1,45 @@
+MATCHMAPPER v2.15.0 — Question-driven research analysis
+
+UPGRADE FROM v2.14.0
+1. Finish an outstanding paste or save resolved rows to retain the issue.
+2. Make a fresh full JSON backup and DNA-data CSV archive. Keep them private.
+3. Extract this ZIP. Replace ONLY index.html in the MatchMapper repository
+   at the existing GitHub Pages branch and folder. Do not upload private data.
+4. Refresh the SAME MatchMapper URL after deployment. Confirm v2.15.0, active
+   kit, match counts, GEDCOM, recent imports and research projects.
+   Do not clear browser storage.
+
+NEW IN v2.15.0
+- Research Projects > Investigate each possibility now starts from the
+  research question instead of requiring work on already-linked matches.
+- Known reference matches are separate from unlinked research leads; the
+  compact row shows the match, cM, GEDCOM name, link status and coverage.
+- Select up to four recorded families/individuals to examine their child
+  branches, closest recorded routes to the kit, shared-match pairs and
+  overlaps. Show descent chart opens the same scoped records in Ancestral
+  Mapping. Exit project scope restores ordinary mapping settings.
+- Clusters and comparisons with other possibilities expose shared-match
+  connections without declaring a common ancestor. Overlapping people do
+  not count as exclusive pairs. Flagged/marker routes are review-only.
+- Prioritize unlinked matches spanning distinct selected families, multiple
+  child branches, or other possibilities. Distinct identities and immediate
+  family grouping reduce double counting. Criteria-only leads are separate.
+- Missing or changed reference pages have their own collection list.
+- Existing assignments, research decisions, notes and assessments remain.
+  Assign targeted research only if the match has a question to answer.
+- Updated in-app guide. Optional question and selected family anchors save
+  within the existing hypothesis record. No database schema or backup format
+  change. Automatic anchor suggestions are heuristics, not inferred parents.
+  Counts depend on recorded descent and observed shared matches, not
+  chromosome triangulation. Unobserved pairs are unknown.
+
+TESTING
+14 automated suites passed including a new synthetic project-analysis test,
+  previous roadmap, import/backup and mapping suites. The v2.14 ranking UI
+  was intentionally superseded. Chromium could not launch in this workspace;
+  real browser layout and the user's live data have not been verified.
+
+PREVIOUS RELEASE
 MATCHMAPPER v2.14.0 — Ranked research match worklists
 
 UPGRADE FROM v2.13.3

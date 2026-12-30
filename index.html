@@ -315,8 +315,10 @@
 #matchDetail .match-other-kits{margin:8px 0 3px}
 @media(max-width:700px){#matchDetail .match-connections{grid-template-columns:1fr}}
 @media(max-width:550px){#matchDetail .match-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#matchDetail .match-metrics>div:last-child{grid-column:1/-1}}
+
+.rp-workspace{display:grid;gap:8px}.rp-workspace h3{margin:15px 0 2px}.rp-workspace p{margin:4px 0 8px}.rp-workspace .g-disclosure{margin:3px 0}.rp-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0}.rp-metrics>div{background:#eff5fa;border:1px solid #dce6ef;border-radius:7px;padding:10px}.rp-metrics b{display:block;font-size:1.3rem;color:#284f75}.rp-metrics small,.rp-workspace small{display:block;color:#526579;font-weight:400}.rp-next{background:#edf5ed;border:1px solid #cddfce;border-radius:8px;padding:12px}.rp-chips{display:flex;gap:6px;flex-wrap:wrap}.rp-chip{background:#edf3f8;border:1px solid #dce6ef;border-radius:6px;padding:4px 8px}.rp-family{border:1px solid #dce6ef;border-radius:8px;padding:10px;background:#f7f9fb}.rp-branch{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #dce6ef;padding:7px 0;flex-wrap:wrap}.rp-branch>span:last-child{color:#526579;font-size:.88rem}.rp-row{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #dce4ec;padding:8px 0}.rp-row>div:first-child{min-width:0;flex:1;overflow-wrap:anywhere}.rm-candidate-meta{align-items:center;gap:5px}.rm-candidate-meta .rm-ged-name{color:#526579;font-size:.9rem}.rm-candidate-meta .tag{margin:0}.rp-workspace select{max-width:100%;min-width:0;flex:1}@media(max-width:700px){.rp-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.rp-row{flex-direction:column;align-items:flex-start}.rp-workspace .panel-head{flex-wrap:wrap}}
 </style></head><body>
-<header><div class="brand"><span class="brandmark" aria-hidden="true">⌘</span><div><h1>MatchMapper <span>v2.14.0</span></h1><p>DNA matches · Family connections · Research</p></div></div><div class="header-actions"><span class="private">🔒 Local data only</span><button class="light" data-act="gHelpOpen">User guide</button><button id="importGed" class="light">Import / Update GEDCOM</button><button id="dataBtn" class="light">Data &amp; backup</button></div></header>
+<header><div class="brand"><span class="brandmark" aria-hidden="true">⌘</span><div><h1>MatchMapper <span>v2.15.0</span></h1><p>DNA matches · Family connections · Research</p></div></div><div class="header-actions"><span class="private">🔒 Local data only</span><button class="light" data-act="gHelpOpen">User guide</button><button id="importGed" class="light">Import / Update GEDCOM</button><button id="dataBtn" class="light">Data &amp; backup</button></div></header>
 <main>
  <div class="kitbar"><div><label for="kit" title="DNA amounts, sides and shared connections refer to this test kit.">Active DNA test kit</label><select id="kit"></select><button id="addKit" class="outline">+ Test kit</button></div><div class="kit-home"><span id="homeInfo">No home person selected</span><button id="homeBtn" class="outline">Choose home person</button></div></div>
  <div id="notice" class="notice" hidden></div>
@@ -380,7 +382,7 @@
 <dialog id="dataDialog"><div class="dialog-head"><h2>Data &amp; backup</h2><button id="dataClose" data-close="dataDialog" class="x">×</button></div><p id="treeStatus"></p><div class="inline"><button type="button" class="outline" data-act="gHelpOpen" data-id="backup">Backup &amp; restore guide</button></div><div class="inline"><button id="backup" class="primary">Download full backup</button><button id="checkBackup" class="outline">Check backup file</button><button id="restore" class="outline">Restore backup</button></div><p id="restoreStatus" role="status" aria-live="polite"></p><p class="subtle">Backups contain private DNA match and GEDCOM information in readable JSON. Keep them private. Never upload backups to GitHub.</p><hr><h3>DNA data CSV backup</h3><p>Portable DNA records for all test kits, including shared match pairs, observations, saved import pages, group definitions, notes and identity review decisions. Does not include the GEDCOM or research projects.</p><div class="inline"><button id="exportDnaCsv" class="primary">Download DNA data CSV</button><button id="importDnaCsv" class="outline">Import DNA data CSV</button></div><p class="subtle">Restore this exact MatchMapper CSV into an empty workspace or add nonconflicting records. Identical records are skipped; conflicts stop the entire import. Keep the original file unchanged for restoration (spreadsheet programs may truncate long fields). The JSON full backup is still recommended for projects, settings and complete recovery. Keep both files private.</p><p id="dnaCsvStatus" role="status" aria-live="polite"></p><hr><div class="panel-head"><h3>Ancestry group definitions</h3><button id="groupImport" class="outline">Import group definitions</button></div><div id="groupList"></div><form id="groupForm" class="inline"><input id="groupCode" aria-label="Group indicator" placeholder="Code" required maxlength="12"><input id="groupName" aria-label="Group name" placeholder="Group name" required><button class="outline">Add group</button></form><p class="subtle">Copied symbols are preserved. Ambiguous codes and hidden +N groups require manual review; the app does not assume a group identity.</p><hr><h3>Research interpretation settings</h3><label>Uncertainty markers (comma separated)<input id="r5Markers" placeholder="🤔"></label><p class="subtle">A marker indicates a person needs review; it does not identify a specific uncertain parent-child link. Explicit relationship reviews and existing flags apply individually.</p><label>Approved note label aliases<textarea id="r5Aliases" rows="4" placeholder="Preferred label | alternate label | another alternate"></textarea></label><p class="subtle">One group per line, separated by |. Only exact normalized labels are combined; no GEDCOM identity changes. Review before saving.</p><button data-act="r5Settings" class="primary">Save research settings</button><hr><h3>Test kits</h3><div id="kitList"></div><button id="exportCsv" class="outline">Export current-kit CSV report</button></dialog>
 <input type="file" id="dnaCsvFile" accept=".csv,text/csv" hidden><input type="file" id="gedFile" accept=".ged,.gedcom" hidden><input type="file" id="backupFile" accept=".json" hidden><input type="file" id="groupFile" accept=".json" hidden>
 <div id="toast" role="status" aria-live="polite"></div>
-<footer>MatchMapper v2.14.0 · Private research companion · Review relationships before treating them as evidence.</footer>
+<footer>MatchMapper v2.15.0 · Private research companion · Review relationships before treating them as evidence.</footer>
 <dialog id="leadJournalDialog" class="identity-dialog"><div class="panel-head"><h2>Saved family-line reviews</h2><button type="button" data-close="leadJournalDialog">Close</button></div><p>Reviews remain here even when the match is linked or the original suggestion is no longer displayed. A review does not establish a relationship.</p><div class="inline"><label>Search reviews<input id="leadJournalSearch" type="search" placeholder="Match, family line or notes"></label><label>Status<select id="leadJournalStatus"><option value="">All statuses</option><option>To review</option><option>Follow up</option><option>Deferred</option><option>Reviewed</option></select></label></div><div id="leadJournalRows"></div></dialog>
 <dialog id="leadEditDialog"><form id="leadEditForm"><h2 id="leadEditTitle"></h2><p id="leadEditLine"></p><label>Research status<select id="leadStatus"></select></label><label>Research notes<textarea id="leadNotes" rows="6" placeholder="Evidence, alternative paths, and next steps"></textarea></label><p class="warntext" id="leadEditError"></p><div class="inline"><button type="button" id="leadEditCancel">Cancel</button><button type="submit" class="primary" id="leadSave">Save review</button></div></form></dialog>
 <script>const MM=(()=>{
@@ -1239,7 +1241,7 @@ function persistSnapshot(snapshot,verify=false){
 }
 function save(){const snapshot=structuredClone(state);return persistSnapshot(snapshot).catch(e=>{toast('Local save failed. Download a backup now. '+e.message);return false})}
 function defaultKit(){if(!state.kits.length){let k={id:MM.uid(),name:'My DNA test',company:'AncestryDNA',homeRef:null,external:''};state.kits.push(k);state.activeKit=k.id}if(!kit())state.activeKit=state.kits[0].id;}
-function setTab(name){if(tab==='projects'&&name!=='projects'&&name!=='overview'&&project){gReturn=project;if(['investigator','comparison','network','ancestral','descent'].includes(name)){r6ProjectId=project;r5CompareProject=project}}if(name==='overview'){gReturn=null;dnaBack=null}if(!['dna','matches','import'].includes(name))dnaBack=null;tab=name;document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!==name);render()}
+function setTab(name){if(tab==='ancestral'&&name!=='ancestral'&&am25.projectScope&&rpAmPrevious){am25=rpAmPrevious;rpAmPrevious=null;}if(tab==='projects'&&name!=='projects'&&name!=='overview'&&project){gReturn=project;if(['investigator','comparison','network','ancestral','descent'].includes(name)){r6ProjectId=project;r5CompareProject=project}}if(name==='overview'){gReturn=null;dnaBack=null}if(!['dna','matches','import'].includes(name))dnaBack=null;tab=name;document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!==name);render()}
 
 function choiceOptions(ls,val){return ls.map(([v,t])=>'<option value="'+esc(v)+'" '+(v===val?'selected':'')+'>'+esc(t)+'</option>').join('')}
 function groupNames(m){let out=[];for(let code of m.codes||[]){let g=state.groups.filter(x=>x.code===code);if(g.length===1)out.push({id:g[0].id,label:g[0].name});else if(g.length>1){const assigned=g.filter(x=>(m.groupIds||[]).includes(x.id));if(assigned.length===1)out.push({id:assigned[0].id,label:assigned[0].name});else out.push({id:'',label:code+' · ambiguous'});}else out.push({id:'',label:'Group '+code})}for(let id of m.groupIds||[]){let g=state.groups.find(x=>x.id===id);if(g&&!out.some(x=>x.id===id))out.push({id,label:g.name})}return out}
@@ -2226,6 +2228,7 @@ function amTag(c){return tag(c.kind==='couple'?'GEDCOM couple':c.kind==='person'
 function am25Scope(){
  const options=groupChoices();if(!options.some(([g])=>g===am25.group))am25.group='';
  $('amGroup').innerHTML=choiceOptions(options,am25.group);$('amGroup').value=am25.group;$('amSide').value=am25.side;$('amBoth').checked=am25.both;$('amBoth').disabled=!['Maternal side','Paternal side'].includes(am25.side);$('amProposed').checked=am25.proposed;
+ const scope=am25.projectScope?.kitId===state.activeKit?am25.projectScope:null;for(const id of ['amGroup','amSide','amProposed'])$(id).disabled=!!scope;if(scope){$('amBoth').disabled=true;const ids=new Set(scope.ids);return matches().filter(m=>ids.has(m.id))}
  return matches().filter(m=>inGroup(m,am25.group)&&MM.sideMatches(m,am25.side,am25.both));
 }
 function am25Render(){
@@ -2239,7 +2242,7 @@ function am25Render(){
  if(am25.familyKey&&!am25.analysis.candidates.has(am25.familyKey)){am25.familyKey='';am25.branchKey='';am25.mode='overview'}
  const a=am25.analysis,proposed=new Set([...a.candidates.values()].flatMap(c=>[...c.proposedIds]));
  const mapped=new Set([...a.candidates.values()].flatMap(c=>[...c.ids]));
- $('amStats').innerHTML='<div class="inline">'+btn('Saved family-line reviews · '+leadReviews().length,'amLeadJournal')+'</div><div class="am-metrics"><div><b>'+ms.length+'</b><small>Matches in scope</small></div><div><b>'+a.reviewed.size+'</b><small>Reviewed tree-linked matches</small></div><div><b>'+proposed.size+'</b><small>Matches with proposed paths</small></div><div><b>'+ (ms.length-mapped.size)+'</b><small>Without a mappable descent path</small></div></div>'+
+ $('amStats').innerHTML=(am25.projectScope?'<div class="notice"><b>Project scope: </b>'+esc(am25.projectScope.label)+' '+btn('Exit project scope','amProjectExit')+'</div>':'')+'<div class="inline">'+btn('Saved family-line reviews · '+leadReviews().length,'amLeadJournal')+'</div><div class="am-metrics"><div><b>'+ms.length+'</b><small>Matches in scope</small></div><div><b>'+a.reviewed.size+'</b><small>Reviewed tree-linked matches</small></div><div><b>'+proposed.size+'</b><small>Matches with proposed paths</small></div><div><b>'+ (ms.length-mapped.size)+'</b><small>Without a mappable descent path</small></div></div>'+
  (a.incomplete?'<p class="notice">Ancestry search reached a safety limit. Narrow the group or side to see more complete results.</p>':'')+
  (!state.tree?'<p class="notice">Import a GEDCOM to generate recorded family relationships. Existing proposed paths can still be mapped as clues.</p>':'')+
  (a.tentative.size?'<p class="subtle">'+a.tentative.size+' automatic tree link(s) await confirmation and are not used as recorded ancestry.</p>':'')+
@@ -2352,6 +2355,7 @@ function am25Summary(){
  '<h3>Suggested matches to investigate</h3><p class="subtle">These matches have observed connections to reviewed tree people on different unflagged child branches or to multiple selected families. Close kin, overlapping family lines and other connections still require review.</p>'+leads+(g.leads.length>15?'<small>Showing first 15 of '+g.leads.length+' leads.</small>':'')+'</article>';
 }
 function am25Action(a,id){
+ if(a==='amProjectExit'&&rpAmPrevious){am25=rpAmPrevious;rpAmPrevious=null;am25Render();return}
  if(leadAction(a,id))return;
  if(a==='amLeadToggle'){am25.leadOpen=am25.leadOpen===id?'':id;am25.leadLimit=15;am25.leadFilter='';am25Candidates();return}
  if(a==='amLeadMore'){am25.leadLimit+=15;am25Candidates();return}
@@ -2858,7 +2862,7 @@ document.querySelectorAll('[data-close]').forEach(x=>x.onclick=()=>{if(x.dataset
 $('tabs').onclick=e=>{let b=e.target.closest('[data-tab]');if(b&&rmCanLeave())setTab(b.dataset.tab)};
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.network-node')){e.preventDefault();selectMatch(e.target.dataset.id)}});
 document.addEventListener('click',e=>{let b=e.target.closest('[data-act]');if(!b)return;let id=b.dataset.id,a=b.dataset.act,m=byId(id),s=byId(selected),p=state.projects.find(p=>p.id===project);
- if(a.startsWith('gRM')){if(!['gRMReason','gRMAssessment','gRMHypResult','gRMSaveNode','gRMPre'].includes(a)&&!rmCanLeave())return;rmAction(a,id);return} if(/^g[A-Z]/.test(a)){gAction(a,id);return}
+ if(a.startsWith('gRM')||a.startsWith('gRP')){if(!['gRMReason','gRMAssessment','gRMHypResult','gRMSaveNode','gRMPre','gRPQuestion'].includes(a)&&!rmCanLeave())return;rmAction(a,id);return} if(/^g[A-Z]/.test(a)){gAction(a,id);return}
  if(a.startsWith('r6')){r6Action(a,id);return}
  if(a.startsWith('r5')){r5Action(a,id);return}
  if(a.startsWith('ri')){riAction(a,id);return}
@@ -3246,11 +3250,11 @@ const MM_GUIDE=[
  {id:'project',section:'Research & interpretation',title:'Create a brick-wall research project',summary:'Organize competing explanations and evaluate matches against each one.',keywords:'William Poland brick wall possibilities hypothesis roadmap research project relevance six steps preliminary defer findings',steps:[
  'Open Research Projects → New project. Enter a name and a specific research question.',
  'Add research possibilities (hypotheses) and optional comparison groups. Set useful names, surnames, group criteria, side or an anchor under advanced tools; these are filters and clues, not automatic answers.',
- 'Expand a possibility. Review previously worked matches and the ranked suggested leads (ten at a time). Review the tree-link status, shared-match page coverage and why the match appears. Open Details without assigning, or assign a useful match to open its roadmap.',
- 'Work through Relevance, Collect shared matches, Compare DNA matches, Record a proposed descent path, Investigate descent, and Evaluate this match for this possibility. You may choose targeted work or defer rather than complete every step.',
+ 'Expand a possibility. Read the research question and suggested next step. Known reference matches are already linked; do not assign them merely to repeat completed work. Choose the families you want to compare, inspect recorded routes to your kit and shared links between child branches, and open the focused descent chart.',
+ 'Review the ranked unlinked leads, ten at a time. Open Details without assigning; assign targeted research only when the match could distinguish relationships. Use data collection opportunities for missing reference pages, and criteria-only leads for lower-priority work. Existing assigned roadmaps and assessments remain available.',
  'Save the match-specific assessment. Compare findings from the possibility’s assigned matches and save a hypothesis assessment.',
  'Record the project conclusion, including evidence that contradicts a possibility and questions still unresolved. Use the research journal and collection queue to record next steps.']
- ,facts:[['Prior work and suggestions','Previous work qualifies via project association, other possibility assignment, project queue or finding, or relevant saved descent/worksheet/review. These matches appear only in the prior-work list, not again in suggestions. The ranking uses clues for this possibility, observed links to criterion-matching or assigned references, reviewed identity, and page coverage. Use How research leads are prioritized for the exact scoring rules. Prior work is not necessarily completed research.'],['Shared vs separate work','Shared-match imports and descent reviews belong to the match; assessments of relevance and what it supports belong to each possibility. A single match can be assigned to more than one.'],['Return to project','The research context can return you to the project and current roadmap task from another tool. Save edited fields before navigating.'],['Priority','Investigation sections appear high, normal, low, then comparison groups. Equal priorities keep their original order. Priority also affects collection recommendation order; it is not a probability the hypothesis is correct.']],links:['inspect','compare','descent','flags','evidence'],go:'projects'},
+ ,facts:[['Reference matches and leads','Reviewed identities provide reference points; they are not new assignments. Selected families use unflagged recorded GEDCOM routes for branch counts. Overlapping people and converging routes do not count as exclusive branches. Unlinked leads are prioritized by observed links across selected families, child branches and other possibilities. Expand How research leads are prioritized for the ranking definition. In tree means linked to a resolved GEDCOM person, not proof of ancestry. Not linked to tree does not prove the person is absent from your GEDCOM.'],['Shared vs separate work','Shared-match imports and descent reviews belong to the match; assessments of relevance and what it supports belong to each possibility. A single match can be assigned to more than one.'],['Return to project','The research context can return you to the project and current roadmap task from another tool. Save edited fields before navigating.'],['Priority','Investigation sections appear high, normal, low, then comparison groups. Equal priorities keep their original order. Priority also affects collection recommendation order; it is not a probability the hypothesis is correct.']],links:['inspect','compare','descent','flags','evidence'],go:'projects'},
  {id:'evidence',section:'Research & interpretation',title:'What the analysis can and cannot establish',summary:'Use observed DNA, recorded genealogy and research decisions without confusing them.',keywords:'glossary evidence triangulation independent DNA cM proof unknown statuses hypothesis',steps:[
  'Start with an observation: a match amount, pair measurement, source record, or documented parent-child relationship.',
  'Review identities, the evidence for each genealogy link and plausible alternative relationships. Do not count siblings or multiple routes as independent support automatically.',
@@ -3381,7 +3385,7 @@ function gAction(a,id){
 }
 $('gNoteForm').onsubmit=e=>{e.preventDefault();let p=state.projects.find(x=>x.id===gDialogProject&&x.kitId===state.activeKit),v=$('gNoteText').value.trim();if(!p||!v)return;let g=gProjectMeta(p);if(gDialogMode==='gNextEdit')g.next={text:v,why:$('gNoteWhy').value.trim(),stage:$('gNoteStage').value,done:false,date:new Date().toISOString()};else(g.journal??=[]).push({kind:$('gNoteKind').value,text:v,date:new Date().toISOString()});save();$('gNoteDialog').close();renderProjects();toast('Saved to research project')};
 
-function riProjectReport(p){let g=G.projectTrack(p);return riProjectReportLegacy(p)+'\n\nRESEARCH ROADMAP\n'+(p.research?.hypotheses||[]).map(h=>h.name+'\n'+RM.entries(p,h).map(e=>{let m=byId(e.mid);return (m?displayName(m):'Removed match')+'\nRelevance: '+(e.reason||'Not recorded')+'\nPreliminary assessment: '+(e.preliminary?[e.preliminary.decision,e.preliminary.note].join(' · '):'Not recorded')+'\nAssessment: '+(e.assessment||'Not recorded')}).join('\n\n')+'\nCombined assessment: '+(RM.data(p).hypResults?.find(x=>x.hid===h.id)?.text||'Not recorded')).join('\n\n')+'\n\nROADMAP JOURNAL\n'+(RM.data(p).journal||[]).map(j=>dt(j.date)+' · '+j.kind+' · '+j.context+'\n'+j.text).join('\n\n')+'\n\nGUIDED RESEARCH\n'+G.pstages.map(([k,l])=>(g.done?.[k]?'[x] ':'[ ] ')+l).join('\n')+'\n\nConclusion: '+(g.conclusion||'Not entered')+'\nNext step: '+(g.next?.text||'Not entered')+'\n\nDISCOVERIES\n'+(g.journal||[]).map(j=>dt(j.date)+' · '+j.kind+'\n'+j.text).join('\n\n')}
+function riProjectReport(p){let g=G.projectTrack(p);return riProjectReportLegacy(p)+'\n\nRESEARCH ROADMAP\n'+(p.research?.hypotheses||[]).map(h=>h.name+'\nFocused question: '+(h.analysisQuestion||'Not recorded')+'\nSelected family references: '+(h.analysisAnchors||[]).map(k=>{try{return JSON.parse(h.analysisAnchorSignatures?.[k]||'[]')[0]||k}catch{return k}}).join(', ')+'\n'+RM.entries(p,h).map(e=>{let m=byId(e.mid);return (m?displayName(m):'Removed match')+'\nRelevance: '+(e.reason||'Not recorded')+'\nPreliminary assessment: '+(e.preliminary?[e.preliminary.decision,e.preliminary.note].join(' · '):'Not recorded')+'\nAssessment: '+(e.assessment||'Not recorded')}).join('\n\n')+'\nCombined assessment: '+(RM.data(p).hypResults?.find(x=>x.hid===h.id)?.text||'Not recorded')).join('\n\n')+'\n\nROADMAP JOURNAL\n'+(RM.data(p).journal||[]).map(j=>dt(j.date)+' · '+j.kind+' · '+j.context+'\n'+j.text).join('\n\n')+'\n\nGUIDED RESEARCH\n'+G.pstages.map(([k,l])=>(g.done?.[k]?'[x] ':'[ ] ')+l).join('\n')+'\n\nConclusion: '+(g.conclusion||'Not entered')+'\nNext step: '+(g.next?.text||'Not entered')+'\n\nDISCOVERIES\n'+(g.journal||[]).map(j=>dt(j.date)+' · '+j.kind+'\n'+j.text).join('\n\n')}
 // v2.1: research roadmap. Membership and assessments are project/hypothesis-specific;
 // identities, imports, comparisons and proposed paths are stored on the match only once.
 const RM=(()=>{
@@ -3468,15 +3472,173 @@ function rmJournal(p){
  return rows.map(x=>'<details class="ri-line"><summary>'+esc(dt(x.date))+' · '+esc(x.kind||'Discovery')+(x.context?' · '+esc(x.context):'')+'</summary><div class="well note">'+esc(x.text)+'</div></details>').join('')||'<p>No dated discoveries yet.</p>';
 }
 function rmLog(p,kind,text,context){(RM.write(p).journal??=[]).push({kind,text,context,date:new Date().toISOString()})}
+// Read-only, hypothesis-scoped research analysis. No inferred parentage or identity.
+const RP=(()=>{
+ const anchorSignature=c=>JSON.stringify([c.label,c.detail,c.roots]);
+ function analyze(st,p,h,plan){
+  const ms=st.matches.filter(m=>m.kitId===p.kitId),by=new Map(ms.map(m=>[m.id,m])),profiles=new Map(plan.ranked.map(r=>[r.m.id,r])),side=h.side||p.research?.side,assigned=new Set(RM.entries(p,h).map(e=>e.mid)),scope=new Set([...(plan.hypotheses.find(x=>x.id===h.id)?.ids||[]),...assigned]);
+  const caution=m=>R5.broad(m,profiles.get(m.id)?.closest||[])||R6.opposite(side,m.side)||R6.sideMismatch(st,m,profiles.get(m.id)?.closest||[]);
+  const reviewed=new Map(),pending=[],broad=[],eligible=[];
+  for(const m of ms)if(scope.has(m.id)){
+   if(caution(m)){broad.push(m);continue}
+   eligible.push(m);
+   const person=MM.resolvePerson(st.tree,m.personRef);
+   if(person&&!m.dnaAutoLink)reviewed.set(m.id,person.id);
+   else if(person&&m.dnaAutoLink||m.personRef)pending.push(m);
+  }
+  const es=[],pairSeen=new Set();
+  for(const e of st.edges||[])if(e.a!==e.b&&by.has(e.a)&&by.has(e.b)){
+   const k=MM.pairKey(e.a,e.b);if(!pairSeen.has(k)){pairSeen.add(k);es.push(e)}
+  }
+  // Reuse Ancestral Mapping on the current possibility only; proposed paths
+  // are deliberately excluded from branch evidence.
+  const a=AM25.analyze(st,eligible,es,{includeProposed:false});
+  const distinct=ids=>new Set([...ids].map(id=>reviewed.get(id)).filter(Boolean));
+  const options=a.rank.filter(c=>c.kind!=='label'&&c.routes.some(r=>r.path.length>1));
+  // Automatic starting suggestions, not inferred ancestry. Suppress equal
+  // support sets and prefer candidates spanning multiple child branches.
+  const defaults=[];for(const c of options){if(c.people.size<2)continue;
+   if(defaults.some(k=>{const x=a.candidates.get(k);return x.people.size===c.people.size&&[...c.people].every(pid=>x.people.has(pid))}))continue;
+   defaults.push(c.key);if(defaults.length===2)break
+  }
+  const stored=Array.isArray(h.analysisAnchors),requested=stored?h.analysisAnchors:defaults;
+  const valid=new Set(options.filter(c=>!stored||!h.analysisAnchorSignatures?.[c.key]||h.analysisAnchorSignatures[c.key]===anchorSignature(c)).map(c=>c.key)),keys=[...new Set(requested)].filter(k=>valid.has(k)).slice(0,4),missing=requested.filter(k=>!valid.has(k));
+  const leadCtx=am29Context(st,a,ms,es,null);
+  const clean=r=>!r.proposed&&r.source==='GEDCOM'&&['recorded','validated'].includes(r.status);
+  function line(key){
+   const c=a.candidates.get(key),people=new Map(),refs=new Map(),hits=new Set(),excludedPeople=new Set(),flaggedPeople=new Set();
+   for(const r of c.routes){
+    if(r.proposed||r.source!=='GEDCOM')continue;
+    if(!people.has(r.pid))people.set(r.pid,{pid:r.pid,branches:new Set(),refs:new Set()});
+    const row=people.get(r.pid);
+    if(r.status==='flagged'||r.status==='marker')flaggedPeople.add(r.pid);
+    if(r.branch)row.branches.add('p:'+r.branch);
+    if(clean(r)&&c.recordedIds.has(r.mid)){row.refs.add(r.mid);refs.set(r.mid,r.pid)}
+   }
+   const branches=new Map(),placed=new Map(),referencePeople=new Set(refs.values());
+   for(const row of people.values()){
+    if(!referencePeople.has(row.pid)){excludedPeople.add(row.pid);continue}
+    // Conservative: convergent/flagged alternate child routes cannot supply
+    // an independent branch.
+    if(row.branches.size===1){const b=[...row.branches][0];if(!branches.has(b))branches.set(b,new Set());branches.get(b).add(row.pid);placed.set(row.pid,b)}
+   }
+   for(const mid of refs.keys())for(const lid of leadCtx.byRef.get(mid)?.keys()||[])hits.add(lid);
+   return {key,c,people,refs,hits,excludedPeople,flaggedPeople,referencePeople,branches,placed};
+  }
+  const lines=keys.map(line);
+  // Shared DNA edges are observed pairs, not chromosome triangulation.
+  const member=(m)=>reviewed.get(m),pairCount=(left,right,refMap=reviewed)=>{
+   const l=new Set([...left].filter(x=>!right.has(x))),r=new Set([...right].filter(x=>!left.has(x))),pairs=new Set();
+   for(const e of es){const x=refMap.get(e.a),y=refMap.get(e.b);if(x&&y&&x!==y&&(l.has(x)&&r.has(y)||l.has(y)&&r.has(x)))pairs.add(MM.pairKey(x,y))}
+   return {overlap:[...left].filter(x=>right.has(x)).length,pairs:pairs.size,left:l.size,right:r.size};
+  };
+  // Only count records with usable routes for the selected anchor.
+  for(const l of lines){
+   const branchPairs=new Map();
+   for(const e of es){const x=l.refs.get(e.a),y=l.refs.get(e.b),a=l.placed.get(x),b=l.placed.get(y);if(!a||!b||a===b)continue;
+    const k=MM.pairKey(a,b);if(!branchPairs.has(k))branchPairs.set(k,{a,b,people:new Set()});branchPairs.get(k).people.add(MM.pairKey(x,y))}
+   l.cross=[...branchPairs.values()].map(({a,b,people})=>({a,b,pairs:people.size})).sort((a,b)=>b.pairs-a.pairs)
+  }
+  const cross=[];
+  for(let i=0;i<lines.length;i++)for(let j=i+1;j<lines.length;j++){const x=lines[i],y=lines[j];cross.push({a:x.c.label,b:y.c.label,...pairCount(x.referencePeople,y.referencePeople,new Map([...x.refs,...y.refs]))})}
+  // Other hypotheses are criterion/assignment groupings, not established families.
+  const other=[],allRefs=new Map(reviewed);
+  for(const alt of plan.hypotheses.filter(x=>x.id!==h.id)){
+   const ids=new Set([...alt.ids,...RM.entries(p,alt).map(e=>e.mid)]),refs=new Map();
+   for(const id of ids){const m=by.get(id);if(!m||caution(m))continue;const person=MM.resolvePerson(st.tree,m.personRef);if(person&&!m.dnaAutoLink){refs.set(id,person.id);allRefs.set(id,person.id)}}
+   const people=new Set(refs.values());other.push({h:alt,refs,people});
+  }
+  const refPeople=new Set(reviewed.values()),comparisons=other.map(o=>({...o,...pairCount(refPeople,o.people,allRefs)}));
+  const leadBy=new Map();
+  function addLead(mid,pid,ref){const m=by.get(mid);if(!m||MM.resolvePerson(st.tree,m.personRef)||m.dnaAutoLink||m.personRef||caution(m))return;
+   if(!leadBy.has(mid))leadBy.set(mid,{m,refs:new Map()});leadBy.get(mid).refs.set(pid,ref);
+  }
+  for(const e of es)for(const [mid,ref] of [[e.a,e.b],[e.b,e.a]])if(reviewed.has(ref))addLead(mid,reviewed.get(ref),ref);
+  const lineRanks=new Map();
+  for(const l of lines)for(const r of am29Rank(leadCtx,l,side)){if(!lineRanks.has(r.mid))lineRanks.set(r.mid,[]);lineRanks.get(r.mid).push({l,r})}
+  const altByLead=new Map();
+  for(const e of es)for(const [mid,ref] of [[e.a,e.b],[e.b,e.a]])if(leadBy.has(mid)&&allRefs.has(ref)){
+   const pid=allRefs.get(ref);if(refPeople.has(pid))continue;
+   for(const o of other)if(o.refs.has(ref)){if(!altByLead.has(mid))altByLead.set(mid,new Map());const hit=altByLead.get(mid);if(!hit.has(o.h.id))hit.set(o.h.id,{name:o.h.name,role:R5.role(o.h),people:new Set()});hit.get(o.h.id).people.add(pid)}
+  }
+  const leads=[...leadBy.values()].map(x=>{
+   const hits=lineRanks.get(x.m.id)||[],exclusive=hits.filter(({l,r})=>[...r.people.keys()].some(pid=>!lines.some(k=>k!==l&&k.referencePeople.has(pid)))).length;
+   const branches=Math.max(0,...hits.map(({r})=>r.branches.size)),families=Math.max(0,...hits.map(({r})=>r.families.size)),alternates=[...(altByLead.get(x.m.id)?.values()||[])];
+   const prior=RM.entry(p,h,x.m),assessed=!!prior?.assessment?.trim(),deferred=prior?.preliminary?.decision==='defer';
+   return {...x,hits,exclusive,branches,families,alternates,prior,assessed,deferred};
+  }).filter(x=>!x.assessed&&!x.deferred).sort((a,b)=>Number(b.exclusive>=2)-Number(a.exclusive>=2)||Number(b.branches>=2)-Number(a.branches>=2)||Number(b.alternates.length>0)-Number(a.alternates.length>0)||b.branches-a.branches||b.families-a.families||b.exclusive-a.exclusive||b.refs.size-a.refs.size||(b.m.cm||0)-(a.m.cm||0)||a.m.id.localeCompare(b.m.id));
+  const coverage=m=>RI.coverage(st,m),reference=eligible.filter(m=>reviewed.has(m.id)).map(m=>({m,c:coverage(m)}));
+  const collection=reference.filter(x=>!x.c.total||x.c.next||x.c.changed).map(x=>({...x,branches:lines.filter(l=>l.refs.has(x.m.id)&&l.placed.has(reviewed.get(x.m.id))).map(l=>({l,branch:l.placed.get(reviewed.get(x.m.id))}))})).sort((a,b)=>Math.min(Infinity,...a.branches.map(x=>x.l.branches.get(x.branch).size))-Math.min(Infinity,...b.branches.map(x=>x.l.branches.get(x.branch).size))||Number(!!b.c.count)-Number(!!a.c.count)||(b.m.cm||0)-(a.m.cm||0)||a.m.id.localeCompare(b.m.id));
+  const clusters=new Map();for(const m of eligible){const id=a.clusterBy.get(m.id)||0;if(!clusters.has(id))clusters.set(id,[]);clusters.get(id).push(m)}
+  const criteriaOnly=eligible.filter(m=>!reviewed.has(m.id)&&!m.personRef&&!m.dnaAutoLink&&!leadBy.has(m.id)&&!assigned.has(m.id));
+  return {a,scope,eligible,reference,refPeople,pending,broad,options,defaults,stored,keys,missing,lines,cross,comparisons,leads,collection,clusters,criteriaOnly,assigned,distinct};
+ }
+ return {analyze,anchorSignature};
+})();
+
+let rpView=null,rpAmPrevious=null;
+function rpName(x,k){return x.a.nodes.get(k)?.label||state.tree?.people?.[k.replace(/^p:/,'')]?.name||k}
+function rpKitPaths(p,l){
+ const kit=state.kits.find(k=>k.id===p.kitId), home=MM.resolvePerson(state.tree,kit?.homeRef);
+ const label=id=>state.tree?.people?.[id]?.name||id;
+ if(!home)return '<p class="subtle">Choose the kit home person to see its recorded relationship to this family.</p>';
+ const rows=l.c.roots.filter(k=>k.startsWith('p:')).map(k=>{
+  const id=k.slice(2),rs=R5.relationships(state,home.id,id,p.kitId),best=rs[0];
+  if(!best)return '<p><b>'+esc(label(id))+'</b> · No recorded common ancestor with the kit home person (not disproof).</p>';
+  return '<p><b>'+esc(label(id))+'</b></p>'+rs.filter(r=>r.a+r.b===best.a+best.b).map(r=>'<div class="well"><b>'+esc(r.label)+' · '+esc(r.person.name)+'</b><small>Kit: '+esc(r.pathA.map(label).join(' → '))+'</small><small>Family: '+esc(r.pathB.map(label).join(' → '))+'</small></div>').join('');
+ }).join('');
+ return '<details><summary>Closest recorded relationship to your kit</summary><p class="subtle">Recorded GEDCOM routes only, including flagged paths shown for review. Alternative routes may exist. This is not an inferred answer to the research question.</p>'+rows+'</details>';
+}
+function rpRow(m,extra='',actions=''){return '<div class="rp-row"><div>'+rmCompactMatch(m)+extra+'</div><div class="rm-candidate-actions">'+btn('Details','gRMCandidate',m.id)+actions+'</div></div>'}
+function rpList(kind,page=0){
+ const v=rpView,arr=v?.model?.[kind]||[];if(!v)return '';
+ const last=Math.max(0,Math.ceil(arr.length/10)-1);page=Math.max(0,Math.min(last,page));
+ const body=arr.slice(page*10,(page+1)*10).map(x=>{
+  if(kind==='reference')return rpRow(x.m,'','');
+  if(kind==='collection')return rpRow(x.m,'<small>Missing or changed page coverage'+(x.branches.length?' · '+esc(x.branches.map(y=>y.l.c.label+' → '+rpName(v.model,y.branch)).join('; ')):'')+'</small>',btn('Import pages','gRPCollect',x.m.id,'primary'));
+  if(kind==='criteriaOnly')return rpRow(x,'<small>Criteria match only; no observed link to a reference person collected yet.</small>',btn('Assign targeted research','gRPAssign',rmArg(v.h.id,x.id)));
+  const labels=[x.exclusive>=2?'Links to distinct selected families':x.branches>=2?'Links across recorded child branches':x.alternates.length?'Links to another possibility':'Observed reference connections'];
+  const why=x.hits.map(({l,r})=>l.c.label+': '+r.people.size+' people · '+r.branches.size+' child branches · '+r.families.size+' close-family groups');
+  const alt=x.alternates.map(o=>o.name+' · '+o.people.size+' additional linked people'+(o.role==='comparison'?' (comparison)':''));
+  const names=[...x.refs.values()].slice(0,5).map(id=>displayName(byId(id)));
+  return rpRow(x.m,'<small><b>'+esc(labels[0])+'</b> · '+x.refs.size+' distinct reference people: '+esc(names.join(', '))+(x.refs.size>5?' + '+(x.refs.size-5)+' more':'')+'</small>'+(why.length?'<small>'+esc(why.join('; '))+'</small>':'')+(alt.length?'<small>Other possibility clues: '+esc(alt.join('; '))+'</small>':'')+(x.prior?'<small>Already assigned here; existing research retained.</small>':''),btn(x.prior?'Continue research':'Assign targeted research',x.prior?'gRMMatch':'gRPAssign',rmArg(v.h.id,x.m.id),'primary'));
+ }).join('');
+ return (body||'<p class="subtle">None in this category.</p>')+(arr.length>10?'<div class="rm-candidate-page">'+(page?btn('Previous','gRPPage',rmArg(kind,page-1)):'')+'<small>Showing '+(page*10+1)+'–'+Math.min(arr.length,(page+1)*10)+' of '+fmt(arr.length)+'</small>'+(page<last?btn('Next 10','gRPPage',rmArg(kind,page+1)):'')+'</div>':'');
+}
+function rpPanel(p,h,plan){
+ const x=RP.analyze(state,p,h,plan);rpView={p:p.id,h,model:x};
+ const name=k=>rpName(x,k),hasRefs=x.refPeople.size>0,clean=x.lines.some(l=>l.referencePeople.size),top=x.leads[0];
+ const next=!hasRefs?'Link or confirm a relevant reference match first. You can use an existing match if its identity is known.':!x.lines.length?'Choose the recorded family or individual you want to compare. Without a selected family, shared links cannot distinguish recorded child branches.':!clean?'Review the selected family’s flagged or experimental paths, or select a better documented branch. Do not treat these paths as established.':top?(top.exclusive>=2?'Compare the highest-ranked unlinked lead with references exclusive to the selected families. Look for the ancestor or spouse line that could explain the overlap.':top.branches>=2?'Review the highest-ranked unlinked lead across child branches. Look for a route not already represented in your tree.':top.alternates.length?'Review the highest-ranked lead with links to another possibility. Test alternative ancestor and spouse lines.':'Review the highest-ranked unlinked lead only if its tree or records could distinguish the possibilities. More of the same branch may not advance the question.') :x.collection.length?'Collect missing pages from a selected reference if the data could distinguish branches. Otherwise, review documentary evidence for the question.':'Review the recorded family paths and alternative relationships. No new unlinked match with an observed reference link is currently available; do not assume no relationship exists.';
+ const opts=x.options.slice().sort((a,b)=>a.label.localeCompare(b.label)||a.detail.localeCompare(b.detail)||a.key.localeCompare(b.key));
+ const selected=x.lines.map(l=>'<span class="rp-chip">'+esc(l.c.label)+' '+btn('Remove','gRPRemove',l.key,'link')+'</span>').join('');
+ const families=x.lines.map(l=>'<div class="rp-family"><div class="panel-head"><div><b>'+esc(l.c.label)+'</b><small>'+l.referencePeople.size+' distinct people on unflagged recorded routes · '+l.branches.size+' exclusive child branches'+(l.excludedPeople.size?' · '+l.excludedPeople.size+' review-only people':'')+(l.flaggedPeople.size?' · '+l.flaggedPeople.size+' people with flagged or marker paths':'')+'</small></div>'+btn('Show descent chart','gRPChart',l.key)+'</div>'+([...l.branches].length?[...l.branches].sort((a,b)=>name(a[0]).localeCompare(name(b[0]))).map(([k,ps])=>'<div class="rp-branch"><span>'+esc(name(k))+'</span><b>'+ps.size+' people</b></div>').join(''):'<p class="subtle">No exclusive unflagged child branch in this scope.</p>')+(l.referencePeople.size>l.placed.size?'<small>'+ (l.referencePeople.size-l.placed.size)+' people have converging or direct routes; not counted as exclusive branches.</small>':'')+rpKitPaths(p,l)+(l.cross.length?'<details><summary>Observed links between child branches · '+l.cross.length+' branch pairs</summary>'+l.cross.map(c=>'<div class="rp-branch"><span>'+esc(name(c.a)+' ↔ '+name(c.b))+'</span><b>'+c.pairs+' distinct person pairs</b></div>').join('')+'</details>':'')+'</div>').join('');
+ const pairs=x.cross.map(c=>'<div class="rp-branch"><span>'+esc(c.a+' ↔ '+c.b)+'</span><span>'+c.pairs+' observed exclusive person pairs · '+c.overlap+' shared people</span></div>').join('');
+ const comparisons=x.comparisons.map(c=>'<div class="rp-branch"><span>'+esc(c.h.name)+(R5.role(c.h)==='comparison'?' (comparison)':'')+'</span><span>'+c.overlap+' shared people · '+c.pairs+' observed exclusive person pairs</span></div>').join('');
+ const clusters=[...x.clusters].filter(([id])=>id).sort((a,b)=>b[1].length-a[1].length);
+ const clusterRows=clusters.map(([id,ms])=>{const refs=x.distinct(ms.map(m=>m.id)),hits=x.lines.map(l=>({l,n:[...refs].filter(pid=>l.referencePeople.has(pid)).length})).filter(r=>r.n);return '<div class="rp-branch"><span>Cluster '+id+' · '+ms.length+' matches · '+refs.size+' distinct linked people</span><span>'+esc(hits.map(y=>y.l.c.label+': '+y.n).join('; ')||'No selected unflagged family route')+'</span></div>'}).join('');
+ return '<div class="rp-workspace"><h3>Research analysis</h3><div class="well"><b>Question this possibility is testing</b><p>'+esc(p.question||'Set the project research question')+'</p><label>Specific question for this possibility (optional)<input id="rpQuestion" value="'+esc(h.analysisQuestion||'')+'" placeholder="How could this family explain the project question?"></label>'+btn('Save question','gRPQuestion',h.id)+'</div>'+
+ '<div class="rp-metrics"><div><b>'+x.refPeople.size+'</b><small>Known reference people</small></div><div><b>'+x.leads.length+'</b><small>Unlinked observed leads</small></div><div><b>'+x.collection.length+'</b><small>Reference records with missing pages</small></div><div><b>'+clusters.length+'</b><small>Shared-match clusters</small></div></div>'+
+ '<div class="rp-next"><b>Suggested next step</b><p>'+esc(next)+'</p>'+(top&&clean?btn('Inspect '+displayName(top.m),'gRMCandidate',top.m.id,'primary'):'')+'</div>'+
+ '<h3>Known reference matches</h3><p class="subtle">Known identities meeting this possibility’s criteria or explicitly assigned here. You do not need to assign or re-prove these identities. Their recorded ancestry still may need review.</p><details class="g-disclosure"><summary>Reference matches · '+x.reference.length+' records</summary><div id="rp-reference">'+rpList('reference')+'</div></details>'+
+ (x.pending.length||x.broad.length?'<details class="g-disclosure"><summary>Tree links or broad references needing review · '+(x.pending.length+x.broad.length)+'</summary><p>Automatic or unresolved identities, close-family references and side discrepancies are not used in the focused branch counts.</p>'+[...x.pending,...x.broad].slice(0,20).map(m=>rpRow(m)).join('')+((x.pending.length+x.broad.length)>20?'<small>Showing 20; use Add existing match for the rest.</small>':'')+'</details>':'')+
+ '<h3>Connections between family branches</h3><p class="subtle">Select up to four recorded ancestral families or people. Starting suggestions are based on recorded branch coverage, not on which ancestor is most likely yours.</p><div class="rp-chips">'+selected+'</div><div class="inline"><select id="rpAnchor" aria-label="Choose recorded family">'+choiceOptions([['','Choose a family or person…'],...opts.filter(c=>!x.keys.includes(c.key)).map(c=>[c.key,c.label+' · '+c.detail+' · '+c.people.size+' people'])],'')+'</select>'+btn('Add family','gRPAdd',h.id)+btn('Reset suggestions','gRPReset',h.id)+'</div>'+
+ (x.missing.length?'<p class="notice">A saved family is not available in the current scope. Select a family again or reset suggestions.</p>':'')+(x.a.incomplete?'<p class="notice">Ancestral Mapping reached a route safety limit. Counts may be incomplete.</p>':'')+(families||'<p class="subtle">No selected recorded family yet. Choose one when you have linked descendants.</p>')+
+ (pairs?'<details class="g-disclosure" open><summary>Between selected families</summary>'+pairs+'<p class="subtle">Shared people are excluded from exclusive pair counts. Nested or overlapping families do not represent independent evidence.</p></details>':'')+
+ '<details class="g-disclosure"><summary>Shared-match clusters in this possibility · '+clusters.length+'</summary><p>Clusters use only criterion-matching or assigned records in scope, excluding broad/side-discrepant references. They may change with imports. '+(x.clusters.get(0)?.length||0)+' singleton matches.</p>'+clusterRows+'</details>'+
+ (comparisons?'<details class="g-disclosure"><summary>Connections to other research possibilities</summary><p>These are criterion/assignment groups, not confirmed descent lines. Shared people do not count as exclusive pair links.</p>'+comparisons+'</details>':'')+
+ '<h3>Potentially informative research leads · '+x.leads.length+'</h3><p class="subtle">Unlinked matches with observed shared-match connections to known reference identities. Prioritize distinct selected families, multiple child branches, then connections to other possibilities. Already assessed/deferred assignments stay in existing research.</p><details class="g-disclosure"><summary>How research leads are prioritized</summary><p>First: observed links to reference people exclusive to at least two selected families. Next: links across multiple exclusive child branches of a selected family (known immediate relatives grouped). Next: links to additional reviewed identities in another possibility. Then branch, close-family and distinct-person counts, kit cM and ID. These are research leads, not independent DNA evidence or relationship probabilities; shared matches may connect through spouses or other lines. Unobserved pairs remain unknown.</p></details><div id="rp-leads">'+rpList('leads')+'</div>'+
+ '<details class="g-disclosure"><summary>Data collection opportunities · '+x.collection.length+'</summary><p>Reviewed reference matches with missing numbered pages. Less represented selected child branches come first; use only where new observations could help resolve the question.</p><div id="rp-collection">'+rpList('collection')+'</div></details>'+
+ '<details class="g-disclosure"><summary>Criteria-only leads · '+x.criteriaOnly.length+'</summary><p>Text/group clues without an imported link to a known reference. Lower priority; not evidence of no relationship.</p><div id="rp-criteriaOnly">'+rpList('criteriaOnly')+'</div></details></div>';
+}
+
 function rmHyp(p,h,a,open){
  let es=RM.entries(p,h).filter(e=>byId(e.mid)?.kitId===p.kitId),z=a.hypotheses.find(x=>x.id===h.id),l=RM.location(p),result=RM.data(p).hypResults?.find(r=>r.hid===h.id);
- let lists=open?RM.candidates(state,p,h,a):{prior:[],suggested:[]};if(open)rmLists={...lists,h};const {prior,suggested}=lists;
+
  return '<section class="rm-hyp '+(open?'rm-open':'')+'"><button class="rm-toggle" data-act="gRMHyp" data-id="'+esc(h.id)+'"><span class="rm-arrow">'+(open?'▾':'▸')+'</span><span><strong>'+esc(h.name)+'</strong><small>'+es.length+' assigned · '+es.filter(e=>e.assessment?.trim()).length+' assessed · '+(z?.ids.size||0)+' clue matches</small></span>'+tag(R5.role(h)==='comparison'?'Comparison group':R5.priority(h)+' priority')+'</button>'+
  (open?'<div class="rm-hyp-body">'+rmTrail(p)+'<details class="g-disclosure"><summary>Hypothesis information & criteria</summary><p><b>Search terms:</b> '+esc(h.terms||'None')+'</p><p><b>Groups:</b> '+esc(state.groups.filter(g=>(h.groupIds||[]).includes(g.id)).map(g=>g.name).join(', ')||'None')+'</p><b>Supporting evidence</b><div class="well note">'+esc(h.support||'Not recorded')+'</div><b>Contradictions / gaps</b><div class="well note">'+esc(h.against||'Not recorded')+'</div><p class="subtle">Terms and groups identify leads; priority affects collection order, not likelihood.</p>'+btn('Edit possibility','riEditHyp',h.id)+btn('Remove possibility','riDeleteHyp',h.id,'danger')+'</details>'+
- '<div class="panel-head"><h3>DNA matches to investigate</h3>'+btn('+ Add existing match','gRMChoose',h.id,'primary')+'</div>'+
- (es.length?es.map(e=>rmMatch(p,h,byId(e.mid),e,l.mid===e.mid)).join(''):'<p>No matches assigned yet. Choose a match below to start its research roadmap.</p>')+
- '<details class="g-disclosure" '+(!es.length&&prior.length?'open':'')+'><summary>Previously researched / queued matches · '+fmt(prior.length)+'</summary><p>Project associations, assignments, queue entries or saved research relevant to this possibility. Not necessarily completed research. Shown here once, even if also suggested.</p><div id="rmPriorRows">'+rmListPage('prior')+'</div></details>'+
- '<details class="g-disclosure" '+(!es.length?'open':'')+'><summary>Suggested matches · '+fmt(suggested.length)+'</summary><p>Start with the highest-ranked leads. Check the clues and existing work before assigning a match; only assign those useful to this possibility.</p>'+rmRankHelp()+'<div id="rmSuggestedRows">'+rmListPage('suggested')+'</div></details>'+
+ rpPanel(p,h,a)+
+ '<details class="g-disclosure" '+(l.mid?'open':'')+'><summary>Existing match research / targeted assignments · '+es.length+'</summary><div class="panel-head"><h3>Previously researched or assigned matches</h3>'+btn('+ Add existing match','gRMChoose',h.id,'primary')+'</div>'+
+ (es.length?es.map(e=>rmMatch(p,h,byId(e.mid),e,l.mid===e.mid)).join(''):'<p>No matches assigned here. Assign an individual only if you have a specific research task.</p>')+'</details>'+
  '<h3>Combined hypothesis findings</h3><p>Evaluate the match-specific findings together, including conflicting evidence and alternative family lines.</p>'+es.filter(e=>e.assessment).map(e=>'<div class="well"><b>'+esc(displayName(byId(e.mid)))+'</b><div class="note">'+esc(e.assessment)+'</div></div>').join('')+'<label>Assessment of this possibility<textarea id="rmHypResult" rows="3">'+esc(result?.text||'')+'</textarea></label>'+btn('Save hypothesis assessment','gRMHypResult',h.id,'primary')+'</div>':'')+'</section>';
 }
 let rmLists=null;
@@ -3485,9 +3647,10 @@ function rmCandidateMeta(m,c=RI.coverage(state,m)){
  const linked=person(m),batches=state.imports.filter(i=>i.kitId===m.kitId&&i.targetId===m.id).length;
  let coverage=!c.total?(batches?batches+' paste batch(es) saved · no numbered page coverage':'Shared-match pages not started'):RI.coverageText(c);
  if(c.total&&!c.changed&&!c.next)coverage='Shared matches complete · '+c.count+'/'+c.total+' pages';
- return '<div class="rm-candidate-meta">'+tag(linked?(m.dnaAutoLink?'Tree link awaiting confirmation':'Reviewed tree link'):m.personRef?'Tree link needs repair':'No saved tree link',linked&&!m.dnaAutoLink?'ok':m.personRef?'warn':'gray')+tag(coverage,c.changed?'warn':c.total&&!c.next?'ok':'gray')+(m.descentPaths?.length?tag(m.descentPaths.length+' saved descent path(s)'):'')+(m.status&&m.status!=='Unreviewed'?tag(m.status):'')+'</div>'+(linked?'<small>GEDCOM: '+esc(linked.name)+'</small>':'');
+ return (linked?'<span class="rm-ged-name">GEDCOM: '+esc(linked.name)+'</span>':'')+tag(linked?(m.dnaAutoLink?'Tree link awaiting confirmation':'In tree'):m.personRef?'Tree link needs repair':'Not linked to tree',linked&&!m.dnaAutoLink?'ok':m.personRef?'warn':'gray')+tag(coverage,c.changed?'warn':c.total&&!c.next?'ok':'gray');
 }
-function rmCandidateRows(h,rows){return rows.map(x=>'<div class="rm-candidate"><div><b>'+esc(displayName(x.m))+'</b> · '+fmt(x.m.cm)+' cM'+(x.label?' · '+tag(x.label,x.broad?'warn':x.reviewed>=2?'ok':''):'')+rmCandidateMeta(x.m,x.c)+(x.previous?.length?'<small><b>Existing work:</b> '+esc(x.previous.join(' · '))+'</small>':'')+(x.reasons?.length?'<small><b>'+ (x.relevant?'Why here:':'Clues:')+'</b> '+esc(x.reasons.join(' · '))+'</small>':'')+(x.relevant?'<small>Research priority score: '+x.score+' · not a relationship probability</small>':'')+'</div><div class="rm-candidate-actions">'+btn('Details','gRMCandidate',x.m.id)+btn('Assign','gRMAssign',rmArg(h.id,x.m.id),'primary')+'</div></div>').join('')||'<p>No matching leads recorded yet.</p>'}
+function rmCompactMatch(m,c){return '<div class="rm-candidate-meta"><span><b>'+esc(displayName(m))+'</b> · '+fmt(m.cm)+' cM</span>'+rmCandidateMeta(m,c)+'</div>'}
+function rmCandidateRows(h,rows){return rows.map(x=>'<div class="rm-candidate"><div>'+rmCompactMatch(x.m,x.c)+(x.previous?.length?'<small><b>Existing work:</b> '+esc(x.previous.join(' · '))+'</small>':'')+(x.reasons?.length?'<small>'+esc(x.reasons.join(' · '))+'</small>':'')+'</div><div class="rm-candidate-actions">'+btn('Details','gRMCandidate',x.m.id)+btn('Assign','gRMAssign',rmArg(h.id,x.m.id),'primary')+'</div></div>').join('')||'<p>No matching leads recorded yet.</p>'}
 function rmListPage(kind,page=0){
  const rows=rmLists?.[kind]||[],h=rmLists?.h;if(!h)return '';
  const last=Math.max(0,Math.ceil(rows.length/rmPageSize)-1);page=Math.max(0,Math.min(last,page));
@@ -3497,7 +3660,7 @@ function rmRankHelp(){return '<details class="g-disclosure"><summary>How researc
 function rmMatch(p,h,m,e,open){
  let ss=RM.steps(state,p,e,m),l=RM.location(p),step=Number.isInteger(l.step)&&l.step>=0&&l.step<6?l.step:Math.max(0,ss.findIndex(x=>!x[2])),many=(RM.data(p).members||[]).filter(x=>x.mid===m.id&&x.hid!==h.id).filter(x=>(p.research?.hypotheses||[]).some(h=>h.id===x.hid)).length;
  return '<section class="rm-match '+(open?'rm-active':'')+'"><button class="rm-toggle" data-act="gRMMatch" data-id="'+esc(rmArg(h.id,m.id))+'"><span class="rm-arrow">'+(open?'▾':'▸')+'</span><span><strong>'+esc(displayName(m))+'</strong> · '+fmt(m.cm)+' cM<small>'+ss.filter(x=>x[2]).length+' of 6 research steps recorded or reviewed'+(e.preliminary?.decision==='defer'?' · Deferred':e.preliminary?.decision==='targeted'?' · Targeted research':'')+(many?' · shared with '+many+' other possibility(s)':'')+'</small></span>'+rmStatus(e.assessment?'Assessed':e.preliminary?.decision==='defer'?'Deferred':ss.some(x=>x[2])?'In progress':'Queued',!!e.assessment)+'</button>'+
- (open?'<div class="rm-match-body">'+rmTrail(p)+rmCandidateMeta(m)+'<div class="rm-steps">'+ss.map((s,i)=>'<button class="rm-step '+(i===step?'rm-current':'')+'" data-act="gRMStep" data-id="'+i+'"><span class="rm-step-num">'+(s[2]?'✓':i+1)+'</span><span><b>'+esc(s[0])+'</b><small>'+esc(s[1])+'</small></span></button>').join('')+'</div><div class="rm-task"><h3>'+esc(ss[step][0])+'</h3><p>'+esc(ss[step][3])+'</p>'+rmTask(p,h,m,e,step)+'<div class="rm-task-nav">'+(step>0?btn('Previous step','gRMStep',String(step-1)):'')+(step<5?btn('Next step','gRMStep',String(step+1),'primary'):'')+'</div></div><details><summary>Match options</summary>'+btn('Open match details','gRMTool','matches')+btn('Remove from this possibility','gRMRemove',rmArg(h.id,m.id),'danger')+'<p class="subtle">Removing an assignment does not delete DNA observations or descent research.</p></details></div>':'')+'</section>';
+ (open?'<div class="rm-match-body">'+rmTrail(p)+rmCompactMatch(m)+'<div class="rm-steps">'+ss.map((s,i)=>'<button class="rm-step '+(i===step?'rm-current':'')+'" data-act="gRMStep" data-id="'+i+'"><span class="rm-step-num">'+(s[2]?'✓':i+1)+'</span><span><b>'+esc(s[0])+'</b><small>'+esc(s[1])+'</small></span></button>').join('')+'</div><div class="rm-task"><h3>'+esc(ss[step][0])+'</h3><p>'+esc(ss[step][3])+'</p>'+rmTask(p,h,m,e,step)+'<div class="rm-task-nav">'+(step>0?btn('Previous step','gRMStep',String(step-1)):'')+(step<5?btn('Next step','gRMStep',String(step+1),'primary'):'')+'</div></div><details><summary>Match options</summary>'+btn('Open match details','gRMTool','matches')+btn('Remove from this possibility','gRMRemove',rmArg(h.id,m.id),'danger')+'<p class="subtle">Removing an assignment does not delete DNA observations or descent research.</p></details></div>':'')+'</section>';
 }
 function rmTask(p,h,m,e,s){
  let g=RM.shared(m),c=RI.coverage(state,m),paths=m.descentPaths||[];
@@ -3514,16 +3677,34 @@ function rmNodeDetail(p,m,d,i){let n=d.nodes[i];return '<div class="rm-generatio
 function rmCanLeave(){if(tab!=='projects'||gProjectStage!=='overview'||!document.querySelector)return true;let p=gProjectSelected();if(!p)return true;let {h,m,e,l}=rmSelection(p),changed=false;
  function diff(id,v){let el=document.querySelector('#projectDetail #'+id);if(el&&el.value!==String(v??''))changed=true}
  if(e){diff('rmPreDecision',e.preliminary?.decision);diff('rmPreNote',e.preliminary?.note);diff('rmReason',e.reason);diff('rmAssessment',e.assessment);let n=m.descentPaths?.find(d=>d.id===l.path)?.nodes[l.node];if(n){diff('rmIdentityEvidence',n.identityEvidence);diff('rmIdentityStatus',n.identity||'Unknown');diff('rmParentEvidence',n.evidence);diff('rmParentStatus',n.status||'Unknown')}}
- if(h)diff('rmHypResult',RM.data(p).hypResults?.find(x=>x.hid===h.id)?.text);
+ if(h){diff('rmHypResult',RM.data(p).hypResults?.find(x=>x.hid===h.id)?.text);diff('rpQuestion',h.analysisQuestion)}
  return !changed||confirm('There are unsaved edits in this research view. Leave without saving them?')}
 function rmRender(){renderProjects();gNav()}
 function rmAction(a,id){
  let p=gProjectSelected();if(!p)return;let {h,m,e,l}=rmSelection(p),g=RM.write(p),hs=p.research?.hypotheses||[];
  if(a==='gRMHyp'){RM.setLocation(p,{hid:h?.id===id?'':id});}
- else if(a==='gRMMatch'||a==='gRMAssign'||a==='gRMRemove'){let [hid,mid]=JSON.parse(id),hh=hs.find(x=>x.id===hid),mm=byId(mid);if(!hh||mm?.kitId!==p.kitId)return;let ee=RM.entry(p,hh,mm);
+ else if(a==='gRMMatch'||a==='gRMAssign'||a==='gRPAssign'||a==='gRMRemove'){let [hid,mid]=JSON.parse(id),hh=hs.find(x=>x.id===hid),mm=byId(mid);if(!hh||mm?.kitId!==p.kitId)return;let ee=RM.entry(p,hh,mm);
   if(a==='gRMRemove'){if(!confirm('Remove this match from this possibility? Shared research stays saved.'))return;if(ee?.assessment||ee?.reason)rmLog(p,'Assignment removed',[ee.reason,ee.assessment].filter(Boolean).join('\n'),hh.name+' › '+displayName(mm));g.members=g.members.filter(x=>!(x.hid===hid&&x.mid===mid));RM.setLocation(p,{hid});}
-  else if(a==='gRMAssign'){if(!ee)(g.members??=[]).push({hid,mid,reason:'',assessment:'',date:new Date().toISOString()});p.matchIds??=[];if(!p.matchIds.includes(mid))p.matchIds.push(mid);RM.setLocation(p,{hid,mid,step:0});if($('rmChooseDialog').open)$('rmChooseDialog').close();}
+  else if(a==='gRMAssign'||a==='gRPAssign'){if(!ee)(g.members??=[]).push({hid,mid,reason:'',assessment:'',date:new Date().toISOString(),...(a==='gRPAssign'?{preliminary:{decision:'targeted',note:'',date:new Date().toISOString()}}:{})});p.matchIds??=[];if(!p.matchIds.includes(mid))p.matchIds.push(mid);RM.setLocation(p,{hid,mid,step:0});if($('rmChooseDialog').open)$('rmChooseDialog').close();}
   else {if(!ee)return;RM.setLocation(p,l.mid===mid?{hid}:{hid,mid,...(ee.resume||{step:Math.max(0,RM.steps(state,p,ee,mm).findIndex(x=>!x[2]))})});}
+ }
+ else if(a==='gRPQuestion'){if(!h||h.id!==id)return;h.analysisQuestion=$('rpQuestion').value.trim();save();rmRender();return}
+ else if(a==='gRPAdd'||a==='gRPRemove'||a==='gRPReset'){
+  if(!h||rpView?.p!==p.id||rpView.h.id!==h.id)return;
+  const x=rpView.model;let keys=x.keys.slice();
+  if(a==='gRPReset'){delete h.analysisAnchors;delete h.analysisAnchorSignatures}
+  else{
+   if(a==='gRPAdd'){const k=$('rpAnchor').value;if(!x.options.some(c=>c.key===k)||keys.includes(k))return;if(keys.length>=4){toast('Select up to four families. Remove one first.');return}keys.push(k)}
+   else keys=keys.filter(k=>k!==id);
+   h.analysisAnchors=keys;h.analysisAnchorSignatures=Object.fromEntries(keys.map(k=>[k,RP.anchorSignature(x.a.candidates.get(k))]));
+  }
+  save();rmRender();return
+ }
+ else if(a==='gRPPage'){const [kind,page]=JSON.parse(id);if(!h||rpView?.p!==p.id||rpView.h.id!==h.id||!['reference','leads','collection','criteriaOnly'].includes(kind))return;$('rp-'+kind).innerHTML=rpList(kind,page);return}
+ else if(a==='gRPCollect'){const mm=byId(id);if(!mm||mm.kitId!==p.kitId)return;gReturn=p.id;selected=mm.id;dnaBack=null;setTab('import');return}
+ else if(a==='gRPChart'){if(!h||rpView?.p!==p.id||rpView.h.id!==h.id||!rpView.model.keys.includes(id))return;
+  rpAmPrevious=am25;am25={...am25,kit:state.activeKit,projectScope:{kitId:p.kitId,label:p.name+' · '+h.name,ids:rpView.model.eligible.map(m=>m.id)},mode:'family',familyKey:id,branchKey:'',rootKeys:rpView.model.keys.slice(),proposed:false,search:'',collapsed:new Set(),hierarchyOpen:new Set(),hierarchyClosed:new Set(),leadContext:null,leadOpen:'',branchFocus:'',branchZoom:1,pathLimit:30};
+  gReturn=p.id;setTab('ancestral');return
  }
  else if(a==='gRMPage'){let [kind,page]=JSON.parse(id);if(!['prior','suggested'].includes(kind)||rmLists?.h.id!==h?.id)return;$(kind==='prior'?'rmPriorRows':'rmSuggestedRows').innerHTML=rmListPage(kind,page);return}
  else if(a==='gRMCandidate'){const mm=byId(id);if(!mm||mm.kitId!==p.kitId)return;gReturn=p.id;r6ProjectId=p.id;r5CompareProject=p.id;selected=mm.id;resetFilters();dnaBack=null;if($('rmChooseDialog').open)$('rmChooseDialog').close();setTab('matches');return}
@@ -3608,7 +3789,7 @@ const uiRead=(ids)=>Object.fromEntries(ids.map(id=>[id,['favFilter','netBoth','n
 function uiWrite(ids,values){for(const id of ids)if(values?.[id]!=null){if(['favFilter','netBoth','netNeighbors'].includes(id))$(id).checked=!!values[id];else $(id).value=String(values[id])}}
 function uiContext(){const id=state.activeKit;return Object.hasOwn(uiPrefs,id)?uiPrefs[id]:{}}
 function uiStore(context){uiPrefs={...uiPrefs,[state.activeKit]:context};try{const json=JSON.stringify(uiPrefs);if(localStorage.getItem(uiPrefsKey)!==json)localStorage.setItem(uiPrefsKey,json)}catch{}}
-function uiRemember(){
+function uiRemember(){if(tab==='ancestral'&&am25.projectScope)return;
  if(!state.activeKit||tab==='overview')return;
  let c=uiContext(),v=null;
  if(tab==='matches')v={fields:uiRead(uiMatchFields),selected,page:matchPage,specialFilter};
@@ -3631,7 +3812,7 @@ function uiRestore(){
  uiWrite(uiMatchFields,c.matches?.fields);matchPage=c.matches?.page||0;specialFilter=c.matches?.specialFilter||'';
  dnaFilters={...uiDefaults,...c.dna?.filters};if(!groupChoices().some(([id])=>id===dnaFilters.group))dnaFilters.group='';dnaList=c.dna?.list||'suggestions';dnaPage=c.dna?.page||0;
  $('netGroup').innerHTML=choiceOptions(groupChoices(),'');uiWrite(uiNetFields,{...uiNetDefault,...c.network?.fields});netSelected=valid(c.network?.selected);
- const ac={...uiAmDefault,...c.ancestral};am25={...am25,...Object.fromEntries(uiAmFields.map(k=>[k,ac[k]])),...Object.fromEntries(uiAmSets.map(k=>[k,new Set(Array.isArray(ac[k])?ac[k]:[])])),kit:state.activeKit,analysis:null,hierarchy:null,leadContext:null,graph:null,focus:'',branchFocus:''};
+ const ac={...uiAmDefault,...c.ancestral};rpAmPrevious=null;am25={...am25,projectScope:null,...Object.fromEntries(uiAmFields.map(k=>[k,ac[k]])),...Object.fromEntries(uiAmSets.map(k=>[k,new Set(Array.isArray(ac[k])?ac[k]:[])])),kit:state.activeKit,analysis:null,hierarchy:null,leadContext:null,graph:null,focus:'',branchFocus:''};
  r5Focus=(c.comparison?.focus||[]).filter(valid);r5Search=c.comparison?.search||'';r6CompareFilters={overlap:'two',side:'',hyp:'',identity:'',coverage:'',search:'',...c.comparison?.filters};r6CompareSort=c.comparison?.sort||'overlap';r5Union=!!c.comparison?.union;r5CompareProject=validProject(c.comparison?.project);
  r6ProjectId='';r6Match=valid(c.descent?.match);r6Search=c.descent?.search||'';r6Anchor=c.descent?.anchor||'';r6Branch=c.descent?.branch||'';r6AnchorSearch=c.descent?.anchorSearch||'';
  investigatorFocus=valid(c.investigator?.focus)||valid(state.guidedResume?.[state.activeKit]?.matchId);investigatorSearch=c.investigator?.search||'';
