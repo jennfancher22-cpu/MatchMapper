@@ -1,33 +1,41 @@
-MATCHMAPPER 3.0.0 RC2 — January 1, 2027
-Feedback refinement of the deployed 3.0.0 RC1.
+MATCHMAPPER 3.0.0 RC3 — January 1, 2027
+Feedback refinements to the deployed 3.0.0 RC2.
 
 CHANGES
-1. Header uses the same content width and horizontal padding as the page.
-2. Reviewed DNA identity and GEDCOM person are displayed in one diagram box,
-   including the kit home person. Match name, cM, available cluster and
-   route count are preserved. Multiple DNA records can share one person
-   box; a proposed/unresolved identity is not silently merged.
-3. Recorded connection to you separates each ancestor's generation relative
-   to the kit and match from the actual match-to-kit cousin relationship.
-4. Match Analysis descent paths start at the first common ancestor for each
-   distinct pair of recorded paths. Older ancestors that just extend that
-   same intersection are omitted; independent alternate routes are retained.
-5. Click a cluster preview or View full cluster to see every member, all
-   observed internal links, names, cM and tree-link status. Zoom, fit width,
-   actual size and click a name to open Match Analysis. The separate match
-   list and connection details remain available.
+1. Match Analysis: the match-to-kit relationship appears in the match header,
+   deduplicated across recorded common ancestors. If independent routes yield
+   different relationships, the distinct labels are shown together. The
+   common-ancestor table keeps each person's generation relative to each
+   tester and any hypothetical / marker-review caution.
+2. Possible family connections: expand the furthest-back recorded ancestral
+   couples or individuals and drill down through actual recorded family
+   branches. Counts are distinct reviewed people among the focal match's
+   observed neighbors on each displayed route. One person may occur on more
+   than one branch. No change to clue ranking, inference, or stored data.
+3. Cluster maps: view all multi-match clusters together or open one cluster.
+   The enlarged network uses detected communities computed from observed
+   links, with a new community analysis within the selected cluster. It
+   uses separate colored circular islands, with dashed observed cross-group
+   links. If no further subgroup is detected, a single island is shown.
+   Filled dots are reviewed tree links; hollow dots are not reviewed links.
+   A gold ring marks the focus match. Hover or keyboard-focus a dot for
+   name, cM to kit, side, GEDCOM link, and shared-match collection status.
+   Select a dot to open Match Analysis. Optional Show names, fit width,
+   actual size, and zoom. Existing match lists remain available.
+   The overview omits unclustered singletons (listed separately).
+   Neither graph grouping nor a shared-match pair establishes DNA source.
+4. The in-app user guide has been updated.
 
 UPDATE
-- Download current JSON and raw DNA CSV backups from the running app.
-- Extract this ZIP. In the existing MatchMapper GitHub repository, replace
-  ONLY index.html. Keep the same deployed URL, profile and browser storage.
-- Verify the header reads v3.0.0-rc2 and that original counts, links and
-  projects are intact. Do not clear browser storage, or upload any backups,
-  GEDCOMs, DNA archives or private research files to GitHub.
-- Revisit Darla's Analysis and Descent Paths, Mabel's focused family chart,
-  and the shared-match cluster viewer. Continue the real research acceptance
-  checklist. Keep RC1 and the pre-upgrade backup as fallback.
+- Download current JSON and raw DNA CSV backups in the running app.
+- Extract this ZIP. Replace ONLY index.html in the existing MatchMapper
+  GitHub repository. Keep the same URL, browser profile and storage.
+- Verify the header reads v3.0.0-rc3 and original counts, links and projects
+  remain intact. Never clear browser storage or upload private data to GitHub.
+- Test Darla's match header and nested possible family connections; try View
+  cluster map, View full cluster, hover, optional names, zoom and dot click.
+- Keep RC2 and the pre-upgrade backup as fallback.
 
-No change to persisted schema, imports, project records or database engine.
-Automated tests passed; actual Chrome rendering and Jenn's private live
-data remain acceptance checks. This remains a release candidate.
+No persisted schema, import, GEDCOM or project data format changes.
+33 automated suites passed. Real browser rendering remains a user acceptance
+check: the available Chromium launcher has no installed browser binary.
