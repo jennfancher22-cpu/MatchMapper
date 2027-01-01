@@ -1,15 +1,12 @@
-MatchMapper v3.0.0-rc7 - functional checkpoint
+MatchMapper v3.0.0-rc8 - functional checkpoint
 
-New synthetic fixture covers observed strong cross-community pair,
-unresolved measurement conflicts, duplicate identities, recurring recorded
-couple with four distinct branches, observed hub and density, reference
-with clean recorded kit route and unresolved focus route, unknown with
-two actual distinct reviewed references across groups and branches.
-Pending identity is not treated as reviewed. Focal record does not inflate
-reference counts. Empty and focusless scopes are safe. State unchanged.
-Prior RC6 topology tests and previous regression suites passed.
-Browser executable unavailable; real-data acceptance and visual testing
-remain. No persisted data or schema changes.
+Native details/summary disclosure controls reduce scrolling. Suggested
+starting point stays expanded, family and cluster evidence is collapsed.
+A synthetic hub with two internal edges plus an external observed 1,714 cM
+pair retains two internal links, one external link and unchanged cluster
+shape. Identified references are deduplicated by reviewed GEDCOM identity.
+No changes to data or analysis ranking; prior tests remain in place.
+Browser executable unavailable; live visual and acceptance testing remain.
 
 Automated regression results (0 = passed):
 test-engine:0
@@ -49,3 +46,4 @@ test-v3-rc4:0
 test-v3-rc5:0
 test-v3-rc6:0
 test-v3-rc7:0
+test-v3-rc8:0

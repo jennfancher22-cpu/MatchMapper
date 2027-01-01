@@ -1,53 +1,38 @@
-MATCHMAPPER 3.0.0 RC7 - January 1, 2027
-Cluster Findings - interpretation and next research steps
+MATCHMAPPER 3.0.0 RC8 - January 1, 2027
+More compact analysis screens, clearer hub and identified-person explanations
 
 WHAT CHANGED
-- Cluster Findings appears above the cluster cards and direct-link list for
-  Match Analysis > Shared Match Clusters, Cluster Analysis > Cluster Map
-  and Research Projects > DNA Clusters. In the full diagram, View findings
-  returns to the findings panel. Existing cluster assignments are unchanged.
-- A suggested starting point links to the best qualifying unidentified lead,
-  or a reviewed reference with no unflagged recorded focus route to its family.
-- Strong cross-group links: observed 100+ cM pair measurements, excluding
-  unresolved measurement conflicts and duplicate reviewed identity pairs;
-  show actual pair cM, group location, tree and collection status.
-- Recurring ancestral family: reviewed unflagged recorded descent to the
-  same person/couple in at least two clusters, at least two distinct people
-  per group and two exclusive recorded child branches overall. Repeated
-  identities across groups are excluded from recurrence support. Redundant
-  individual labels of a couple with the same support are suppressed, not
-  unrelated family routes with the same match set.
-- Recorded family connections to kit: one nearby clean recorded family
-  route per reviewed direct reference, when a focus and home person exist.
-  Distinguishes a clean focus route to that family, a flagged route, or
-  no clean focus route found in the current analysis. Alternatives may exist.
-- Hub-centered groups: every observed internal edge runs through one
-  match. Other observed links outside the group can still be relevant.
-- Unidentified leads: at least two distinct reviewed references, with
-  observed links to at least two numbered groups or two exclusive recorded
-  branches of one family. Priority = 12 per exclusive branch of the best
-  family, 4 per represented cluster, plus up to 8 distinct reference points.
-  The focus is not counted as a peer reference. Broad close/both-side kit
-  relatives, incompatible sides and unresolved pair measurements are
-  excluded from lead support as described in the app.
-- Density = observed internal pairs divided by possible pairs (excluding
-  focus). No missing edge is treated as negative DNA evidence. High density
-  can be close family or more complete collection, not a distinct lineage.
-- Expand evidence lists and How findings are prioritized. Display limits
-  keep broad-scope results manageable; match lists and maps remain available.
-- No external AI or connection required. Rules use your current imported data;
-  findings are research clues, not a genetic-source or relationship probability.
+- Cluster Findings sections are collapsed by default, with meaningful counts
+  in their headers. Suggested starting point remains visible.
+- Largest direct DNA connections and individual cluster diagrams are also
+  collapsed by default. View cluster map remains directly accessible.
+- Possible family connection cards collapse individually; their family name,
+  evidence priority, identified-person and branch counts remain visible.
+- Hub-centered groups are renamed Groups centered on one match
+  (hub-centered). Each finding identifies the center of ONE current group.
+  Expand it to view actual observed internal pairs and the center's largest
+  external peer links. Separate hubs may be related; absent observed internal
+  pairs do not mean unrelated or invalidate the genealogy.
+- Identified people means DNA matches linked to a GEDCOM person with no
+  pending automatic linkage review, counting each tree person once.
+  Identification does not verify every ancestral relationship. The same
+  reference selection and ranking rules from RC7 remain in place.
+- User guide updated. No changes to DNA measurements, topology, research
+  projects, rankings, stored tree identities, or schema.
 
 UPDATE
 1. Download fresh JSON and raw DNA CSV backups.
-2. Extract ZIP and replace ONLY index.html in the MatchMapper repository.
-3. Keep the same deployed URL, profile and browser storage. Confirm RC7.
-4. Open Garrett Ball > Shared Match Clusters > Cluster Findings.
-   Review cross-group pairs, recurring family references, hub caution and
-   suggested leads; click matches to review supporting evidence.
-5. No reimport required. No storage schema or data changes.
+2. Extract ZIP and replace ONLY index.html in existing MatchMapper repository.
+3. Keep the same deployed URL, profile and browser storage. Confirm RC8.
+4. Open Garrett or Ronald > Shared Match Clusters. Suggested research should
+   remain visible; expand only a finding or diagram you need.
+5. Expand Groups centered on one match, then See observed links in this
+   group to distinguish internal links and links to the other groups.
+6. Open Analysis to see the condensed family leads.
+7. No reimport required.
 
 TESTING
-37 automated suites passed, including new synthetic findings tests.
-Full browser visual testing remains unavailable (Chromium executable missing).
-Jenn's live data were not accessed; results depend on imported records.
+Synthetic tests cover collapsed markup and counts, retained evidence,
+inside/outside hub links, preserved ranking and match data. 38 automated
+regression suites passed. Full browser visual check not completed:
+Chromium executable missing. Live user data were not accessed.
