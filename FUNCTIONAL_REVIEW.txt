@@ -1,14 +1,5 @@
-MatchMapper v3.0.0-rc8 - functional checkpoint
-
-Native details/summary disclosure controls reduce scrolling. Suggested
-starting point stays expanded, family and cluster evidence is collapsed.
-A synthetic hub with two internal edges plus an external observed 1,714 cM
-pair retains two internal links, one external link and unchanged cluster
-shape. Identified references are deduplicated by reviewed GEDCOM identity.
-No changes to data or analysis ranking; prior tests remain in place.
-Browser executable unavailable; live visual and acceptance testing remain.
-
-Automated regression results (0 = passed):
+MATCHMAPPER 3.0.0 RC9 - automated regression results
+39 suites, all passing. Synthetic data; not a visual browser test.
 test-engine:0
 test-v218:0
 test-v2171:0
@@ -47,3 +38,4 @@ test-v3-rc5:0
 test-v3-rc6:0
 test-v3-rc7:0
 test-v3-rc8:0
+test-v3-rc9:0
