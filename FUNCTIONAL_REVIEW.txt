@@ -1,22 +1,20 @@
-MATCHMAPPER 3.0.0 RC3 — AUTOMATED REVIEW
-33 automated suites passed, including the new RC3 fixture.
-The RC3 test verifies a single header relationship, an ancestral couple as
-root, actual descendant couple nesting, a separate unrelated root, and
-reference counts. A network of two six-node cliques joined by one edge
-produces two communities, all 12 nodes and all 31 observed edges, with only
-one dashed cross-community edge. A single clique remains one community.
-The test checks hover details, full overview, and navigation from a dot.
-The RC2 fixture still verifies the 48-node/47-edge network without preview
-truncation, independent alternate ancestral routes, and merged identity nodes.
-The earlier v3 test changed one assertion to match the new count wording.
-No live personal data was accessed or modified. Real Chrome interaction,
-layout and responsiveness are not independently verified: the Chromium
-launcher exists but its executable is missing. The graph layout uses
-deterministic degree-ordered rings around each detected community, not
-segment triangulation or a relationship probability. Large graphs may
-require zoom/scroll; names can overlap when enabled. Hierarchy display
-has a 3000-section limit and underlying route enumeration retains existing
-limits. All reviewed reference matches remain available separately.
+MATCHMAPPER 3.0.0 RC4 — AUTOMATED REVIEW
+34 automated suites passed. New RC4 fixture exercises a recorded couple with
+three distinct child branches, a redundant older couple, two distinct
+alternative ancestry routes sharing reference identities, a separate
+single-branch lead, duplicate identities, opposite-side and pending links,
+and deduplicated observed pairs. Checks priority, overlap, recorded
+relationship context, charts for recorded and unresolved focal descent
+and match navigation. Prior RC3 hierarchy and cluster graph tests pass.
+The final v3 suites were repeated after adding kit-route context.
+No private live database was accessed; results are evaluated on fixtures.
+Chromium executable remains unavailable: no real-browser visual verification.
+The strongest label is a heuristic for research priority, not genetic proof.
+Observed pair cM values are descriptive, not likelihood estimates.
+Shared-match links do not identify the chromosome segment or ancestor; missing
+observations are unknown. Ancestry safety limits from existing analysis remain.
+The five-lead display is a presentation choice; remaining distinct leads
+can be expanded and full family mapping is available.
 test-engine:0
 test-v218:0
 test-v2171:0
@@ -50,3 +48,4 @@ test-v3:0
 test-v3-final:0
 test-v3-feedback:0
 test-v3-rc3:0
+test-v3-rc4:0

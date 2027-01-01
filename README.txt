@@ -1,41 +1,44 @@
-MATCHMAPPER 3.0.0 RC3 — January 1, 2027
-Feedback refinements to the deployed 3.0.0 RC2.
+MATCHMAPPER 3.0.0 RC4 — January 1, 2027
+Match Analysis: prioritized possible family connections.
 
 CHANGES
-1. Match Analysis: the match-to-kit relationship appears in the match header,
-   deduplicated across recorded common ancestors. If independent routes yield
-   different relationships, the distinct labels are shown together. The
-   common-ancestor table keeps each person's generation relative to each
-   tester and any hypothetical / marker-review caution.
-2. Possible family connections: expand the furthest-back recorded ancestral
-   couples or individuals and drill down through actual recorded family
-   branches. Counts are distinct reviewed people among the focal match's
-   observed neighbors on each displayed route. One person may occur on more
-   than one branch. No change to clue ranking, inference, or stored data.
-3. Cluster maps: view all multi-match clusters together or open one cluster.
-   The enlarged network uses detected communities computed from observed
-   links, with a new community analysis within the selected cluster. It
-   uses separate colored circular islands, with dashed observed cross-group
-   links. If no further subgroup is detected, a single island is shown.
-   Filled dots are reviewed tree links; hollow dots are not reviewed links.
-   A gold ring marks the focus match. Hover or keyboard-focus a dot for
-   name, cM to kit, side, GEDCOM link, and shared-match collection status.
-   Select a dot to open Match Analysis. Optional Show names, fit width,
-   actual size, and zoom. Existing match lists remain available.
-   The overview omits unclustered singletons (listed separately).
-   Neither graph grouping nor a shared-match pair establishes DNA source.
-4. The in-app user guide has been updated.
+- Concise family lead cards replace the nested ancestor catalog in Match
+  Analysis. Five prioritized leads are displayed, with other distinct leads
+  expandable. Family Mapping and the complete observed reference list remain.
+- Prioritization uses distinct exclusive recorded child branches first,
+  observed reference-to-reference cross-branch pairs, and capped contributions
+  from number of distinct reviewed people and observed reference communities.
+  Strong: 3+ exclusive branches and a cross-branch observed pair.
+  Promising: 2+ exclusive branches (unless Strong).
+  Limited: 0–1 exclusive branches.
+  These are research priorities, not DNA relationship probabilities.
+- Count each reviewed person once; multiple matching records are not
+  independent references. Flagged/proposed paths and opposite-side or broad
+  references do not contribute to ranking.
+- Suppress older and nested candidates only when their actual recorded
+  routes repeat the represented family evidence. Preserve distinct
+  alternate ancestry routes even when supporting identities overlap.
+- Identified match: distinguish evidence that fits recorded common-ancestor
+  routes from additional or overlapping alternative explanations.
+- Explain the kit's recorded direct descent, number of references and branches,
+  observed reference pair links, reported pair cM range, and overlap.
+  Supporting reference matches are expandable by exclusive child branch.
+  Each lead has a descent chart showing recorded reference routes, kit
+  descent when available, and focal match descent when recorded.
+  Missing or uncertain paths are not drawn as proven.
+- The compare-family tool, shared-match clusters, imports, data, research
+  projects and the Family Mapping hierarchy are preserved.
 
 UPDATE
-- Download current JSON and raw DNA CSV backups in the running app.
-- Extract this ZIP. Replace ONLY index.html in the existing MatchMapper
-  GitHub repository. Keep the same URL, browser profile and storage.
-- Verify the header reads v3.0.0-rc3 and original counts, links and projects
-  remain intact. Never clear browser storage or upload private data to GitHub.
-- Test Darla's match header and nested possible family connections; try View
-  cluster map, View full cluster, hover, optional names, zoom and dot click.
-- Keep RC2 and the pre-upgrade backup as fallback.
+- Download current JSON and raw DNA CSV backups before deployment.
+- Extract this ZIP and replace ONLY index.html in the existing MatchMapper
+  GitHub repository. Use the same deployed URL, browser profile and storage.
+- Confirm v3.0.0-rc4 and unchanged match counts, links and research projects.
+- Try an identified match and an unidentified match in Match Analysis.
+  Review the first few family leads, supporting matches and charts.
+- Keep RC3 and the pre-upgrade backup. Never upload a GEDCOM, DNA archive,
+  backup or private research files to GitHub.
 
-No persisted schema, import, GEDCOM or project data format changes.
-33 automated suites passed. Real browser rendering remains a user acceptance
-check: the available Chromium launcher has no installed browser binary.
+No persisted schema changes. 34 automated suites passed; final v3 tests
+rerun after adding kit-path context. Browser visual verification and use with
+the private live data remain user acceptance checks.
