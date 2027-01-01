@@ -1,20 +1,20 @@
-MATCHMAPPER 3.0.0 RC4 — AUTOMATED REVIEW
-34 automated suites passed. New RC4 fixture exercises a recorded couple with
-three distinct child branches, a redundant older couple, two distinct
-alternative ancestry routes sharing reference identities, a separate
-single-branch lead, duplicate identities, opposite-side and pending links,
-and deduplicated observed pairs. Checks priority, overlap, recorded
-relationship context, charts for recorded and unresolved focal descent
-and match navigation. Prior RC3 hierarchy and cluster graph tests pass.
-The final v3 suites were repeated after adding kit-route context.
-No private live database was accessed; results are evaluated on fixtures.
-Chromium executable remains unavailable: no real-browser visual verification.
-The strongest label is a heuristic for research priority, not genetic proof.
-Observed pair cM values are descriptive, not likelihood estimates.
-Shared-match links do not identify the chromosome segment or ancestor; missing
-observations are unknown. Ancestry safety limits from existing analysis remain.
-The five-lead display is a presentation choice; remaining distinct leads
-can be expanded and full family mapping is available.
+MATCHMAPPER 3.0.0 RC5 — AUTOMATED REVIEW
+35 automated suites passed. New RC5 fixture verifies reviewed GEDCOM name
+labels, Ancestry alias retention and search, unreviewed identity not
+promoted, cross-community strong 3487 cM link width, faint 25 cM link,
+locate across individual clusters, visual highlight class and focus/scroll
+callbacks in the UI harness, unclustered search resolution, strong-link
+details, and unchanged persisted state. It verifies a single ancestor row
+per ID, consecutive generation range, nonconsecutive depth list, same-name
+different-ID separation, exact path combinations and caution badges.
+Existing RC3 graph test updated only for the expected GEDCOM name and alias
+in the tooltip. Final v3 suites rerun after adding return-to-overview button.
+No live private database was accessed. Chromium executable unavailable;
+real-browser scroll, layout and rendering not independently verified.
+Line-width thresholds (100/400/1000 cM) are visualization bins, not
+relationship thresholds; the community algorithm is deliberately unchanged.
+Where conflicting measurements exist, hover describes the recorded value
+and flags unresolved measurement review. Unobserved links remain unknown.
 test-engine:0
 test-v218:0
 test-v2171:0
@@ -49,3 +49,4 @@ test-v3-final:0
 test-v3-feedback:0
 test-v3-rc3:0
 test-v3-rc4:0
+test-v3-rc5:0
