@@ -1,20 +1,20 @@
-MATCHMAPPER 3.0.0 RC5 — AUTOMATED REVIEW
-35 automated suites passed. New RC5 fixture verifies reviewed GEDCOM name
-labels, Ancestry alias retention and search, unreviewed identity not
-promoted, cross-community strong 3487 cM link width, faint 25 cM link,
-locate across individual clusters, visual highlight class and focus/scroll
-callbacks in the UI harness, unclustered search resolution, strong-link
-details, and unchanged persisted state. It verifies a single ancestor row
-per ID, consecutive generation range, nonconsecutive depth list, same-name
-different-ID separation, exact path combinations and caution badges.
-Existing RC3 graph test updated only for the expected GEDCOM name and alias
-in the tooltip. Final v3 suites rerun after adding return-to-overview button.
-No live private database was accessed. Chromium executable unavailable;
-real-browser scroll, layout and rendering not independently verified.
-Line-width thresholds (100/400/1000 cM) are visualization bins, not
-relationship thresholds; the community algorithm is deliberately unchanged.
-Where conflicting measurements exist, hover describes the recorded value
-and flags unresolved measurement review. Unobserved links remain unknown.
+MatchMapper v3.0.0-rc6 - functional checkpoint
+
+Synthetic fixture: 26 other matches connected to a focal record; removing
+the focal edges from community detection produces 26 singletons, with all
+27 nodes and their measured pair links still shown. Adding six observed
+peer edges creates two three-person communities and leaves 20 unclustered.
+Focal identity is separate. The peer graph retains the observed 1,622 cM
+edge between parent and aunt; focal 3,487 and 1,142 cM links are listed and
+drawn gold independently. No invented pair connects the unclustered people.
+Scope, search and chart calculations were checked in the VM user-interface
+harness. The tests use synthetic records, not Jenn's live match data.
+
+Browser launch attempted but executable unavailable in this environment.
+Full visual browser verification and acceptance with real data remain.
+No storage schema or persisted-data changes.
+
+Automated regression suite results (0 = passed):
 test-engine:0
 test-v218:0
 test-v2171:0
@@ -50,3 +50,4 @@ test-v3-feedback:0
 test-v3-rc3:0
 test-v3-rc4:0
 test-v3-rc5:0
+test-v3-rc6:0
