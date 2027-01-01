@@ -1,20 +1,17 @@
-MatchMapper v3.0.0-rc6 - functional checkpoint
+MatchMapper v3.0.0-rc7 - functional checkpoint
 
-Synthetic fixture: 26 other matches connected to a focal record; removing
-the focal edges from community detection produces 26 singletons, with all
-27 nodes and their measured pair links still shown. Adding six observed
-peer edges creates two three-person communities and leaves 20 unclustered.
-Focal identity is separate. The peer graph retains the observed 1,622 cM
-edge between parent and aunt; focal 3,487 and 1,142 cM links are listed and
-drawn gold independently. No invented pair connects the unclustered people.
-Scope, search and chart calculations were checked in the VM user-interface
-harness. The tests use synthetic records, not Jenn's live match data.
+New synthetic fixture covers observed strong cross-community pair,
+unresolved measurement conflicts, duplicate identities, recurring recorded
+couple with four distinct branches, observed hub and density, reference
+with clean recorded kit route and unresolved focus route, unknown with
+two actual distinct reviewed references across groups and branches.
+Pending identity is not treated as reviewed. Focal record does not inflate
+reference counts. Empty and focusless scopes are safe. State unchanged.
+Prior RC6 topology tests and previous regression suites passed.
+Browser executable unavailable; real-data acceptance and visual testing
+remain. No persisted data or schema changes.
 
-Browser launch attempted but executable unavailable in this environment.
-Full visual browser verification and acceptance with real data remain.
-No storage schema or persisted-data changes.
-
-Automated regression suite results (0 = passed):
+Automated regression results (0 = passed):
 test-engine:0
 test-v218:0
 test-v2171:0
@@ -51,3 +48,4 @@ test-v3-rc3:0
 test-v3-rc4:0
 test-v3-rc5:0
 test-v3-rc6:0
+test-v3-rc7:0

@@ -1,44 +1,53 @@
-MATCHMAPPER 3.0.0 RC6 - January 1, 2027
-Focus-based shared-match communities
+MATCHMAPPER 3.0.0 RC7 - January 1, 2027
+Cluster Findings - interpretation and next research steps
 
 WHAT CHANGED
-- In Match Analysis > Shared Match Clusters and Cluster Analysis > Specific
-  match, the selected match is a visual focus, NOT a community member.
-  Only observed pairs among other matches determine their communities.
-  This avoids artificial star clusters made solely of links to the focus.
-- All observed focus pairs are retained in gold on the full map. Larger
-  direct connections (100+ cM) appear separately in descending pair-cM
-  order with tree/import status and cluster or unclustered designation.
-  Pair cM is not the cM to your kit. 100 cM is a display threshold, not a
-  relationship classification. Community detection remains unweighted.
-- Unclustered people appear in a neutral area, not a colored community.
-  Their actual links and names/aliases remain searchable. Individual
-  cluster details show the focus separately and calculate subclusters
-  using peer links only. Cards report internal peer links and focus links
-  separately. Full map includes every person in the selected match scope.
-- A collapsible explanation is available on the cluster page, in the full
-  graph and the user guide. No observed peer link is unknown, not zero DNA.
-  Complete shared-match pages for the focus do not establish complete
-  observations between other matches. Clusters are not proven family lines.
-- Other group/project/all-match clustering retains RC5 behavior.
-- No changes to data schema, imports, GEDCOM, existing notes or backups.
+- Cluster Findings appears above the cluster cards and direct-link list for
+  Match Analysis > Shared Match Clusters, Cluster Analysis > Cluster Map
+  and Research Projects > DNA Clusters. In the full diagram, View findings
+  returns to the findings panel. Existing cluster assignments are unchanged.
+- A suggested starting point links to the best qualifying unidentified lead,
+  or a reviewed reference with no unflagged recorded focus route to its family.
+- Strong cross-group links: observed 100+ cM pair measurements, excluding
+  unresolved measurement conflicts and duplicate reviewed identity pairs;
+  show actual pair cM, group location, tree and collection status.
+- Recurring ancestral family: reviewed unflagged recorded descent to the
+  same person/couple in at least two clusters, at least two distinct people
+  per group and two exclusive recorded child branches overall. Repeated
+  identities across groups are excluded from recurrence support. Redundant
+  individual labels of a couple with the same support are suppressed, not
+  unrelated family routes with the same match set.
+- Recorded family connections to kit: one nearby clean recorded family
+  route per reviewed direct reference, when a focus and home person exist.
+  Distinguishes a clean focus route to that family, a flagged route, or
+  no clean focus route found in the current analysis. Alternatives may exist.
+- Hub-centered groups: every observed internal edge runs through one
+  match. Other observed links outside the group can still be relevant.
+- Unidentified leads: at least two distinct reviewed references, with
+  observed links to at least two numbered groups or two exclusive recorded
+  branches of one family. Priority = 12 per exclusive branch of the best
+  family, 4 per represented cluster, plus up to 8 distinct reference points.
+  The focus is not counted as a peer reference. Broad close/both-side kit
+  relatives, incompatible sides and unresolved pair measurements are
+  excluded from lead support as described in the app.
+- Density = observed internal pairs divided by possible pairs (excluding
+  focus). No missing edge is treated as negative DNA evidence. High density
+  can be close family or more complete collection, not a distinct lineage.
+- Expand evidence lists and How findings are prioritized. Display limits
+  keep broad-scope results manageable; match lists and maps remain available.
+- No external AI or connection required. Rules use your current imported data;
+  findings are research clues, not a genetic-source or relationship probability.
 
 UPDATE
 1. Download fresh JSON and raw DNA CSV backups.
-2. Extract this ZIP and replace ONLY index.html in the existing MatchMapper
-   repository. Keep the same deployed URL, browser profile and storage.
-3. Confirm v3.0.0-rc6, counts and links. No reimport is required.
-4. Open Garrett Ball > Shared Match Clusters > View cluster map. Garrett
-   should be shown separately from peer groups. Search for Micah Ball or
-   mball96 and June V. Wilson / WilsonJuneBug. Their observed direct pair
-   measurements should remain visible regardless of community placement.
-5. Review the unclustered area and the explanation; it is not evidence that
-   these matches are unrelated. The exact new groups depend on the full
-   imported data, not the screenshot.
+2. Extract ZIP and replace ONLY index.html in the MatchMapper repository.
+3. Keep the same deployed URL, profile and browser storage. Confirm RC7.
+4. Open Garrett Ball > Shared Match Clusters > Cluster Findings.
+   Review cross-group pairs, recurring family references, hub caution and
+   suggested leads; click matches to review supporting evidence.
+5. No reimport required. No storage schema or data changes.
 
 TESTING
-36 automated regression suites passed, including a synthetic star graph,
-two peer communities, largest pair measurements, searching and locating
-unclustered entries, specific-match scope consistency and state preservation.
-Real-browser test could not launch Chromium (browser executable missing).
-Live user data has not been accessed or changed.
+37 automated suites passed, including new synthetic findings tests.
+Full browser visual testing remains unavailable (Chromium executable missing).
+Jenn's live data were not accessed; results depend on imported records.
