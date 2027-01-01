@@ -1,49 +1,18 @@
-MATCHMAPPER 3.0.0 RC1 — TEST AND ACCEPTANCE CHECKPOINT
-
-The code is based on the previous v2.18.0 implementation, with five new
-navigation areas. Its original import, storage and GEDCOM engines remain
-authoritative. Legacy project data is retained; migrated group memberships
-are inferred from prior non-comparison project groups and can be reviewed.
-
-Implemented in this checkpoint:
-- Scoped tree/person-ID and observed-pair analysis; distinct reviewed
-  reference people and exclusive child branches; overlapping explanations;
-  opposite-side/close-relative evidence separated from family support.
-- Exact recorded ancestry routes within safety limits; repeated people
-  merged by ID; kit descent highlighted where the tree records it.
-- Unlinked leads and unexplained observed reviewed-person pairs, with
-  reference evidence and family comparison. Clues do not prove descent.
-- Project clue status, notes, evidence changes and vanished observations;
-  dynamic group additions, explicit exclusions, notebook, report and
-  legacy project archive. Match merge preserves notes and archives original
-  v3 project associations; explicit exclusion wins when merging duplicates.
-- Inventory filters, integrated search, relevant chart actions and updated
-  user guide. Existing JSON restore validation and CSV import/export retained.
-
-Limitations and remaining acceptance:
-- The local Chromium/Playwright browser binary is unavailable. Automated
-  tests use Node and simulated browser storage/DOM. Actual rendering,
-  browser dialog/navigation interactions, responsive layout and real
-  IndexedDB behavior have not been exercised in Chrome in this environment.
-- No private live DNA workspace or full-size real GEDCOM was modified or
-  tested. Synthetic workload used 3,005 matches and 4,004 observed edges;
-  it is not a benchmark for a complex real pedigree.
-- Family/ancestor searches and graphs use explicit safety limits; very
-  large charts and dense networks may require narrowing the scope. Network
-  cards show up to 35 plotted matches per cluster, with separately listed
-  members, and bounded internal/cross-cluster link previews.
-- Free-text project questions/notes are not semantically analyzed.
-  Question context is human-entered; side, selected membership and optional
-  person of interest guide the coded analysis. It cannot attribute shared
-  DNA to a particular ancestor without more evidence. Project clues are
-  reviewable and saved; cluster-only clues are saved to a project for
-  persistent disposition. Legacy tools remain accessible for compatibility.
-- The full project design should be validated with Jenn's actual research
-  data before calling the candidate production-ready. Do not replace the
-  live site yet.
-
-Automated test results (final regression pass plus targeted rerun after
-correcting a filter regression): 31 suites passed.
+MATCHMAPPER 3.0.0 RC2 — AUTOMATED REVIEW
+32 automated suites passed, including three adjusted chart assertions that
+previously expected a separate match node. The new assertions verify one
+recorded person box and preserved access to the associated DNA match.
+The direct genealogy fixture exercises six generations to the kit, four
+to the match, both members of an ancestral couple, an older redundant
+ancestor, an independent alternate route and an unresolved proposed link.
+The full cluster fixture exercises 48 labeled nodes and 47 exact observed
+links, including node 48 beyond the 35-node thumbnail limit, and navigation
+to match detail. No private database is used.
+Real Chromium remains unavailable in the execution environment; responsive
+layout and browser interaction are not independently visually verified.
+Graph rendering is limited by available browser resources. Ancestry route
+enumeration continues to have explicit safety limits; independent routes
+are retained where resolved, not proof of which ancestor contributed DNA.
 test-engine:0
 test-v218:0
 test-v2171:0
@@ -57,8 +26,8 @@ test-v2132:0
 test-v213:0
 test-v211:0
 test-ui:0
-test-v28:0
-test-v29:0
+test-v28:0 (updated chart assertion and rerun)
+test-v29:0 (updated chart assertion and rerun)
 test-v24:0
 test-v25:0
 test-v26:0
@@ -74,6 +43,5 @@ test-v13:0
 test-v22:0
 test-v23:0
 test-v3:0
-test-v3-final:0 (targeted rerun)
-
-Browser test: BLOCKED before launch (Chromium executable absent).
+test-v3-final:0
+test-v3-feedback:0
