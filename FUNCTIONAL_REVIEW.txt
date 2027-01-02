@@ -1,5 +1,5 @@
-MATCHMAPPER 3.0.0 RC10 - automated regression results
-40 suites, all passing. Synthetic fixtures; not a browser visual test.
+MATCHMAPPER 3.0.0 RC11 - automated regression results
+41 suites, all passing. Synthetic fixtures; not a browser visual test.
 test-engine:0
 test-v218:0
 test-v2171:0
@@ -40,3 +40,4 @@ test-v3-rc7:0
 test-v3-rc8:0
 test-v3-rc9:0
 test-v3-rc10:0
+test-v3-rc11:0

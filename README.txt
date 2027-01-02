@@ -1,53 +1,45 @@
-MATCHMAPPER 3.0.0 RC10 - January 1, 2027
-Research observations and actionable starting point in Cluster Findings
+MATCHMAPPER 3.0.0 RC11 - Uncertainty marker direction
 
 WHAT CHANGED
-- Cluster Findings now includes Research observations and next steps.
-  All five observation types are collapsible and only appear when
-  supported by the current data.
-- Unresolved connections to your recorded ancestors: a group contains
-  at least two distinct reviewed tree people with observed direct focus
-  links and clean recorded descent through at least two exclusive child
-  branches of a clean recorded ancestor or ancestral couple of the kit.
-  The focus has no clean recorded route to that family in the analysis.
-  Flagged and unlinked focus routes are explicitly distinguished.
-  One nearer family per qualifying cluster is shown, rather than every
-  older ancestor. Other routes remain available in the family analysis.
-- Overlapping ancestry across clusters: shows recurring recorded
-  families, shared child branches, and additional child branches across
-  groups; counts duplicate people only once and excludes repeated
-  identities across groups. Different groups are not necessarily
-  different DNA sources.
-- What the clusters represent: identified and eligible supporting
-  people, child branches, and unresolved member counts.
-- Informative shared-match imports to complete: review missing, partial
-  or suspect page coverage for identified references on unresolved
-  kit-family routes or recurring families. Import buttons open the
-  existing import workflow. Missing coverage does not mean missing DNA.
-- Unidentified matches connecting informative branches: actual observed
-  pairs to two or more different reviewed references on distinct child
-  branches of a qualifying unresolved kit family, within the focus
-  scope (including other clusters). Unresolved pair changes excluded.
-- The visible starting point prefers collection of missing reference data
-  on an unresolved kit-family route, then a targeted unidentified match,
-  then comparison of the recorded ancestry. General existing findings
-  provide a fallback. These are research priorities, not probabilities.
-- Existing findings preserved in collapsible Detailed network and match
-  evidence. No new tab, no changes to cluster assignments, DNA data,
-  schema, notes, or project records. Findings recalculate when data
-  changes. No person or surname is hardcoded.
+- A configured uncertainty marker (default 🤔) cautions the marked
+  person's links to their parents only. It no longer cautions the links
+  from that person to their children solely because the parent is marked.
+- A recorded descent ending at the marked common ancestor remains usable
+  if no crossed parent-child edge is uncertain. Both spouses may carry
+  the marker while their established child branches support that couple.
+- A route crossing from the marked person to either of their parents
+  remains in the marker-review category, not clean family support.
+- Explicit disputed/uncertain parentage links still take precedence.
+  An independently validated exact link with evidence clears marker
+  caution on that link only. Other uncertain edges remain cautious.
+- Directional logic is shared by match analysis, cluster findings,
+  ancestral mapping, legacy cluster and project analysis, relationship
+  summaries and chart edges. Kit descent charts now color only the
+  specific marked parentage edge, not all edges in a cautious route.
+- 👪 can coexist with 🤔 and is preserved as part of the imported name.
+  Jenn uses 👪 to indicate a DNA match through that person's line; the
+  app does not treat that icon as proof of genetic descent or as an
+  uncertainty marker by default. Only configured uncertainty markers
+  affect marker-based confidence.
+- Names, GEDCOM data, saved flags/reviews, projects, notes, imports, DNA
+  records, and community assignment logic are unchanged. No markers are
+  added or removed automatically. Update personal name markers in FTM
+  and sync/export/import normally when desired.
 
 UPDATE
-1. Save fresh JSON and raw DNA CSV backups.
-2. Extract ZIP and replace ONLY index.html in the existing repository.
-3. Keep same deployed URL, profile and browser storage. Confirm RC10.
-4. Open Garrett > Shared Match Clusters > Cluster Findings. Review the
-   suggested starting point and expand Research observations as needed.
-5. No reimport required for this update.
+1. Save a fresh JSON and raw DNA CSV backup.
+2. Extract the ZIP and replace only index.html in the same repository.
+3. Refresh the same deployed URL and confirm v3.0.0-rc11.
+4. No GEDCOM reimport required to apply directional marker logic.
+5. Reopen Gregory Bond > Analysis; check whether Martin Poling and Rachel
+   Wyckoff are supported together, subject to recorded descent and any
+   explicit flags. Review paths to their own parents separately.
+6. If you change name markers in FTM, import the updated GEDCOM afterward.
 
 TESTING
-40 automated regression suites, including synthetic tests for clean
-kit-family routes, unresolved versus unlinked focus, branch evidence,
-cross-group overlaps, missing and complete imports, changing suggested
-starting point, conflicted pairs, no-focus scope, and data preservation.
-Personal database and live browser visual rendering not verified.
+41 automated regression suites, including synthetic validation of two
+marked spouses, independent DNA descendant icons, unflagged child
+branches, warning on ancestral parentage, terminal and self paths,
+family findings, path-specific graph status, exact validation and dispute
+precedence, and unchanged stored data. Live browser rendering and the
+personal database were not verified.
