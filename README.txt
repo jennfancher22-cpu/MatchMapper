@@ -1,44 +1,53 @@
-MATCHMAPPER 3.0.0 RC9 - January 1, 2027
-Family analysis for clusters and subclusters
+MATCHMAPPER 3.0.0 RC10 - January 1, 2027
+Research observations and actionable starting point in Cluster Findings
 
 WHAT CHANGED
-- Open the full cluster map and expand Cluster family comparison to see
-  recorded family support for each displayed main cluster.
-- Open an individual full cluster and expand Subcluster family analysis
-  to see the exact numbered subgroups in the graph, or the whole cluster
-  if no further subgroup was detected.
-- Each group shows identified people, unlinked/review-needed match counts,
-  best-supported recorded family, recorded child branches, supporting
-  matches, alternate family clues and the full membership list.
-- Families shared across groups compares recorded child branches and
-  observed cross-group links. A shared child branch can appear in
-  different network groups; separate graph groups are not proof of separate
-  ancestral lines. Groups' evidence may overlap.
-- Calculations use reviewed links and clean recorded GEDCOM descent.
-  Broad/opposite-side references are excluded from family inference.
-  Focus match is not counted. Duplicate tree identities are counted once
-  per group and excluded from cross-group comparative evidence.
-- Family rankings prioritize multiple distinct child branches, number
-  of distinct people, then branch count; comparable support is grouped.
-  Alternative families with the same evidence are noted.
-- Sections collapse by default. Match lists retain tree/import tags;
-  match links open Match Analysis.
-- No changes to cluster assignment, measurements, data schema, notes,
-  projects, existing rankings or imported DNA records.
+- Cluster Findings now includes Research observations and next steps.
+  All five observation types are collapsible and only appear when
+  supported by the current data.
+- Unresolved connections to your recorded ancestors: a group contains
+  at least two distinct reviewed tree people with observed direct focus
+  links and clean recorded descent through at least two exclusive child
+  branches of a clean recorded ancestor or ancestral couple of the kit.
+  The focus has no clean recorded route to that family in the analysis.
+  Flagged and unlinked focus routes are explicitly distinguished.
+  One nearer family per qualifying cluster is shown, rather than every
+  older ancestor. Other routes remain available in the family analysis.
+- Overlapping ancestry across clusters: shows recurring recorded
+  families, shared child branches, and additional child branches across
+  groups; counts duplicate people only once and excludes repeated
+  identities across groups. Different groups are not necessarily
+  different DNA sources.
+- What the clusters represent: identified and eligible supporting
+  people, child branches, and unresolved member counts.
+- Informative shared-match imports to complete: review missing, partial
+  or suspect page coverage for identified references on unresolved
+  kit-family routes or recurring families. Import buttons open the
+  existing import workflow. Missing coverage does not mean missing DNA.
+- Unidentified matches connecting informative branches: actual observed
+  pairs to two or more different reviewed references on distinct child
+  branches of a qualifying unresolved kit family, within the focus
+  scope (including other clusters). Unresolved pair changes excluded.
+- The visible starting point prefers collection of missing reference data
+  on an unresolved kit-family route, then a targeted unidentified match,
+  then comparison of the recorded ancestry. General existing findings
+  provide a fallback. These are research priorities, not probabilities.
+- Existing findings preserved in collapsible Detailed network and match
+  evidence. No new tab, no changes to cluster assignments, DNA data,
+  schema, notes, or project records. Findings recalculate when data
+  changes. No person or surname is hardcoded.
 
 UPDATE
-1. Download fresh JSON and raw DNA CSV backups.
-2. Extract ZIP and replace ONLY index.html in existing MatchMapper repository.
-3. Keep the same deployed URL, profile and browser storage. Confirm RC9.
-4. Open Garrett > Shared Match Clusters > View cluster map.
-   Expand Cluster family comparison and Families shared across groups.
-5. Open Cluster 1 > View full cluster > Subcluster family analysis.
-   Expand each numbered subgroup to compare families and child branches.
-6. No reimport necessary.
+1. Save fresh JSON and raw DNA CSV backups.
+2. Extract ZIP and replace ONLY index.html in the existing repository.
+3. Keep same deployed URL, profile and browser storage. Confirm RC10.
+4. Open Garrett > Shared Match Clusters > Cluster Findings. Review the
+   suggested starting point and expand Research observations as needed.
+5. No reimport required for this update.
 
 TESTING
-39 automated regression suites passed. Synthetic data tested group numbering,
-same family in different child branches, duplicate identities, limited
-evidence, unlinked and pending records, tags, cross-group observed links,
-modal HTML, and data preservation. Live user data and browser visual
-rendering were not verified.
+40 automated regression suites, including synthetic tests for clean
+kit-family routes, unresolved versus unlinked focus, branch evidence,
+cross-group overlaps, missing and complete imports, changing suggested
+starting point, conflicted pairs, no-focus scope, and data preservation.
+Personal database and live browser visual rendering not verified.
