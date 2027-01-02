@@ -1,45 +1,47 @@
-MATCHMAPPER 3.0.0 RC11 - Uncertainty marker direction
+MATCHMAPPER 3.0.0 RC12 - Direct DNA concentration observations
 
 WHAT CHANGED
-- A configured uncertainty marker (default 🤔) cautions the marked
-  person's links to their parents only. It no longer cautions the links
-  from that person to their children solely because the parent is marked.
-- A recorded descent ending at the marked common ancestor remains usable
-  if no crossed parent-child edge is uncertain. Both spouses may carry
-  the marker while their established child branches support that couple.
-- A route crossing from the marked person to either of their parents
-  remains in the marker-review category, not clean family support.
-- Explicit disputed/uncertain parentage links still take precedence.
-  An independently validated exact link with evidence clears marker
-  caution on that link only. Other uncertain edges remain cautious.
-- Directional logic is shared by match analysis, cluster findings,
-  ancestral mapping, legacy cluster and project analysis, relationship
-  summaries and chart edges. Kit descent charts now color only the
-  specific marked parentage edge, not all edges in a cautious route.
-- 👪 can coexist with 🤔 and is preserved as part of the imported name.
-  Jenn uses 👪 to indicate a DNA match through that person's line; the
-  app does not treat that icon as proof of genetic descent or as an
-  uncertainty marker by default. Only configured uncertainty markers
-  affect marker-based confidence.
-- Names, GEDCOM data, saved flags/reviews, projects, notes, imports, DNA
-  records, and community assignment logic are unchanged. No markers are
-  added or removed automatically. Update personal name markers in FTM
-  and sync/export/import normally when desired.
+- Cluster Findings > Research observations and next steps now includes
+  "Largest direct DNA connections concentrated in clusters" when two or
+  more observed direct 100+ cM connections occur in the same peer cluster.
+- Each finding explains how many qualifying connections fall within the
+  cluster, whether it includes the largest, and the most supported
+  recorded family, its distinct identified descendants and child branches
+  (where available). It recommends a reference by direct cM to the focus,
+  not cM to the kit. Tree-link and shared-match import tags are preserved.
+- The supporting direct pairs and recorded family matches are separately
+  expandable. No family is assigned if recorded support is unavailable.
+- For an unidentified focus, this may become the suggested starting point
+  when the group contains at least half of the qualifying connections,
+  including the largest, and has recorded family support across at least
+  two child branches. This encourages researching the focus using a
+  reference before importing more lists. Existing priority is unchanged
+  for an identified focus or when these evidence conditions are not met.
+- Observations are computed from current scope, exclude unresolved pair
+  measurement conflicts, and count a reviewed tree identity only once
+  for direct connection ranking. Opposite-side and broad kit references
+  are not recommended. The 100 cM cutoff is a research aid, not a
+  relationship classification. Clusters do not establish the inherited
+  DNA source or demonstrate chromosome triangulation.
+- No changes to stored data, GEDCOM linking, clustering algorithm,
+  imports, projects, notes, or RC11 directional uncertainty rules.
 
 UPDATE
 1. Save a fresh JSON and raw DNA CSV backup.
 2. Extract the ZIP and replace only index.html in the same repository.
-3. Refresh the same deployed URL and confirm v3.0.0-rc11.
-4. No GEDCOM reimport required to apply directional marker logic.
-5. Reopen Gregory Bond > Analysis; check whether Martin Poling and Rachel
-   Wyckoff are supported together, subject to recorded descent and any
-   explicit flags. Review paths to their own parents separately.
-6. If you change name markers in FTM, import the updated GEDCOM afterward.
+3. Refresh the deployed URL and confirm v3.0.0-rc12.
+4. No import or database migration is required.
+5. Open Gregory Bond > Shared Match Clusters > Cluster Findings.
+   Expand the new observation. Compare the direct pair measurements
+   and recorded family evidence with your current data.
 
 TESTING
-41 automated regression suites, including synthetic validation of two
-marked spouses, independent DNA descendant icons, unflagged child
-branches, warning on ancestral parentage, terminal and self paths,
-family findings, path-specific graph status, exact validation and dispute
-precedence, and unchanged stored data. Live browser rendering and the
-personal database were not verified.
+Regression results are listed in FUNCTIONAL_REVIEW.txt. Synthetic tests
+cover the Gregory-style pattern, real graph clustering, pair cM versus
+kit cM, family support, ranking, split and unclustered connections,
+conflicts, reviewed duplicate identities, linked focus, missing family
+evidence, no-focus scope, and no data mutation.
+The personal database and live browser rendering have not been verified.
+
+43 of 44 checks passed. The additional legacy v2 project-heading test
+fails identically in RC11 and RC12; the active v3 regression suite passes.

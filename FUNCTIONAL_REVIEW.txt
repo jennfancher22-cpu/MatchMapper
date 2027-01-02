@@ -1,37 +1,41 @@
-MATCHMAPPER 3.0.0 RC11 - automated regression results
-41 suites, all passing. Synthetic fixtures; not a browser visual test.
+MATCHMAPPER 3.0.0 RC12 - automated regression results
+44 suites. Synthetic fixtures; not a browser visual test.
 test-engine:0
-test-v218:0
-test-v2171:0
-test-v217:0
-test-v2161:0
-test-v216:0
-test-v215:0
+test-integrity:0
+test-page8:0
 test-roadmap:0
-test-v2133:0
-test-v2132:0
-test-v213:0
-test-v211:0
 test-ui:0
-test-v28:0
-test-v29:0
-test-v24:0
-test-v25:0
-test-v26:0
-test-v27:0
-test-v212:0
+test-v13:0
 test-v210:0
 test-v2101:0
 test-v2102:0
 test-v2103:0
-test-integrity:0
-test-page8:0
-test-v13:0
+test-v211:0
+test-v212:0
+test-v213:0
+test-v2131:0
+test-v2132:0
+test-v2133:0
+test-v214:1
+test-v215:0
+test-v216:0
+test-v2161:0
+test-v217:0
+test-v2171:0
+test-v218:0
 test-v22:0
 test-v23:0
-test-v3:0
-test-v3-final:0
+test-v24:0
+test-v25:0
+test-v26:0
+test-v27:0
+test-v28:0
+test-v29:0
 test-v3-feedback:0
+test-v3-final:0
+test-v3-rc10:0
+test-v3-rc11:0
+test-v3-rc12:0
 test-v3-rc3:0
 test-v3-rc4:0
 test-v3-rc5:0
@@ -39,5 +43,8 @@ test-v3-rc6:0
 test-v3-rc7:0
 test-v3-rc8:0
 test-v3-rc9:0
-test-v3-rc10:0
-test-v3-rc11:0
+test-v3:0
+
+Known baseline failure: test-v214.cjs expects an old v2 project heading,
+"Previously researched / queued matches · 2". Same assertion fails against
+the unchanged RC11 source archive. Not a regression from RC12.
